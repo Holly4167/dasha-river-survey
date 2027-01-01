@@ -1482,7 +1482,7 @@ function centerPlace(i){
  const ww=innerWidth>=850?card.getBoundingClientRect().left:innerWidth-38;
  const z=Math.max(.54,Math.min(1.55,(ww-40)/(r-l),(d.h-152)/(b-a)));
  cameraKind="manual";cam={x:ww*.5-z*(l+r)/2,y:d.h*.51+12-z*(a+b)/2,z};
- original=false;hide();paint()
+ hide();paint()
 }
 function placeAction(a,v){
  if(a==='land'&&!hit)landModal(+v);
@@ -1503,20 +1503,20 @@ list:'M4 6h2m4 0h10M4 12h2m4 0h10M4 18h2m4 0h10',
 about:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18M12 11v5m0-9v.3',
 plus:'M5 12h14M12 5v14',minus:'M5 12h14',home:'M3 10l9-7 9 7v10h-6v-7H9v7H3Z',
 full:'M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5',close:'M6 6l12 12M6 18 18 6',back:'M14 5l-7 7 7 7',
-check:'M4 12l5 5L20 6',layer:'M2 8l10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5',
+check:'M4 12l5 5L20 6',
 search:'M15 15l6 6M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0',
 pin:'M12 22S4 14 4 9a8 8 0 1 1 16 0c0 5-8 13-8 13ZM15 9a3 3 0 1 1-6 0 3 3 0 0 1 6 0',
 bridge:'M2 9h20M3 6v9M21 6v9M3 15c5-7 13-7 18 0M3 17q2 2 5 0q2 2 4 0 2 2 4 0 3 2 5 0M7 6v3M12 6v3M17 6v3',
 file:'M6 3h9l4 4v14H6zM14 3v5h4M9 12h7m-7 4h5'}
 const icon=(n,w=20)=>'<svg width="'+w+'" height="'+w+'" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+ico[n]+'"/></svg>';
-let cameraKind="center",current=14,original=false,cam,view,world,card,raf,hit=false,mapEvents;
+let cameraKind="center",current=14,cam,view,world,card,raf,hit=false,mapEvents;
 function baseArt(){
  let hides=sites.map(s=>'<circle cx="'+s.u+'" cy="'+s.v+'" r="34" fill="black"/><path d="M'+s.u+' '+s.v+' L'+s.x+' '+s.y+'" stroke="black" stroke-width="6"/>').join('');
  return '<svg class="plate" viewBox="0 0 1340 1788" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><mask id="roads"><rect width="1340" height="1788" fill="white"/>'+hides+'<rect x="1041" y="63" width="169" height="50" fill="black"/><rect x="645" y="265" width="72" height="40" fill="black"/><rect x="550" y="1693" width="178" height="65" fill="black"/><rect x="380" y="382" width="166" height="87" fill="black"/><rect x="411" y="1040" width="96" height="95" fill="black"/></mask><filter id="chalk" x="-5%" width="110%"><feTurbulence baseFrequency=".05" numOctaves="3" result="p"/><feDisplacementMap in="SourceGraphic" in2="p" scale="5"/></filter></defs><g mask="url(#roads)" opacity=".17"><image x="-43" y="-123" width="2011" height="2048" href="source.webp"/></g><path d="'+river+'" fill="none" stroke="#addfcf" stroke-width="28" opacity=".82" filter="url(#chalk)"/><path d="'+river+'" fill="none" stroke="#459eaa" stroke-width="16"/><path d="'+river+'" fill="none" stroke="#82cfdf" stroke-width="11" filter="url(#chalk)"/><path d="'+river+'" fill="none" stroke="white" stroke-width="1.7" stroke-dasharray="7 17" opacity=".85"/><g fill="#3d726c" font-size="18" font-family="serif"><text transform="translate(394 1074) rotate(83)" letter-spacing="6">大沙河</text><text x="540" y="1711" font-size="28" letter-spacing="12">深圳湾</text><text x="973" y="40">长岭陂方向</text></g></svg>'+landscape()
 }
 const fmt=n=>String(n).padStart(2,'0');
 function mapPage(){
- app.innerHTML='<div class="atlas"><div id="view" aria-label="大沙河桥位导览图，可拖动并缩放"><div id="world"><div class="draw">'+baseArt()+'</div><div class="orig"></div><svg id="lines" viewBox="0 0 1340 1788"></svg><div id="pins"></div></div></div><div class="mast"><img src="title.webp" alt="大沙河生态长廊"><div>桥下的一天 <b>·</b> 29 处桥位体验地图</div></div><div class="tools"><button class="pill" data-a="list">'+icon('search',18)+'找桥</button><button data-a="about" aria-label="调研说明">'+icon('about',21)+'</button></div><button class="findland pill" data-a="places">沿河节点　⌄</button><div class="key"><span>至少一岸可通行</span><span>不可通行</span></div><div class="ztools"><button data-a="layer" aria-label="切换底图">'+icon('layer')+'<small id="styleLabel">原图</small></button><button data-a="full" aria-label="全线总览">'+icon('full')+'<small>全图</small></button><button data-a="plus" aria-label="放大">'+icon('plus')+'</button><button data-a="minus" aria-label="缩小">'+icon('minus')+'</button></div><div id="sheet"></div></div>';
+ app.innerHTML='<div class="atlas"><div id="view" aria-label="大沙河桥位导览图，可拖动并缩放"><div id="world"><div class="draw">'+baseArt()+'</div><svg id="lines" viewBox="0 0 1340 1788"></svg><div id="pins"></div></div></div><div class="mast"><img src="title.webp" alt="大沙河生态长廊"><div>桥下的一天 <b>·</b> 29 处桥位体验地图</div></div><div class="tools"><button class="pill" data-a="list">'+icon('search',18)+'找桥</button><button data-a="about" aria-label="调研说明">'+icon('about',21)+'</button></div><button class="findland pill" data-a="places">沿河节点　⌄</button><div class="key"><span>至少一岸可通行</span><span>不可通行</span></div><div class="ztools"><button data-a="full" aria-label="全线总览">'+icon('full')+'<small>全图</small></button><button data-a="plus" aria-label="放大">'+icon('plus')+'</button><button data-a="minus" aria-label="缩小">'+icon('minus')+'</button></div><div id="sheet"></div></div>';
  view=document.querySelector('#view');world=document.querySelector('#world');card=document.querySelector('#sheet');
  document.querySelector('#pins').innerHTML=sites.map(({n,id,closed,name})=>'<button aria-label="'+id+' '+name+'" class="marker '+(closed?'closed':'')+'" id="pin'+n+'" data-a="pick" data-v="'+n+'"><span>'+id+'</span></button>').join('');
  sheetResize15?.disconnect()
@@ -1567,12 +1567,10 @@ function fit(){cameraKind="all";let d=zone(),w=d.w>=850?card.getBoundingClientRe
 const clamp=(x,l,h)=>Math.max(l,Math.min(x,h));
 function paint(){
  let {x,y,z}=cam;let d=zone();cam.x=x=clamp(x,Math.min(d.cx-1320*z,d.w-1390*z-35),Math.max(d.cx-120*z,d.w*.65));cam.y=y=clamp(y,Math.min(d.cy-1660*z,d.h-1770*z),d.cy);
- world.style.transform='translate('+x+'px,'+y+'px) scale('+z+')';world.classList.toggle('raw',original);
- document.querySelector('#styleLabel').textContent=original?'手绘':'原图';
+ world.style.transform='translate('+x+'px,'+y+'px) scale('+z+')';
  let lines='',tiny=z<.57;
  for(let s of sites){
  let px=s.u,py=s.v;
- if(!original){
   if(s.n>=11&&s.n<=18){let k=s.n-11;px=s.x+(k%2===0?4:-12);py=s.y+((k%2===0?-1:1)*(64+(s.n===14?14:0)));}
   if(s.n===10){px=809;py=404} if(s.n===9){px=744;py=215} if(s.n===8){px=875;py=377}if(s.n===7){px=815;py=181}
   if(s.n===6){px=884;py=210}if(s.n===5){px=912;py=150}if(s.n===4){py=370;px=1010}
@@ -1582,10 +1580,9 @@ function paint(){
   if(s.n===28){px=352;py=1350} if(s.n===29){px=352;py=1611}
   if(s.n===24||s.n===26){py=s.n===24?929:1043}
   lines+='<line x1="'+s.x+'" y1="'+s.y+'" x2="'+px+'" y2="'+py+'" stroke="'+(s.n===current?'#b3522e':'#575e57')+'" stroke-width="1.7" stroke-dasharray="3 3" />'
- }
  let sz=(s.n===current?1.32:1)*(z<.6?1.1:1);
- if(!original||current===s.n)lines+='<g transform="translate('+s.x+' '+s.y+') rotate('+s.rot+') scale('+sz+')"><rect x="-6" y="-16" width="12" height="32" rx="2" fill="'+(s.n===current?'#d35f37':s.closed?'#ab7024':'#1c6c61')+'" stroke="white" stroke-width="1.6"/><path d="M-3 -12v24 M3 -12v24" stroke="#fffcdf" stroke-width="1.3" stroke-dasharray="2 2"/></g>';
- let el=document.getElementById('pin'+s.n);el.classList.toggle('active',current===s.n);el.style.left=px+'px';el.style.top=py+'px';el.style.transform='translate(-50%,-50%) scale('+(original?1.1:tiny?1.54:Math.min(1.26,1/z))+')';
+ lines+='<g transform="translate('+s.x+' '+s.y+') rotate('+s.rot+') scale('+sz+')"><rect x="-6" y="-16" width="12" height="32" rx="2" fill="'+(s.n===current?'#d35f37':s.closed?'#ab7024':'#1c6c61')+'" stroke="white" stroke-width="1.6"/><path d="M-3 -12v24 M3 -12v24" stroke="#fffcdf" stroke-width="1.3" stroke-dasharray="2 2"/></g>';
+ let el=document.getElementById('pin'+s.n);el.classList.toggle('active',current===s.n);el.style.left=px+'px';el.style.top=py+'px';el.style.transform='translate(-50%,-50%) scale('+(tiny?1.54:Math.min(1.26,1/z))+')';
  }
  document.getElementById('lines').innerHTML=lines;world.classList.toggle('tiny',tiny);
 }
@@ -1606,11 +1603,10 @@ function pan(){
 function mapAction(a,v){
  placeAction(a,v);
  if(a==='pick'){if(hit&&!popup.open&&eventTarget?.closest('#view')){hit=false;return}hide();current=Number(v);history.replaceState(null,'',bridgeURL());mapDetails();centerOn(current);paint()}
- if(a==='layer'){original=!original;paint()}
  if(a==='full'){fit();paint()}
  if(a==='plus'||a==='minus'){let d=zone();zoomAt(cam.z*(a==='plus'?1.35:.74),d.cx,d.cy)}
  if(a==='list'){show('查找桥位','<input id="find" placeholder="输入桥名或编号" type="search" aria-label="桥名或编号"><div id="choices"></div>');const search=document.getElementById('find');search.oninput=()=>{let word=search.value.trim().replace(/^B/i,'');document.getElementById('choices').innerHTML=sites.filter(s=>(s.id+s.name).includes(word)).map(s=>'<button class="option '+(s.n===current?'featured':'')+'" data-a="pick" data-v="'+s.n+'"><b>'+s.id+'</b><strong>'+s.name+'</strong><small>'+(s.closed?'不评分':openBanks(s.n).length===1?'仅'+sides[openBanks(s.n)[0]]:'东岸 / 西岸')+'</small></button>').join('')||'<p>没有找到，试试输入 14。</p>'};search.oninput()}
- if(a==='about')show('关于这次体验','<p>这是一份关于深圳大沙河桥下空间的体验问卷。点击桥号查看桥位，拖动地图或双指缩放。点「原图」可核对桥位。</p><p>29 处桥位按所提供的分布图定位，桥位短线标出过河位置。棕色引线按原导览图的沿河顺序与邻近道路示意景点所在河段。点插画可看大图。通行情况为调查记录，不作实时导航。</p><p>19 处双岸、4 处单岸，共 42 个岸段开放问卷。其余 6 处仅展示桥位。先点岸别看图，再点同一岸进入问卷。点图中人物回顾今天的实际活动。插画依据现场影像和分岸台账绘制，人物示意可能的活动，不代表实测人数。24、25 号按连续桥组影像示意。每份只抽一项经历追问空间条件。填写自愿，提交内容仅供研究者分析。请勿填写个人信息。</p>')
+ if(a==='about')show('关于这次体验','<p>这是一份关于深圳大沙河桥下空间的体验问卷。点击桥号查看桥位，拖动地图或双指缩放。</p><p>29 处桥位按所提供的分布图定位，桥位短线标出过河位置。棕色引线按原导览图的沿河顺序与邻近道路示意景点所在河段。点插画可看大图。通行情况为调查记录，不作实时导航。</p><p>19 处双岸、4 处单岸，共 42 个岸段开放问卷。其余 6 处仅展示桥位。先点岸别看图，再点同一岸进入问卷。点图中人物回顾今天的实际活动。插画依据现场影像和分岸台账绘制，人物示意可能的活动，不代表实测人数。24、25 号按连续桥组影像示意。每份只抽一项经历追问空间条件。填写自愿，提交内容仅供研究者分析。请勿填写个人信息。</p>')
 }
 
 
@@ -1806,7 +1802,7 @@ const glyphs=[
 'M6 18h24M18 6v24',
 'M4 26c10 0 16-14 28-14-4 11-11 18-22 11M16 21Q10 3 24 6q4 0 5 5l5 1M24 10h.2M15 27l-2 4m7-5-1 5']
 function ink(i){return '<svg viewBox="0 0 38 36" class="ink10" aria-hidden="true"><path fill="currentColor" opacity=".13" d="M3 22Q1 10 14 5T34 12Q40 30 18 31T3 22"/><path stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="currentColor" d="'+glyphs[i]+'"/></svg>'}
-let pg=0,reached13=0,openGroup=-1,selectedK='',sending=false
+let pg=0,reached13=0,openGroup=-1,selectedK='',sending=false,returning27=false
 const itemName=c=>current!==14&&c==='B1'?'选择坐处':visit.items[c][0],active=c=>data.used.includes(c),isE=c=>c[0]==='E'
 const mainList=()=>matrix.map(m=>m[1]).filter(active)
 const mainOf=()=>{const a=mainList();return a.length?a[parseInt(data.id.slice(0,8),16)%a.length]:null}
@@ -1816,7 +1812,7 @@ const hasGroup=(n,u=data.used)=>u.some(x=>x.startsWith(codes[n])||n===0&&x==='T1
 function start(s){
  if(!shoreFor(s))return
  history.replaceState(null,'',bridgeURL(s))
- side=s;stage='visit';pg=0;reached13=0;openGroup=-1;selectedK=''
+ returning27=false;side=s;stage='visit';pg=0;reached13=0;openGroup=-1;selectedK=''
  data={bridge:bridgeCode(),version:12,recall:{},dataset,id:crypto.randomUUID(),bank:sides[s],start:Date.now(),used:[],future:[],purposes:[],trips:[],scores:{},checks:{},triggers:[],ideas:[],issues:[],improvements:[]}
  draw10()
 }
@@ -1838,7 +1834,7 @@ function nav13(){
 }
 function bar13(){
  const status=studyName+'　'+(pg+1)+' / 4'
- const label=pg===3?(sending?'正在保存…':'提交问卷'):['下一步，看图选活动','下一步，填写感受','下一步，填写心愿'][pg]+'　→'
+ const label=pg===3?(sending?'正在保存…':'提交问卷'):returning27?'返回提交页　→':['下一步，看图选活动','下一步，填写感受','下一步，填写心愿'][pg]+'　→'
  const back=pg?'<button type="button" data-u="back" data-key="" class="prev13">'+icon('back',16)+'上一步</button>':'<small>'+status+'</small>'
  return '<div class="bar10">'+back+'<button type="button" data-u="next" data-key="" class="go10">'+label+'</button></div>'
 }
@@ -1969,7 +1965,7 @@ function wish10(){
  const ill=[5,6,1,7,8,8,2,13,9,10,11,12]
  const count=data.improvements.length
  const list=count?data.improvements.map(esc).join('、'):'暂未选择'
- return intro10('您希望桥下哪些地方能再优化？','最多选 3 项，再点一次可以取消。也可以选“保留现状”。')+
+ return reviewLink27()+intro10('您希望桥下哪些地方能再优化？','最多选 3 项，再点一次可以取消。也可以选“保留现状”。')+
  '<div class="picked13" role="status" aria-live="polite"><strong>已选 '+count+' / 3</strong><span>'+list+'</span></div>'+
  '<div class="cards10">'+visit.improvements.map((t,i)=>!siteOptions14('improvements',visit.improvements).includes(t)?'':tag('choose','improvements|'+t,ink(ill[i])+'<span>'+t+'</span>',data.improvements.includes(t),'card10','',tints[i%5])).join('')+'</div>'+
  (data.improvements.includes('其他')?write10('suggestion','其他改善建议（选填）'):'')+
@@ -1977,7 +1973,7 @@ function wish10(){
  +'<details class="optional10" '+(data.issues.length?'open':'')+'><summary>补充不便之处和具体位置（选填）</summary><p>今天有哪些不方便？最多两项。</p>'+tiles('issues')+write10('location','当时在哪里、发生了什么？')+'</details>'+
  '<details class="future11" '+(data.future.length||data.want?'open':'')+'><summary>以后，您还希望在这里做什么？<small>选填</small></summary><div class="stamps10">'+
  visit.groups.map((t,i)=>!offers(i)?'':tag('choose','future|'+t,ink(i)+'<span>'+t+'</span>',data.future.includes(t),'seal10','',tints[i])).join('')+'</div>'+write10('want','写下您希望在桥下开展的具体活动')+'</details>'+
- '<p class="hint10">提交后，研究者可以查看本次回答。请勿填写个人信息。</p><p id="sendError" role="alert"></p>'
+ '<p class="hint10">经历、感受或心愿至少填写一项即可提交。评分选填，请勿填写个人信息。</p>'
 }
 function choose10(k,x){
  if(k==='rest'){
@@ -2028,29 +2024,101 @@ function goStep13(target){
    toast('活动已变更，请查看相应的感受题。心愿已保留。')
   }
  }
+ if(target===3||target===0)returning27=false
  pg=target
  reached13=Math.max(reached13,pg)
  draw10()
 }
 function next10(){
  if(pg===3)return save10()
- goStep13(pg+1)
+ goStep13(returning27?3:pg+1)
+}
+// A single answer about the space is sufficient. Ratings are always optional.
+const targets27={
+ activities:[1,'今天做过的活动','.group10'],
+ safety:[2,'桥下的安全感','[data-key^="safety|"]'],
+ wishes:[3,'希望优化的地方','.cards10'],
+ trips:[1,'通过桥下的方式','[data-key^="trips|"]',0],
+ rest:[1,'是否坐下休息','[data-key^="rest|"]',1],
+ child:[1,'孩子的活动','#cat-4',4],
+ issues:[3,'遇到的不便','[data-key^="issues|"]'],
+ conditions:[2,'活动时的空间感受','.scale10']
+}
+function required27(){
+ if(data.trips.length&&!data.trips.includes(data.mode))return 'trips'
+ if(!(data.used.length||data.noActivity||data.rest||data.obstacle||data.safety||data.issues.length||
+   data.improvements.length||data.culture||data.future.length||[data.note,data.location,data.want].some(s=>s?.trim())))return 'empty'
+}
+function skipped27(){
+ const items=mainList().filter(c=>!data.scores[c]).map(c=>[1,itemName(c),'#rate-'+c,c==='T1'?0:codes.indexOf(c[0])])
+ if(data.main)for(const [,k] of currentQuestions())if(!data.checks[k])items.push([2,kName(data.main,k),'#rate-'+k])
+ return items
+}
+const mark27='<span class="mark27" aria-hidden="true">!</span>'
+function reviewLink27(){
+ const n=skipped27().length
+ return n?'<button type="button" data-u="review" data-key="" class="review27">'+mark27+n+' 项评分未填（选填）<span>去补填 ›</span></button>':''
+}
+let links27=[]
+function guide27(kind){
+ const optional=kind==='optional',empty=kind==='empty'
+ links27=optional?skipped27():(empty?['activities','safety','wishes']:[kind]).map(k=>targets27[k])
+ const title=optional?'可补填的评分':empty?'还差一项回答':'请核对这道题'
+ const hint=optional?'点题目回去补分。评分是选填项，也可以直接提交。':empty?'请补充一项桥下经历、感受或心愿。以下任选一项即可。':'请检查「'+links27[0][1]+'」的选择，再提交。'
+ const rows=links27.map(([page,name],i)=>'<button type="button" class="row27" data-u="fix" data-key="'+i+'"><small>'+steps10[page]+'</small><span>'+esc(name)+'</span>'+icon('back',18)+'</button>').join('')
+ show(title,'<div class="guide27"><p>'+mark27+'<span>'+hint+'</span></p>'+rows+(optional?'<button type="button" class="primary full" data-u="submitNow" data-key="">直接提交</button>':'')+'</div>')
+ popup.querySelector('.row27')?.focus({preventScroll:true})
+}
+function fix27(i){
+ const target=links27[i]
+ if(!target)return
+ const [page,,selector,group]=target
+ hide()
+ if(page===1)openGroup=group??-1
+ returning27=page!==3
+ goStep13(page)
+ const item=app.querySelector(selector)
+ if(!item)return
+ const details=item.closest('details')
+ if(details)details.open=true
+ const box=item.closest('.ask10,.inner10 .tiles10,details')||item
+ const focus=box.querySelector('button')||item
+ box.classList.add('target27')
+ focus.focus({preventScroll:true})
+ box.scrollIntoView({block:box.offsetHeight>innerHeight-160?'start':'center',behavior:'instant'})
+}
+function retry27(text,allow=true){
+ show('提交未完成','<div class="guide27"><p>'+mark27+'<span>'+esc(text)+'</span></p><p>已填内容仍在当前页面，请不要刷新或关闭。</p>'+
+ (allow?'<button type="button" class="primary full" data-u="retry" data-key="">重新提交</button>':btn('hide','返回问卷','','primary full'))+'</div>')
 }
 async function save10(){
- if(sending)return
+ if(sending||stage!=='visit'||pg!==3)return
+ const problem=required27()
+ if(problem)return guide27(problem)
  sending=true;const go=app.querySelector('.go10')
  go.disabled=true;go.textContent='保存中…'
  const payload={...data,rest:['sat','looked','none'][opt10.rest.indexOf(data.rest)]||null,seconds:(Date.now()-data.start)/1000}
+ const controller=new AbortController()
+ const timer=setTimeout(()=>controller.abort(),18000)
  try{
- const r=await fetch('https://dasha-river-survey.lonegiraffe32.chatgpt.site/api/surveys',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:AbortSignal.timeout(18000)})
- const result=await r.json()
- if(!r.ok||!result.ok||result.id!==data.id)throw Error(result.error||'暂未确认保存。')
+ const r=await fetch('https://dasha-river-survey.lonegiraffe32.chatgpt.site/api/surveys',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:controller.signal})
+ const result=await r.json().catch(()=>({}))
+ if(!r.ok||!result.ok||result.id!==data.id){
+  if(r.status===400&&(result.field==='empty'||Object.hasOwn(targets27,result.field)))return guide27(result.field)
+  if(r.status===409)return retry27('此编号已有一份答卷，当前修改没有覆盖原答卷。请勿重复提交。',false)
+  if(r.status===429)return retry27('提交次数较多，请稍等一分钟再试。')
+  if(r.status===403)return retry27('当前页面无法连接回收服务，请确认使用的是问卷原链接。')
+  if(r.status===400)return retry27('服务器未能识别这份问卷。请联系发放问卷的人，无需逐题重填。',false)
+  return retry27('暂时无法确认提交结果，请稍后重试。')
+ }
  stage='done';app.innerHTML='<div class="v10 end10">'+river10('view')+'<div class="sealend10">'+icon('check',32)+'</div><h1>谢谢您分享桥下的一天</h1><p>'+bridgeName()+' · '+data.bank+'　'+studyName+'已保存</p><p>答卷编号 '+data.id.slice(0,8)+'</p>'+btn('goMap','回到大沙河地图','','primary full')+(openBanks().length===2?'<a href="'+bridgeURL(side==='east'?'west':'east')+'">去看看另一岸 →</a>':'')+'</div>';scrollTo(0,0)
  }catch(err){
- let m=document.getElementById('sendError')
- if(m)m.textContent='未保存。'+(err.message.includes('答卷')||err.message.includes('登录')?err.message:'请检查网络或至少选择一项经历或建议后重试。')
- go.disabled=false;go.textContent='重新提交'
- }finally{sending=false}
+ retry27(controller.signal.aborted?'等待回复超时，请稍后重试。':'暂时连不上回收服务，请检查网络后重试。')
+ }finally{
+  clearTimeout(timer)
+  sending=false
+  if(stage==='visit'){go.disabled=false;go.textContent='重新提交'}
+ }
 }
 document.addEventListener('change',e=>{
  const g=e.target.dataset.reason
@@ -2062,6 +2130,9 @@ document.addEventListener('click',e=>{
  const {u,key}=b.dataset,[k,x]=key.split('|')
  let anchor=''
  switch(u){
+ case 'fix':return fix27(+key)
+ case 'retry':case 'submitNow':hide();return save10()
+ case 'review':return guide27('optional')
  case 'step':if(+key<=reached13)goStep13(+key);return
  case 'map':case 'back':
  if(stage==='done')return
