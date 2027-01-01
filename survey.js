@@ -1763,6 +1763,8 @@ document.addEventListener('click',e=>{
 });
 window.addEventListener('resize',()=>{if(stage==='map'&&view){if(cameraKind==="all")fit();else if(cameraKind==="center")centerOn(current);paint()}});
 function launch(){
+ if(params.get('connection')==='1')return connection28()
+ if(params.get('recover')==='1')return recover28()
  const requested=params.get('bridge')
  const bridgeIndex=Number((requested||'14').replace(/^b/i,''))
  const valid=Number.isInteger(bridgeIndex)&&bridgeIndex>=1&&bridgeIndex<=29
@@ -2087,9 +2089,92 @@ function fix27(i){
  focus.focus({preventScroll:true})
  box.scrollIntoView({block:box.offsetHeight>innerHeight-160?'start':'center',behavior:'instant'})
 }
+// Both hosts post the same JSON text. text/plain is CORS-safelisted and
+// avoids a separate preflight on cross-origin embedded mobile browsers.
+async function post28(payload,type='text/plain;charset=UTF-8'){
+ const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),18000)
+ try{
+  const r=await fetch('https://dasha-river-survey.lonegiraffe32.chatgpt.site/api/surveys',{method:'POST',credentials:'omit',headers:{'Content-Type':type},body:JSON.stringify(payload),signal:ctl.signal})
+  const result=await r.json().catch(()=>({}))
+  return {r,result}
+ }finally{clearTimeout(timer)}
+}
+function connection28(){
+ stage='connection'
+ app.innerHTML='<div class="v10 end10"><h1>回收服务检测</h1><p>测试当前浏览器能否收到回执。检测不会提交个人答卷。</p><button type="button" id="test28" class="primary full">开始检测</button><div role="status" id="log28"></div><a href="./">返回地图</a></div>'
+ const button=document.getElementById('test28'),log=document.getElementById('log28')
+ button.onclick=async()=>{
+  button.disabled=true
+  log.textContent='正在检测…'
+  const check=async(label,type)=>{
+   const nonce=crypto.randomUUID()
+   try{
+    const {r,result}=await post28({probe:nonce},type)
+    return label+(r.ok&&result.probe===nonce?'已收到回执':'未能确认（'+r.status+'）')
+   }catch(e){return label+(e.name==='AbortError'?'等待超时':'连接未完成')}
+  }
+  const lines=await Promise.all([check('当前提交方式 · '),check('旧版提交方式 · ','application/json')])
+  log.innerHTML=lines.map(line=>'<p>'+esc(line)+'</p>').join('')
+  button.disabled=false
+ }
+}
+function code28(payload){
+ const {id,version,bridge,bank,dataset,used,scores,main,checks,triggers,trips,mode,rest,proxy,noActivity,age,gender,freq,freqOther,other,purposes,recall,obstacle,reason,why,note,outcome,fulfil,safety,context6,period6,improvements,suggestion,culture,ideas,issues,location:place,future,want,seconds}=payload
+ const record={id,version,bridge,bank,dataset,used,scores,main,checks,triggers,trips,mode,rest,proxy,noActivity,age,gender,freq,freqOther:freq==='其他'?freqOther:undefined,other:purposes.includes('其他')?other:undefined,purposes,recall,obstacle,reason,why,note,outcome,fulfil,safety,context6:safeLevels.slice(0,3).includes(safety)?context6:undefined,period6,improvements,suggestion:improvements.includes('其他')?suggestion:undefined,culture,ideas,issues,location:place,future,want,seconds}
+ return 'DSH1-'+btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(record))))
+}
+function backup28(){
+ const code=code28(payload28())
+ show('保留答卷','<div class="guide27"><p>答卷码包含您的回答。请自行保管，或仅交给调研人员，请勿公开。</p><textarea id="saved28" aria-label="答卷码" rows="3" readonly>'+esc(code)+'</textarea><button type="button" class="primary full" id="copy28">复制答卷码</button><p role="status" id="status28"></p><p>复制后，可在网络畅通的浏览器中打开下方页面，粘贴答卷码并提交。原页面也可以继续重试。</p><a target="_blank" rel="noopener noreferrer" href="./?recover=1">打开答卷补交页 ↗</a></div>')
+ const input=document.getElementById('saved28'),status=document.getElementById('status28')
+ document.getElementById('copy28').onclick=async()=>{
+  try{await navigator.clipboard.writeText(code);status.textContent='已复制。请妥善保存，尚未确认回收。'}
+  catch{input.focus();input.select();status.textContent='请长按文本框，全选并复制答卷码。'}
+ }
+}
+function decode28(input){
+ const s=input.trim().replace(/\s/g,'')
+ if(!s.startsWith('DSH1-')||s.length>33000)throw Error()
+ const payload=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s.slice(5)),x=>x.charCodeAt(0))))
+ const {bridge,bank,version,dataset,id,used}=payload
+ if(!/^B\d{2}$/.test(bridge)||!['东岸','西岸'].includes(bank)||!shoreFor(bank,Number(bridge.slice(1)))||version!==12||dataset!=='field'||!Array.isArray(used)||typeof id!=='string'||!/^[a-f0-9-]{36}$/.test(id))throw Error()
+ return payload
+}
+function recover28(){
+ stage='recover'
+ app.innerHTML='<div class="v10"><div class="intro10"><h1>补交答卷</h1><p>粘贴之前复制的完整答卷码，核对桥名和岸别后再提交。相同编号只会回收一次。</p></div><textarea id="restore28" rows="4" placeholder="粘贴 DSH1- 开头的答卷码" aria-label="答卷码"></textarea><p id="summary28" role="status"></p><button type="button" id="send28" class="primary full" disabled>确认补交</button><p class="hint10"><a href="./">回到大沙河地图</a></p></div>'
+ const input=document.getElementById('restore28'),summary=document.getElementById('summary28'),send=document.getElementById('send28')
+ input.oninput=()=>{
+  send.disabled=true;summary.textContent=''
+  if(!input.value.trim())return
+  try{
+   const p=decode28(input.value)
+   summary.textContent=sites[Number(p.bridge.slice(1))-1].name+' · '+p.bank+' · '+p.id.slice(0,8)
+   send.disabled=false
+  }catch{summary.textContent='未识别完整答卷码，请重新复制。'}
+ }
+ send.onclick=async()=>{
+  if(send.disabled)return
+  const p=decode28(input.value)
+  send.disabled=true;input.readOnly=true;summary.textContent='正在确认回执…'
+  try{
+   const {r,result}=await post28(p)
+   if(r.ok&&result.ok&&result.id===p.id){
+    input.value='';input.hidden=true;send.hidden=true
+    summary.textContent='已确认回收，答卷编号 '+p.id.slice(0,8)+'。'
+    return
+   }
+   summary.textContent=r.status===409?'此编号已有答卷，未覆盖原有内容。':r.status===400?'答卷码内容有误，请核对。':'尚未确认回收，请稍后重试。'
+  }catch{summary.textContent='未收到回执，请保留答卷码，换个网络后重试。'}
+  send.disabled=false;input.readOnly=false
+ }
+}
+function payload28(){
+ return {...data,rest:['sat','looked','none'][opt10.rest.indexOf(data.rest)]||null,seconds:(Date.now()-data.start)/1000}
+}
 function retry27(text,allow=true){
- show('提交未完成','<div class="guide27"><p>'+mark27+'<span>'+esc(text)+'</span></p><p>已填内容仍在当前页面，请不要刷新或关闭。</p>'+
- (allow?'<button type="button" class="primary full" data-u="retry" data-key="">重新提交</button>':btn('hide','返回问卷','','primary full'))+'</div>')
+ show('提交未完成','<div class="guide27"><p>'+mark27+'<span>'+esc(text)+'</span></p><p>回答仍在本页。可以切换网络后重试，或先复制答卷码，稍后补交。</p>'+
+ (allow?'<button type="button" class="primary full" data-u="retry" data-key="">重新提交</button>':btn('hide','返回问卷','','primary full'))+'<button type="button" class="full" data-u="backup" data-key="">保留答卷，稍后补交</button></div>')
 }
 async function save10(){
  if(sending||stage!=='visit'||pg!==3)return
@@ -2097,12 +2182,8 @@ async function save10(){
  if(problem)return guide27(problem)
  sending=true;const go=app.querySelector('.go10')
  go.disabled=true;go.textContent='保存中…'
- const payload={...data,rest:['sat','looked','none'][opt10.rest.indexOf(data.rest)]||null,seconds:(Date.now()-data.start)/1000}
- const controller=new AbortController()
- const timer=setTimeout(()=>controller.abort(),18000)
  try{
- const r=await fetch('https://dasha-river-survey.lonegiraffe32.chatgpt.site/api/surveys',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:controller.signal})
- const result=await r.json().catch(()=>({}))
+ const {r,result}=await post28(payload28())
  if(!r.ok||!result.ok||result.id!==data.id){
   if(r.status===400&&(result.field==='empty'||Object.hasOwn(targets27,result.field)))return guide27(result.field)
   if(r.status===409)return retry27('此编号已有一份答卷，当前修改没有覆盖原答卷。请勿重复提交。',false)
@@ -2113,9 +2194,8 @@ async function save10(){
  }
  stage='done';app.innerHTML='<div class="v10 end10">'+river10('view')+'<div class="sealend10">'+icon('check',32)+'</div><h1>谢谢您分享桥下的一天</h1><p>'+bridgeName()+' · '+data.bank+'　'+studyName+'已保存</p><p>答卷编号 '+data.id.slice(0,8)+'</p>'+btn('goMap','回到大沙河地图','','primary full')+(openBanks().length===2?'<a href="'+bridgeURL(side==='east'?'west':'east')+'">去看看另一岸 →</a>':'')+'</div>';scrollTo(0,0)
  }catch(err){
- retry27(controller.signal.aborted?'等待回复超时，请稍后重试。':'暂时连不上回收服务，请检查网络后重试。')
+ retry27(err.name==='AbortError'?'等待回执超时，尚未确认回收。':'未收到回执。请检查网络，或在系统浏览器中补交。')
  }finally{
-  clearTimeout(timer)
   sending=false
   if(stage==='visit'){go.disabled=false;go.textContent='重新提交'}
  }
@@ -2130,6 +2210,7 @@ document.addEventListener('click',e=>{
  const {u,key}=b.dataset,[k,x]=key.split('|')
  let anchor=''
  switch(u){
+ case 'backup':return backup28()
  case 'fix':return fix27(+key)
  case 'retry':case 'submitNow':hide();return save10()
  case 'review':return guide27('optional')
