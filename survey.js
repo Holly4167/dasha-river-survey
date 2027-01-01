@@ -1811,12 +1811,144 @@ const mainOf=()=>{const a=mainList();return a.length?a[parseInt(data.id.slice(0,
 const qFor=c=>matrix.find(m=>m[1]===c)?.[3].filter(q=>condition15(c,q[1]))||[]
 const arrToggle=(a,x)=>a.includes(x)?a.filter(p=>p!==x):[...a,x]
 const hasGroup=(n,u=data.used)=>u.some(x=>x.startsWith(codes[n])||n===0&&x==='T1')
+// Shared with the static client. Selection is independent of the scores.
+const core29={
+ 'B14东岸':['B1','B3','T1','E3'], 'B14西岸':['B1','B3','A3','E3'],
+ 'B19东岸':['D3','D4'], 'B19西岸':['D3','D4'],
+ 'B20东岸':['B3','D3','D4'], 'B20西岸':['B3','D3','D4']
+}
+const choices29={
+ company:['独自','和成人同行','带孩子','其他'],
+ care:['无需过去','想去但没动身','尝试了，没到达','绕行到达','直接到达'],
+ same:['是','不是','记不清'],
+ passing:['没人经过','照常坐着','收脚或挪位','提前离开','起身时才相遇'],
+ discover:['有','没有','说不清'],
+ source:['网页自填','现场邀请','定向补访'],
+ finish:['直接完成','调整后完成','中途停止','说不清'],
+ cause:['人多或占用','光线或噪声','管理规定','个人原因','其他','说不清']
+}
+function plan29(bridge,bank,eligible,id){
+ const core=core29[bridge+bank]||[]
+ const fixed=eligible.filter(c=>core.includes(c))
+ const others=eligible.filter(c=>!core.includes(c))
+ const sample=others.length?others[parseInt(id.slice(0,8),16)%others.length]:null
+ return {fixed,sample}
+}
+
+const entry29=new URLSearchParams(location.search)
+function init29(){
+ if(!core29[data.bridge+data.bank])return
+ data.version=13
+ const p=entry29
+ const source=({invite:'现场邀请',interview:'定向补访'})[p.get('via')]
+ data.follow={events:{},causes:{},source:choices29.source.includes(source)?source:'网页自填',session:(p.get('slot')||'').replace(/[^a-zA-Z0-9_-]/g,'').slice(0,24)}
+}
+function eligible29(){return plan29(data.bridge,data.bank,mainList(),data.id)}
+function difficult29(c){
+ return [1,2].includes(data.scores[c])||choices29.finish.slice(1,3).includes(data.follow.events[c]?.finish)
+}
+function shown29(c,e){
+ return qFor(c).filter(([t,k])=>(t==='常规'||e.triggers.includes(k))&&!(k==='K02'&&c==='B3'&&e.passing===choices29.passing[0]))
+}
+function sync29(){
+ const f=data.follow,{fixed,sample}=eligible29()
+ if(!fixed.length||sample!==f.sample)f.sampleOpen=false
+ f.sample=sample
+ const ids=[...fixed,...(sample&&(!fixed.length||f.sampleOpen)?[sample]:[])]
+ const changed=ids.join()!==Object.keys(f.events).join()
+ f.events=Object.fromEntries(ids.map(c=>[c,f.events[c]||{checks:{},triggers:[]}]))
+ if(!active('D3')||!active('D4'))delete f.same
+ if(f.care!=='想去但没动身')delete f.careNote
+ if(!data.obstacle)delete f.obstacleStage
+ if(f.discover!=='有')delete f.interest
+ if(f.events.D4)f.events.D4.finish=choices29.finish[[0,0,2,1,0][choices29.care.indexOf(f.care)]]||null
+ for(const c in f.causes)if(!active(c)||!difficult29(c))delete f.causes[c]
+ return changed
+}
+function chips29(k,opts=choices29[k],obj=data.follow,c=''){
+ return '<div class="chips29">'+opts.map(v=>tag('v29',[c,k,v].join('|'),esc(v),obj[k]===v)).join('')+'</div>'
+}
+function note29(field,label,c=''){
+ const d=c?data.follow.events[c]:data.follow
+ return '<input class="note29" type="text" data-note29="'+c+'|'+field+'" value="'+esc(d[field])+'" maxlength="130" placeholder="'+label+'" aria-label="'+label+'">'
+}
+function care29(){
+ const f=data.follow
+ return use10('D3')+'<p>照看孩子时，需要走到孩子身边吗？</p>'+chips29('care')+
+ (f.care==='想去但没动身'?note29('careNote','为什么没动身？（选填）'):'')+rate10('D4')
+}
+function wish29(){
+ const f=data.follow
+ return ask10('今天有没有什么想了解、却不太清楚的事物？',chips29('discover')+
+ (f.discover==='有'?note29('interest','是什么？您当时怎么了解的？（选填）'):'')+
+ (f.discover==='有'||data.culture?ask10('希望增加大沙河历史或自然科普内容吗？',tiles('culture')+(data.culture===culture[0]?'<p>想看什么？最多选两项。</p>'+tiles('ideas'):'')):!f.discover?'':'<details class="optional10"><summary>补充历史或自然科普偏好（选填）</summary>'+tiles('culture')+'</details>'),'选填')
+}
+function scale29(c,k,e){
+ const v=e.checks[k],label=kName(c,k)
+ return '<div class="scale10" id="rate-'+c+'-'+k+'" role="group" aria-label="'+esc(label)+'"><strong>'+esc(label)+'</strong><div class="levels10">'+effect.map((t,i)=>tag('v29',c+'|'+k+'|'+(i+1),'<b>'+(i+1)+'</b>'+t,v===i+1,'rate10')).join('')+'</div><div class="skip10">'+tag('v29',c+'|'+k+'|X','难判断',v==='X')+tag('v29',c+'|'+k+'|Z','没遇到',v==='Z')+'</div></div>'
+}
+function cause29(c){
+ const d=data.follow.causes
+ const list=[...qFor(c).map(([,k])=>[k,kName(c,k)]),...choices29.cause.map(x=>[x,x])]
+ return '<label class="cause29">'+esc(itemName(c))+' · 最主要的影响<select data-cause29="'+c+'"><option value="">请选择（选填）</option>'+list.map(([k,t])=>'<option value="'+esc(k)+'" '+(d[c]===k?'selected':'')+'>'+esc(t)+'</option>').join('')+'</select></label>'
+}
+function card29(c,e){
+ const more=qFor(c).filter(([t])=>t==='情境')
+ const extra=more.length?'<details class="context29 ctx'+c+'" open><summary>遇到哪些情况？可多选或跳过</summary><div class="chips29">'+more.map(([,k,,h])=>tag('v29',c+'|trigger|'+k,current!==14&&k==='K06'&&['D1','D2'].includes(c)?'在通道边停留':esc(h),e.triggers.includes(k))).join('')+tag('v29',c+'|none|yes','以上都没有',!!e.none)+'</div></details>':''
+ return '<section class="follow29"><h2>'+esc(c==='A2'?data.mode+'通过':itemName(c))+'</h2>'+
+ (c==='B3'?'<p>坐着休息时，座前有人经过吗？</p>'+chips29('passing',choices29.passing,e,c):'')+
+ shown29(c,e).filter(x=>x[0]==='常规').map(([,k])=>scale29(c,k,e)).join('')+extra+
+ shown29(c,e).filter(x=>x[0]==='情境').map(([,k])=>scale29(c,k,e)).join('')+
+ (c==='D4'?'':'<p>最后做成了吗？</p>'+chips29('finish',choices29.finish,e,c))+
+ (difficult29(c)?cause29(c):'')+note29('place',c==='D3'?'您和孩子分别在哪儿？（选填）':c==='D4'?'从哪里走，经过了哪里？（选填）':'具体在哪儿？（选填）',c)+'</section>'
+}
+function details29(){
+ const f=data.follow,{fixed,sample}=eligible29()
+ const outside=mainList().filter(c=>!f.events[c]&&difficult29(c))
+ return intro10('回想最近一次经历','哪些地方帮了忙，哪些碍了事？按实际情况点选。下面的题都可跳过。')+
+ (active('D3')&&active('D4')?ask10('看孩子和走过去，是同一次、同一个孩子、同一起点吗？',chips29('same')):'')+
+ Object.entries(f.events).map(([c,e])=>card29(c,e)).join('')+
+ (fixed.length&&sample&&!f.sampleOpen?tag('v29','|more|yes','再说说「'+esc(itemName(sample))+'」（选填）',false,'act10'):'')+
+ outside.map(cause29).join('')+
+ (pending12().length?'<details class="optional10 recall29"><summary>补充以前的经历（选填）</summary>'+recall12()+'</details>':'')+safety13()
+}
+function click29(key){
+ const [c,k,x]=key.split('|'),f=data.follow,e=c?f.events[c]:f
+ if(k==='more')f.sampleOpen=true
+ else if(k==='trigger'){e.triggers=arrToggle(e.triggers,x);e.none=false;delete e.checks[x]}
+ else if(k==='none'){e.none=!e.none;for(const j of e.triggers)delete e.checks[j];e.triggers=[]}
+ else if(/^K/.test(k)){const v=+x||x;if(e.checks[k]===v)delete e.checks[k];else e.checks[k]=v}
+ else {
+  e[k]=e[k]===x?null:x
+  if(k==='care'){
+   if(active('D4')&&choices29.care.indexOf(f.care)<2)setUse('D4',false)
+   delete f.careNote;delete f.same
+   if(choices29.care.indexOf(f.care)>=2)setUse('D4',true)
+  }
+  if(k==='passing'&&e.passing===choices29.passing[0])delete e.checks.K02
+ }
+ if(pg===2)sync29()
+ if(f.discover!=='有')delete f.interest
+ if(k==='discover'&&!f.discover){data.culture=null;data.ideas=[]}
+}
+document.addEventListener('input',e=>{
+ if(!e.target.dataset.note29||!data?.follow)return
+ const [c,k]=e.target.dataset.note29.split('|')
+ ;(c?data.follow.events[c]:data.follow)[k]=e.target.value
+})
+document.addEventListener('change',e=>{
+ const c=e.target.dataset.cause29
+ if(c&&data?.follow){if(e.target.value)data.follow.causes[c]=e.target.value;else delete data.follow.causes[c]}
+})
+
+if(document.head){const sheet29=document.createElement("style");sheet29.textContent='.v10 .follow29{padding:15px;margin:15px 0;border:1px solid #d5e3d9;background:#fff;border-radius:18px;box-shadow:0 3px 9px #154e3407}.follow29 h2{margin:0 0 10px;font-size:19px;color:#155848}.follow29 p,.context29 summary,.cause29{font-size:14px;font-weight:600;margin:10px 0 6px}.context29 summary{cursor:pointer;padding:7px 0;color:#316c5a}.chips29{display:flex;flex-wrap:wrap;gap:6px;margin:5px 0 9px}.v10 .chips29 button{font-size:14px;min-height:40px;border:1px solid #c7dacf;border-radius:11px;background:#f5f9f5;color:#22483c;padding:7px 12px}.v10 .chips29 button.chosen10{background:#176554;color:white;border-color:#176554}.v10 .note29,.v10 .cause29 select{box-sizing:border-box;width:100%;max-width:100%;background:#fcfcfa;color:#26463e;padding:10px;border:1px solid #d6ddd5;border-radius:9px;font:inherit;font-size:16px;margin-top:7px}.cause29{display:block;color:#92552a}.follow29 .scale10{margin:9px 0}.v10 .follow29 .levels10{gap:3px}.v10 .follow29 .rate10{padding-inline:0;font-size:12px}\n';document.head.appendChild(sheet29)}
+
 function start(s){
  if(!shoreFor(s))return
  history.replaceState(null,'',bridgeURL(s))
  returning27=false;side=s;stage='visit';pg=0;reached13=0;openGroup=-1;selectedK=''
  data={bridge:bridgeCode(),version:12,recall:{},dataset,id:crypto.randomUUID(),bank:sides[s],start:Date.now(),used:[],future:[],purposes:[],trips:[],scores:{},checks:{},triggers:[],ideas:[],issues:[],improvements:[]}
- draw10()
+ init29();draw10()
 }
 function tag(act,key,label,on=false,cls='',alt='',tint=''){
  return '<button type="button" data-u="'+act+'" data-key="'+esc(key)+'" '+(alt?'aria-label="'+esc(alt)+'" ':'')+(tint?'style="--t:'+esc(tint)+'" ':'')+'class="tap10 '+cls+(on?' chosen10':'')+'" aria-pressed="'+on+'">'+label+'</button>'
@@ -1890,7 +2022,7 @@ function about10(){
  tiles('purposes',undefined,'grid10')+(data.purposes.includes('其他')?write10('other','其他目的'):'')+
  ask10('您多久来一次'+bridgeName()+''+sides[side]+'桥下？',tiles('freq',undefined,'grid10')+(data.freq==='其他'?write10('freqOther','请写下您的到访频率'):''))
  +ask10('您的年龄段',tiles('age',undefined,'three10'))
- +ask10('您的性别',tiles('gender',undefined,'three10'),'选填')+'<p class="hint10">自愿作答，可跳过。插画中的人物仅作示意，请勿填写个人信息。</p>'
+ +(data.follow?ask10('今天和谁一起来？',chips29('company'),'选填'):'')+ask10('您的性别',tiles('gender',undefined,'three10'),'选填')+'<p class="hint10">自愿作答，可跳过。插画中的人物仅作示意，请勿填写个人信息。</p>'
 }
 function scale10(id,txt,kind='scores',title=''){
  const kk=kind==='checks',val=data[kind][id]
@@ -1899,6 +2031,7 @@ function scale10(id,txt,kind='scores',title=''){
 function rate10(c){return active(c)?scale10(c,c==='D2'&&!offers(1)?'和同伴一起站着停留，容易吗？':visit.items[c][1]):''}
 function use10(c){return '<div class="use10">'+tag('use',c,'<i>'+(active(c)?'✓':'+')+'</i>'+itemName(c),active(c),'act10')+rate10(c)+'</div>'}
 function inside10(i){
+ if(i===3&&data.follow)return '<p>按最近一次经历填写，尝试过但没走到也算。</p>'+use10('D1')+use10('D2')+care29()
  if(i===0)return '<p>您怎样从桥下通过？选用过的方式，中途停下也算。全程推车只选推车。</p>'+tiles('trips')+(data.trips.length>1?'<p>请选最近一次通过的方式，按这次经历评分。</p>'+tiles('mode',data.trips):'')+rate10('A2')+'<p>还经历了哪些情况？点选后可以评分。</p>'+['A1','A3',...(enabled('T1')?['T1']:[])].map(use10).join('')
  if(i===1)return '<p>'+(current===14?'今天在这里坐着歇脚了吗？':'今天在这里歇脚时，您在'+shoreFor().seat+'上坐下来了吗？')+'</p>'+tiles('rest')+rate10('B1')+rate10('B3')+use10('B2')
  if(i===4&&!data.proxy)return data.age===age[0]?'<p>这组题由亲眼看到孩子活动的陪同成人回答。自己的经历可以写在下面的补充栏。</p>':'<p>孩子今天在这里玩过吗？这组题请亲眼看到活动的陪同成人代答。</p>'+tag('proxy','','我是陪同成人，亲眼看到了')
@@ -1907,12 +2040,12 @@ function inside10(i){
 }
 function experience10(){
  const more=inventory(side).filter(x=>x[2]==='O')
- return intro10('今天，您在这里做了什么？','点图中人物或下方类别，选做过的事并打分。没做的直接略过。')+river10('act')+
+ return intro10('今天，您在这里做了什么？','点图中人物或下方类别，选今天做过或尝试过的事。每项按最近一次评分。')+river10('act')+
  '<div class="guide10">1 分很困难，5 分很容易。'+(shoreFor().unpictured?'交往经历可在下方补选。':'图中人物仅示意。')+'</div>'+
  visit.groups.map((t,i)=>!offers(i)?'':'<div class="group10" id="cat-'+i+'" style="--t:'+tints[i]+';--p:'+categories8[i][4]+'">'+tag('group',i+1,ink(i)+'<span>'+t+'<small>'+groupDesc(i)+'</small></span><em>'+(hasGroup(i)?'✓ ':'')+(openGroup===i?'−':'+')+'</em>',openGroup===i,'fold10')+(openGroup===i?'<div class="inner10">'+inside10(i)+'</div>':'')+'</div>').join('')+
  ask10(more.length?'还做过这些事吗？':'还有其他活动吗？','<div class="tiles10">'+more.map(([id,name])=>tag('use',id,name,active(id))).join('')+'</div>'+write10('note','平时在这边桥下，您还做过哪些上面没提到的事？可以写下具体位置。（选填）'),'选填')+
  (!data.used.length?tag('none','','以上活动都没做过',data.noActivity,'none10'):'')+
- '<details class="optional10" '+(data.obstacle?'open':'')+'><summary>有活动没做成？可以补充原因</summary>'+tiles('obstacle')+(data.obstacle?tiles('reason')+write10('why','当时在哪里，后来怎么办？（选填）'):'')+'</details>'
+ '<details class="optional10" '+(data.obstacle?'open':'')+'><summary>有活动没做成？可以补充原因</summary>'+tiles('obstacle')+(data.obstacle?(data.follow?chips29('obstacleStage',['想做，没开始','试了没做成','换到别处完成']):'')+tiles('reason')+write10('why','当时在哪里，后来怎么办？（选填）'):'')+'</details>'
 }
 const kName=(c,k)=>current!==14&&k==='K05'&&c==='B1'?shoreFor().seat+'的高度、宽度和位置':current!==14&&['D1','D2'].includes(c)&&k==='K06'?'边缘可供停留的空间':({
  A3K02:'与来人错身的余宽',B1K05:'座位的位置、高度和进深',B1K06:'座位前的平台余地',B1K07:'坡面对身体的支撑',B2K04:'阴影覆盖身体的范围',B3K09:'旁边集体活动占用的空间',C3K09:'表演和围观可用的空地',D3K08:'栏杆对看护视线的影响',D4K08:'栏杆开口的位置与宽度',E2K08:'栏杆对孩子视线的影响',E3K02:'坡脚与步道相接的位置',E3K06:'坡脚平台的缓冲余地',T1K06:'平台上站稳和转身的余地'
@@ -1952,6 +2085,7 @@ function safety13(){
  +ask10('您今天什么时候来过这里？',tiles('period6'))
 }
 function details10(){
+ if(data.follow)return details29()
  if(!data.main)return (pending12().length?recall12():intro10('今天在桥下的感受如何？','请按您今天在这一岸的实际感受填写。'))+safety13()
  const c=data.main,qs=qFor(c),more=qs.filter(a=>a[0]==='情境')
  const applicable=currentQuestions()
@@ -1971,7 +2105,7 @@ function wish10(){
  '<div class="picked13" role="status" aria-live="polite"><strong>已选 '+count+' / 3</strong><span>'+list+'</span></div>'+
  '<div class="cards10">'+visit.improvements.map((t,i)=>!siteOptions14('improvements',visit.improvements).includes(t)?'':tag('choose','improvements|'+t,ink(ill[i])+'<span>'+t+'</span>',data.improvements.includes(t),'card10','',tints[i%5])).join('')+'</div>'+
  (data.improvements.includes('其他')?write10('suggestion','其他改善建议（选填）'):'')+
- ask10('希望增加大沙河历史或自然科普内容吗？',tiles('culture')+(data.culture===culture[0]?'<p>想看什么？最多选两项。</p>'+tiles('ideas'):''))
+ (data.follow?wish29():ask10('希望增加大沙河历史或自然科普内容吗？',tiles('culture')+(data.culture===culture[0]?'<p>想看什么？最多选两项。</p>'+tiles('ideas'):'')))
  +'<details class="optional10" '+(data.issues.length?'open':'')+'><summary>补充不便之处和具体位置（选填）</summary><p>今天有哪些不方便？最多两项。</p>'+tiles('issues')+write10('location','当时在哪里、发生了什么？')+'</details>'+
  '<details class="future11" '+(data.future.length||data.want?'open':'')+'><summary>以后，您还希望在这里做什么？<small>选填</small></summary><div class="stamps10">'+
  visit.groups.map((t,i)=>!offers(i)?'':tag('choose','future|'+t,ink(i)+'<span>'+t+'</span>',data.future.includes(t),'seal10','',tints[i])).join('')+'</div>'+write10('want','写下您希望在桥下开展的具体活动')+'</details>'+
@@ -1990,21 +2124,21 @@ function choose10(k,x){
   if(a.length>cap){toast('最多选 '+cap+' 项，点已选项可取消');return}
   data[k]=a
   if(k==='trips'){
-   if(!a.includes(data.mode)){data.mode=a[0];delete data.scores.A2;if(data.main==='A2')data.main=null}
+   if(!a.includes(data.mode)){data.mode=a[0];delete data.scores.A2;if(data.follow){delete data.follow.events.A2;delete data.follow.causes.A2;}if(data.main==='A2')data.main=null}
    setUse('A2',!!a.length)
   }
  }else{
-  if(k==='mode'&&x!==data.mode){delete data.scores.A2;if(data.main==='A2')data.main=null}
+  if(k==='mode'&&x!==data.mode){delete data.scores.A2;if(data.follow){delete data.follow.events.A2;delete data.follow.causes.A2;}if(data.main==='A2')data.main=null}
   data[k]=x===data[k]&&k!=='mode'?null:x
   if(k==='age'&&x===age[0]){data.proxy=false;for(let c of ['E1','E2','E3'])setUse(c,false)}
-  if(k==='obstacle'){data.reason=null;data.why=''}
+  if(k==='obstacle'){if(data.follow)delete data.follow.obstacleStage;data.reason=null;data.why=''}
   if(k==='culture'&&data[k]!==culture[0])data.ideas=[]
  }
 }
 function setUse(c,on){
  if(on!==active(c))data.used=arrToggle(data.used,c)
  if(on)delete data.recall[c==='O7'?'E':c[0]]
- if(!on){delete data.scores[c];if(data.main===c)data.main=null}
+ if(!on){if(data.follow){delete data.follow.events[c];delete data.follow.causes[c];if(c==='D3'||c==='D4')delete data.follow.same}delete data.scores[c];if(data.main===c)data.main=null}
  else data.noActivity=false
 }
 function jump10(id){
@@ -2014,14 +2148,14 @@ function jump10(id){
 function goStep13(target){
  if(sending||!Number.isInteger(target)||target<0||target>3||pg===target)return
  if(pg<=1&&target>=2){
-  const current=mainOf()
-  const changed=data.main!==current
+  const current=data.follow?null:mainOf()
+  const changed=data.follow?sync29():data.main!==current
   if(changed||!current){
    data.main=current;data.checks={};data.triggers=[];data.fulfil=null;data.outcome=null;selectedK=''
   }
   const todo=pending12()
   for(const g of Object.keys(data.recall))if(!todo.includes(g))delete data.recall[g]
-  if(target===3&&changed&&current){
+  if(target===3&&changed&&(current||data.follow)){
    target=2
    toast('活动已变更，请查看相应的感受题。心愿已保留。')
   }
@@ -2048,11 +2182,12 @@ const targets27={
 }
 function required27(){
  if(data.trips.length&&!data.trips.includes(data.mode))return 'trips'
- if(!(data.used.length||data.noActivity||data.rest||data.obstacle||data.safety||data.issues.length||
+ if(!(data.follow?.discover||data.follow?.care||data.used.length||data.noActivity||data.rest||data.obstacle||data.safety||data.issues.length||
    data.improvements.length||data.culture||data.future.length||[data.note,data.location,data.want].some(s=>s?.trim())))return 'empty'
 }
 function skipped27(){
  const items=mainList().filter(c=>!data.scores[c]).map(c=>[1,itemName(c),'#rate-'+c,c==='T1'?0:codes.indexOf(c[0])])
+ if(data.follow)for(const [c,e] of Object.entries(data.follow.events))for(const [,k] of shown29(c,e))if(!e.checks[k])items.push([2,itemName(c)+' · '+kName(c,k),'#rate-'+c+'-'+k])
  if(data.main)for(const [,k] of currentQuestions())if(!data.checks[k])items.push([2,kName(data.main,k),'#rate-'+k])
  return items
 }
@@ -2120,7 +2255,7 @@ function connection28(){
 }
 function code28(payload){
  const {id,version,bridge,bank,dataset,used,scores,main,checks,triggers,trips,mode,rest,proxy,noActivity,age,gender,freq,freqOther,other,purposes,recall,obstacle,reason,why,note,outcome,fulfil,safety,context6,period6,improvements,suggestion,culture,ideas,issues,location:place,future,want,seconds}=payload
- const record={id,version,bridge,bank,dataset,used,scores,main,checks,triggers,trips,mode,rest,proxy,noActivity,age,gender,freq,freqOther:freq==='其他'?freqOther:undefined,other:purposes.includes('其他')?other:undefined,purposes,recall,obstacle,reason,why,note,outcome,fulfil,safety,context6:safeLevels.slice(0,3).includes(safety)?context6:undefined,period6,improvements,suggestion:improvements.includes('其他')?suggestion:undefined,culture,ideas,issues,location:place,future,want,seconds}
+ const record={follow:payload.follow,id,version,bridge,bank,dataset,used,scores,main,checks,triggers,trips,mode,rest,proxy,noActivity,age,gender,freq,freqOther:freq==='其他'?freqOther:undefined,other:purposes.includes('其他')?other:undefined,purposes,recall,obstacle,reason,why,note,outcome,fulfil,safety,context6:safeLevels.slice(0,3).includes(safety)?context6:undefined,period6,improvements,suggestion:improvements.includes('其他')?suggestion:undefined,culture,ideas,issues,location:place,future,want,seconds}
  return 'DSH1-'+btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(record))))
 }
 function backup28(){
@@ -2137,7 +2272,7 @@ function decode28(input){
  if(!s.startsWith('DSH1-')||s.length>33000)throw Error()
  const payload=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s.slice(5)),x=>x.charCodeAt(0))))
  const {bridge,bank,version,dataset,id,used}=payload
- if(!/^B\d{2}$/.test(bridge)||!['东岸','西岸'].includes(bank)||!shoreFor(bank,Number(bridge.slice(1)))||version!==12||dataset!=='field'||!Array.isArray(used)||typeof id!=='string'||!/^[a-f0-9-]{36}$/.test(id))throw Error()
+ if(!/^B\d{2}$/.test(bridge)||!['东岸','西岸'].includes(bank)||!shoreFor(bank,Number(bridge.slice(1)))||![12,13].includes(version)||dataset!=='field'||!Array.isArray(used)||typeof id!=='string'||!/^[a-f0-9-]{36}$/.test(id))throw Error()
  return payload
 }
 function recover28(){
@@ -2210,6 +2345,7 @@ document.addEventListener('click',e=>{
  const {u,key}=b.dataset,[k,x]=key.split('|')
  let anchor=''
  switch(u){
+ case 'v29':click29(key);break
  case 'backup':return backup28()
  case 'fix':return fix27(+key)
  case 'retry':case 'submitNow':hide();return save10()
@@ -2252,7 +2388,7 @@ document.addEventListener('click',e=>{
  }
  const savedOpen=Array.from(document.querySelectorAll('.v10 details[open]'),n=>n.className)
  const yy=scrollY;draw10(true)
- for(const name of savedOpen){const n=document.querySelector('details.'+name);if(n)n.open=true}
+ for(const name of savedOpen){const n=document.querySelector('details.'+name.split(' ').join('.'));if(n)n.open=true}
  if(savedOpen.length)scrollTo(0,yy)
  if(anchor){
  const a=document.getElementById(anchor)
