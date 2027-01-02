@@ -1,1437 +1,8 @@
 'use strict';
 const revision='12';
-window.visit={
- "gender": ["男", "女", "不愿透露"],
- "groups": [
-  "通行",
-  "休息乘凉",
-  "运动娱乐",
-  "交流陪伴",
-  "玩耍探索"
- ],
- "recognized": [
-  "通行",
-  "休息乘凉",
-  "运动娱乐",
-  "交流陪伴",
-  "玩耍探索",
-  "其他",
-  "没特别留意",
-  "都不适合"
- ],
- "trips": [
-  "步行",
-  "骑自行车",
-  "跑步",
-  "推婴儿车",
-  "推自行车",
-  "其他方式"
- ],
- "purpose10": [
-  "散步放松",
-  "跑步健身",
-  "骑行",
-  "带孩子玩",
-  "休息乘凉",
-  "朋友聚会",
-  "观赏自然",
-  "日常通行",
-  "摄影",
-  "其他"
- ],
- "improvements": [
-  "改善照明",
-  "减少人车干扰",
-  "增加舒适坐处",
-  "改善绿化卫生",
-  "加强临水防护",
-  "保障儿童安全",
-  "增加运动空间",
-  "自然科普互动",
-  "大沙河文化展示",
-  "改善入口指引",
-  "保留现状",
-  "其他"
- ],
- "outcome10": [
-  "直接完成",
-  "调整后完成",
-  "中途停止",
-  "说不清"
- ],
- "items": {
-  "A1": [
-   "找到入口并进入桥下",
-   "从您来的方向找到入口、进入桥下，容易吗？"
-  ],
-  "A2": [
-   "沿河通过",
-   "按这次的通行方式，连续穿过桥下容易吗？"
-  ],
-  "A3": [
-   "与人错身让行",
-   "遇到迎面来的人或车，错身通过容易吗？"
-  ],
-  "B1": [
-   "找座位",
-   "当时找到合适的地方坐下，容易吗？"
-  ],
-  "B2": [
-   "停下乘凉",
-   "想歇脚时，找到能遮住阳光的地方容易吗？"
-  ],
-  "B3": [
-   "坐下休息",
-   "坐下后，不受打扰地继续休息容易吗？"
-  ],
-  "C1": [
-   "个人健身",
-   "在原地伸展手脚、完成动作容易吗？"
-  ],
-  "C2": [
-   "集体锻炼",
-   "和大家保持间距、一起完成动作容易吗？"
-  ],
-  "C3": [
-   "唱歌、跳舞等文艺活动",
-   "按计划唱歌、跳舞或参加其他文艺活动，容易吗？"
-  ],
-  "D1": [
-   "和别人聊天",
-   "聊天时听清对方说话，容易吗？"
-  ],
-  "D2": [
-   "与同伴一起停留",
-   "和同伴一起坐着或站着停留，容易吗？"
-  ],
-  "D3": [
-   "看护孩子",
-   "留在原处，持续看清孩子的活动容易吗？"
-  ],
-  "D4": [
-   "走到孩子身边",
-   "需要过去时，走到孩子身边容易吗？"
-  ],
-  "E1": [
-   "孩子攀爬护坡",
-   "孩子用手脚借力爬上坡面，容易吗？"
-  ],
-  "E2": [
-   "孩子观察动植物",
-   "从孩子的高度看清动植物，容易吗？"
-  ],
-  "E3": [
-   "孩子沿坡滑下",
-   "孩子滑到坡脚时，停稳脚步容易吗？"
-  ],
-  "T1": [
-   "从上层步道下到临栏平台",
-   "走到靠水的木平台，容易吗？"
-  ],
-  "O1": [
-   "观鱼"
-  ],
-  "O2": [
-   "喂鱼"
-  ],
-  "O3": [
-   "钓鱼"
-  ],
-  "O4": [
-   "看鸟"
-  ],
-  "O5": [
-   "倚栏看景"
-  ],
-  "O6": [
-   "拍照"
-  ],
-  "O7": [
-   "陪孩子玩"
-  ],
-  "O8": [
-   "自己沿坡面滑下"
-  ],
-  "O9": [
-   "在岸边观察水生动植物"
-  ],
-  "O10": [
-   "在卵石面上走动"
-  ],
-  "O11": [
-   "轮滑"
-  ],
-  "O12": [
-   "看赛艇或龙舟"
-  ],
-  "O13": [
-   "在低岸停留"
-  ],
-  "O14": [
-   "临栏站立"
-  ],
-  "O15": [
-   "自带坐具歇脚"
-  ],
-  "O16": [
-   "观看表演"
-  ]
- },
- "recall": {
-  "labels": {
-   "C": "锻炼、唱歌或跳舞",
-   "D": "和人聊天、一起停留或照看孩子",
-   "E": "孩子在这里玩耍、观察动植物"
-  },
-  "states": {
-   "past": "以前在这里做过",
-   "known": "知道能做，没做过",
-   "unnoticed": "之前没想到能这样做",
-   "blocked": "想过，但觉得做不了",
-   "na": "与我无关",
-   "unsure": "说不清"
-  },
-  "child": {
-   "past": "孩子以前在这儿玩过",
-   "known": "知道能玩，孩子没玩过",
-   "unnoticed": "之前没想到能这样玩",
-   "blocked": "想过，但觉得玩不了",
-   "na": "没带孩子来过",
-   "unsure": "说不清"
-  },
-  "reasons": {
-   "need": "没有需要",
-   "time": "没时间",
-   "company": "缺少同伴",
-   "gear": "没带用具",
-   "space": "地方不够或被占用",
-   "noise": "太吵或不舒服",
-   "risk": "担心不安全",
-   "rule": "不确定是否允许",
-   "ban": "有明确规定限制",
-   "other": "其他"
-  }
- }
-};
-window.shoreBook={
- "B03-east": {
-  "id": "03e",
-  "ref": "P495",
-  "detail": "木道沿砾坡转弯，外侧是浅水河床",
-  "seat": "",
-  "allowed": [
-   "A1",
-   "A2",
-   "A3"
-  ],
-  "conditions": [
-   "K01",
-   "K02",
-   "K03",
-   "K04",
-   "K10",
-   "K07"
-  ]
- },
- "B06-east": {
-  "id": "06e",
-  "ref": "P481",
-  "detail": "台阶下接木栈道，临河一侧是红色栏杆",
-  "seat": "",
-  "allowed": [
-   "A1",
-   "A2",
-   "A3",
-   "D1",
-   "D2",
-   "O5",
-   "O14",
-   "O15"
-  ],
-  "conditions": [
-   "K01",
-   "K02",
-   "K03",
-   "K04",
-   "K10",
-   "K06",
-   "K07",
-   "K08"
-  ]
- },
- "B07-east": {
-  "id": "07e",
-  "ref": "P475",
-  "detail": "草坡与芦苇之间的石铺小路",
-  "seat": "",
-  "allowed": [
-   "A1",
-   "A2",
-   "A3"
-  ],
-  "conditions": [
-   "K01",
-   "K02",
-   "K03",
-   "K04",
-   "K10",
-   "K07"
-  ]
- },
- "B10-west": {
-  "id": "10w",
-  "ref": "P454",
-  "detail": "斜撑和挡墙之间的木道，入口有侧门",
-  "seat": "",
-  "allowed": [
-   "A1",
-   "A2",
-   "A3"
-  ],
-  "conditions": [
-   "K01",
-   "K02",
-   "K03",
-   "K04",
-   "K10",
-   "K06"
-  ]
- },
- "B11-east": {
-  "id": "11e",
-  "ref": "P444",
-  "detail": "蓝边路与临栏步道，桥面种有花带",
-  "seat": "",
-  "allowed": [
-   "A1",
-   "A2",
-   "A3",
-   "C1",
-   "C2",
-   "C3",
-   "D1",
-   "D2",
-   "D3",
-   "D4",
-   "E2",
-   "O1",
-   "O2",
-   "O5",
-   "O6",
-   "O7",
-   "O14"
-  ],
-  "conditions": [
-   "K01",
-   "K02",
-   "K03",
-   "K04",
-   "K10",
-   "K06",
-   "K08",
-   "K09"
-  ]
- },
- "B11-west": {
-  "id": "11w",
-  "ref": "P431",
-  "detail": "石坎靠坡，柱列与绿带在步道另一侧",
-  "seat": "石坎",
-  "allowed": [
-   "A1",
-   "A2",
-   "A3",
-   "B1",
-   "B2",
-   "B3",
-   "D1",
-   "D2",
-   "O6"
-  ],
-  "conditions": [
-   "K01",
-   "K02",
-   "K03",
-   "K04",
-   "K10",
-   "K05",
-   "K07",
-   "K08"
-  ],
-  "outside": [
-   "K08"
-  ]
- },
- "B12-east": {
-  "id": "12e",
-  "ref": "P425",
-  "detail": "圆柱分隔骑行道和临河木平台",
-  "seat": "石坎",
-  "allowed": [
-   "A1",
-   "A2",
-   "A3",
-   "B1",
-   "B2",
-   "B3",
-   "C1",
-   "C2",
-   "C3",
-   "D1",
-   "D2",
-   "D3",
-   "D4",
-   "E2",
-   "O1",
-   "O2",
-   "O4",
-   "O5",
-   "O6",
-   "O7",
-   "O14",
-   "O16"
-  ],
-  "conditions": [
-   "K01",
-   "K02",
-   "K03",
-   "K04",
-   "K10",
-   "K05",
-   "K06",
-   "K07",
-   "K08",
-   "K09"
-  ]
- },
- "B12-west": {
-  "id": "12w",
-  "ref": "P412",
-  "detail": "低矮石墙与桥墩之间的沿河路",
-  "seat": "石坎",
-  "allowed": [
-   "A1",
-   "A2",
-   "A3",
-   "B1",
-   "B2",
-   "B3",
-   "D1",
-   "D2",
-   "O5",
-   "O14"
-  ],
-  "conditions": [
-   "K01",
-   "K02",
-   "K03",
-   "K04",
-   "K10",
-   "K05",
-   "K06",
-   "K07",
-   "K08"
-  ]
- },
- "B13-east": {
-  "id": "13e",
-  "ref": "P404",
-  "detail": "沿河通道一侧是护坡，另一侧是红色栏杆",
-  "seat": "",
-  "allowed": [
-   "A1",
-   "A2",
-   "A3",
-   "D1",
-   "D2",
-   "D3",
-   "D4",
-   "O5",
-   "O6",
-   "O7",
-   "O14"
-  ],
-  "conditions": [
-   "K01",
-   "K02",
-   "K03",
-   "K04",
-   "K10",
-   "K06",
-   "K08"
-  ],
-  "unpictured": [
-   "D"
-  ]
- },
- "B13-west": {
-  "id": "13w",
-  "ref": "P379",
-  "detail": "白色挡墙与木栏杆夹出的沿岸窄道",
-  "seat": "",
-  "allowed": [
-   "A1",
-   "A2",
-   "A3",
-   "O5",
-   "O6",
-   "O14"
-  ],
-  "conditions": [
-   "K01",
-   "K02",
-   "K03",
-   "K04",
-   "K10",
-   "K08"
-  ]
- },
- "B15-east": {
-  "id": "15e",
-  "ref": "P361",
-  "detail": "草坡下有长椅，木道沿水边延伸",
-  "seat": "长椅",
-  "allowed": [
-   "A1",
-   "A2",
-   "A3",
-   "B1",
-   "B2",
-   "B3",
-   "D1",
-   "D2",
-   "O7"
-  ],
-  "conditions": [
-   "K01",
-   "K02",
-   "K03",
-   "K04",
-   "K10",
-   "K05",
-   "K06"
-  ]
- },
- "B15-west": {
-  "id": "15w",
-  "ref": "P366",
-  "detail": "红拱桥下的坡边长椅，步道在椅子前方",
-  "seat": "长椅",
-  "allowed": [
-   "A1",
-   "A2",
-   "A3",
-   "B1",
-   "B2",
-   "B3",
-   "D1",
-   "D2",
-   "O7"
-  ],
-  "conditions": [
-   "K01",
-   "K02",
-   "K03",
-   "K04",
-   "K10",
-   "K05",
-   "K06"
-  ]
- },
- "B16-east": {
-  "id": "16e",
-  "ref": "P350",
-  "detail": "蓝线旁是护坡，行人走临河一侧的步道",
-  "seat": "",
-  "allowed": [
-   "A1",
-   "A2",
-   "A3",
-   "D3",
-   "D4",
-   "O5",
-   "O7",
-   "O14"
-  ],
-  "conditions": [
-   "K01",
-   "K02",
-   "K03",
-   "K04",
-   "K10",
-   "K08",
-   "K09"
-  ]
- },
- "B16-west": {
-  "id": "16w",
-  "ref": "P332",
-  "detail": "柱间木坐阶，临栏通道在坐阶前",
-  "seat": "木坐阶",
-  "allowed": [
-   "A1",
-   "A2",
-   "A3",
-   "B1",
-   "B2",
-   "B3",
-   "D1",
-   "D2",
-   "O5",
-   "O14"
-  ],
-  "conditions": [
-   "K01",
-   "K02",
-   "K03",
-   "K04",
-   "K10",
-   "K05",
-   "K06",
-   "K07",
-   "K08"
-  ]
- },
- "B17-east": {
-  "id": "17e",
-  "ref": "P325",
-  "detail": "廊桥下方的宽梯和木坐阶，步道在座前",
-  "seat": "木坐阶",
-  "allowed": [
-   "A1",
-   "A2",
-   "A3",
-   "B1",
-   "B2",
-   "B3",
-   "D1",
-   "D2",
-   "D3",
-   "D4",
-   "O5",
-   "O6",
-   "O7",
-   "O14"
-  ],
-  "conditions": [
-   "K01",
-   "K02",
-   "K03",
-   "K04",
-   "K10",
-   "K05",
-   "K06",
-   "K08",
-   "K09"
-  ],
-  "outside": [
-   "K08"
-  ]
- },
- "B17-west": {
-  "id": "17w",
-  "ref": "P323",
-  "detail": "钢桁架下方的沿河步道与临水护栏",
-  "seat": "",
-  "allowed": [
-   "A1",
-   "A2",
-   "A3",
-   "D1",
-   "D2",
-   "O5",
-   "O6",
-   "O14"
-  ],
-  "conditions": [
-   "K01",
-   "K02",
-   "K03",
-   "K04",
-   "K10",
-   "K06",
-   "K08"
-  ]
- },
- "B18-east": {
-  "id": "18e",
-  "ref": "P297",
-  "detail": "蓝线沿车道转弯，紧贴混凝土护坡",
-  "seat": "",
-  "allowed": [
-   "A1",
-   "A2",
-   "A3",
-   "D1",
-   "D2",
-   "D3",
-   "D4",
-   "O5",
-   "O7",
-   "O14"
-  ],
-  "conditions": [
-   "K01",
-   "K02",
-   "K03",
-   "K04",
-   "K10",
-   "K08",
-   "K09"
-  ],
-  "outside": [
-   "K08"
-  ],
-  "unpictured": [
-   "D"
-  ]
- },
- "B18-west": {
-  "id": "18w",
-  "ref": "P290",
-  "detail": "沿河步道外侧是栏杆，内侧为连续坐阶",
-  "seat": "坐阶",
-  "allowed": [
-   "A1",
-   "A2",
-   "A3",
-   "B1",
-   "B2",
-   "B3",
-   "D1",
-   "D2",
-   "O5",
-   "O14"
-  ],
-  "conditions": [
-   "K01",
-   "K02",
-   "K03",
-   "K04",
-   "K10",
-   "K05",
-   "K06",
-   "K07",
-   "K08"
-  ]
- },
- "B19-east": {
-  "id": "19e",
-  "ref": "P267",
-  "detail": "上层路旁是桥柱和砌石坡，下方是浅水岸线",
-  "seat": "",
-  "allowed": [
-   "A1",
-   "A2",
-   "A3",
-   "D1",
-   "D2",
-   "D3",
-   "D4",
-   "E2",
-   "O1",
-   "O2",
-   "O3",
-   "O4",
-   "O7",
-   "O9",
-   "O13"
-  ],
-  "conditions": [
-   "K01",
-   "K02",
-   "K03",
-   "K04",
-   "K10",
-   "K06",
-   "K07",
-   "K09"
-  ]
- },
- "B19-west": {
-  "id": "19w",
-  "ref": "P250",
-  "detail": "桥柱穿过石坡，坡下是近水浅滩",
-  "seat": "",
-  "allowed": [
-   "A1",
-   "A2",
-   "A3",
-   "D1",
-   "D2",
-   "D3",
-   "D4",
-   "E2",
-   "O1",
-   "O3",
-   "O7",
-   "O9",
-   "O13"
-  ],
-  "conditions": [
-   "K01",
-   "K02",
-   "K03",
-   "K04",
-   "K10",
-   "K06",
-   "K07"
-  ]
- },
- "B20-east": {
-  "id": "20e",
-  "ref": "P237",
-  "detail": "木平台与连续坐阶相连，桥下有开敞区域",
-  "seat": "木坐阶",
-  "allowed": [
-   "A1",
-   "A2",
-   "A3",
-   "B1",
-   "B2",
-   "B3",
-   "C1",
-   "C2",
-   "C3",
-   "D1",
-   "D2",
-   "D3",
-   "D4",
-   "E2",
-   "O1",
-   "O2",
-   "O3",
-   "O5",
-   "O6",
-   "O7",
-   "O14",
-   "O16"
-  ],
-  "conditions": [
-   "K01",
-   "K02",
-   "K03",
-   "K04",
-   "K10",
-   "K05",
-   "K06",
-   "K07",
-   "K08",
-   "K09"
-  ]
- },
- "B20-west": {
-  "id": "20w",
-  "ref": "P216",
-  "detail": "靠花池的长座，通行带与临水栏杆并行",
-  "seat": "花池座缘",
-  "allowed": [
-   "A1",
-   "A2",
-   "A3",
-   "B1",
-   "B2",
-   "B3",
-   "D1",
-   "D2",
-   "D3",
-   "D4",
-   "E2",
-   "O1",
-   "O2",
-   "O4",
-   "O5",
-   "O6",
-   "O7",
-   "O14"
-  ],
-  "conditions": [
-   "K01",
-   "K02",
-   "K03",
-   "K04",
-   "K10",
-   "K05",
-   "K06",
-   "K07",
-   "K08",
-   "K09"
-  ]
- },
- "B21-east": {
-  "id": "21e",
-  "ref": "P183",
-  "detail": "绿化紧贴斜撑，桥下通道较窄",
-  "seat": "",
-  "allowed": [
-   "A1",
-   "A2",
-   "A3"
-  ],
-  "conditions": [
-   "K01",
-   "K02",
-   "K03",
-   "K04",
-   "K10",
-   "K07"
-  ]
- },
- "B21-west": {
-  "id": "21w",
-  "ref": "P199",
-  "detail": "斜撑与挡墙之间的沿岸窄道",
-  "seat": "",
-  "allowed": [
-   "A1",
-   "A2",
-   "A3"
-  ],
-  "conditions": [
-   "K01",
-   "K02",
-   "K03",
-   "K04",
-   "K10",
-   "K07"
-  ]
- },
- "B22-east": {
-  "id": "22e",
-  "ref": "P148",
-  "detail": "梁下窄路与木坐阶相邻，靠近绿带",
-  "seat": "木坐阶",
-  "allowed": [
-   "A1",
-   "A2",
-   "A3",
-   "B1",
-   "B2",
-   "B3",
-   "C3",
-   "D1",
-   "D2",
-   "O6",
-   "O16"
-  ],
-  "conditions": [
-   "K01",
-   "K02",
-   "K03",
-   "K04",
-   "K10",
-   "K05",
-   "K06",
-   "K09"
-  ]
- },
- "B22-west": {
-  "id": "22w",
-  "ref": "P154",
-  "detail": "宽木平台一侧是连续的浅色斜墙",
-  "seat": "",
-  "allowed": [
-   "A1",
-   "A2",
-   "A3",
-   "C1",
-   "C2",
-   "D1",
-   "D2",
-   "D3",
-   "D4",
-   "E1",
-   "O6",
-   "O7",
-   "O10"
-  ],
-  "conditions": [
-   "K01",
-   "K02",
-   "K03",
-   "K04",
-   "K10",
-   "K06",
-   "K07",
-   "K09"
-  ]
- },
- "B23-east": {
-  "id": "23e",
-  "ref": "P110",
-  "detail": "蓝边道旁的硬坡和坐台，靠河侧为木平台",
-  "seat": "坐台",
-  "allowed": [
-   "A1",
-   "A2",
-   "A3",
-   "B1",
-   "B2",
-   "B3",
-   "C1",
-   "C2",
-   "C3",
-   "D1",
-   "D2",
-   "D3",
-   "D4",
-   "E1",
-   "O5",
-   "O6",
-   "O7",
-   "O14",
-   "O16"
-  ],
-  "conditions": [
-   "K01",
-   "K02",
-   "K03",
-   "K04",
-   "K10",
-   "K05",
-   "K06",
-   "K07",
-   "K08",
-   "K09"
-  ]
- },
- "B23-west": {
-  "id": "23w",
-  "ref": "P119",
-  "detail": "桥墩旁的分道通路，沿河一侧有栏杆",
-  "seat": "",
-  "allowed": [
-   "A1",
-   "A2",
-   "A3",
-   "D1",
-   "D2",
-   "O5",
-   "O6",
-   "O14"
-  ],
-  "conditions": [
-   "K01",
-   "K02",
-   "K03",
-   "K04",
-   "K10",
-   "K06",
-   "K08"
-  ]
- },
- "B24-east": {
-  "id": "24e",
-  "ref": "P092",
-  "detail": "肋梁下的蓝边道与树池旁步道",
-  "seat": "",
-  "allowed": [
-   "A1",
-   "A2",
-   "A3",
-   "D1",
-   "D2",
-   "O5"
-  ],
-  "conditions": [
-   "K01",
-   "K02",
-   "K03",
-   "K04",
-   "K10",
-   "K06",
-   "K09",
-   "K08"
-  ],
-  "outside": [
-   "K08"
-  ]
- },
- "B24-west": {
-  "id": "24w",
-  "ref": "P071",
-  "detail": "桥柱和绿带之间的窄步道",
-  "seat": "",
-  "allowed": [
-   "A1",
-   "A2",
-   "A3"
-  ],
-  "conditions": [
-   "K01",
-   "K02",
-   "K03",
-   "K04",
-   "K10",
-   "K08"
-  ],
-  "outside": [
-   "K08"
-  ]
- },
- "B25-east": {
-  "id": "25e",
-  "ref": "P097",
-  "detail": "平梁段的蓝边通道、花盆和分隔绿带",
-  "seat": "",
-  "allowed": [
-   "A1",
-   "A2",
-   "A3",
-   "D1",
-   "D2",
-   "O5"
-  ],
-  "conditions": [
-   "K01",
-   "K02",
-   "K03",
-   "K04",
-   "K10",
-   "K06",
-   "K08",
-   "K09"
-  ],
-  "outside": [
-   "K08"
-  ]
- },
- "B25-west": {
-  "id": "25w",
-  "ref": "P064",
-  "detail": "立交桥下有栏杆的窄木道",
-  "seat": "",
-  "allowed": [
-   "A1",
-   "A2",
-   "A3",
-   "O5",
-   "O14"
-  ],
-  "conditions": [
-   "K01",
-   "K02",
-   "K03",
-   "K04",
-   "K10",
-   "K08"
-  ]
- },
- "B26-east": {
-  "id": "26e",
-  "ref": "P051",
-  "detail": "柱列与栏杆之间的沿河路",
-  "seat": "",
-  "allowed": [
-   "A1",
-   "A2",
-   "A3",
-   "D1",
-   "D2",
-   "O5",
-   "O14"
-  ],
-  "conditions": [
-   "K01",
-   "K02",
-   "K03",
-   "K04",
-   "K10",
-   "K06",
-   "K08"
-  ]
- },
- "B26-west": {
-  "id": "26w",
-  "ref": "P050",
-  "detail": "绿带旁的长木座，椅前有骑行通道",
-  "seat": "长木座",
-  "allowed": [
-   "A1",
-   "A2",
-   "A3",
-   "B1",
-   "B2",
-   "B3",
-   "D1",
-   "D2",
-   "O5",
-   "O14"
-  ],
-  "conditions": [
-   "K01",
-   "K02",
-   "K03",
-   "K04",
-   "K10",
-   "K05",
-   "K06",
-   "K08"
-  ]
- },
- "B27-east": {
-  "id": "27e",
-  "ref": "P030",
-  "detail": "低梁下的转弯口，通道在前方汇合",
-  "seat": "",
-  "allowed": [
-   "A1",
-   "A2",
-   "A3",
-   "O5",
-   "O14"
-  ],
-  "conditions": [
-   "K01",
-   "K02",
-   "K03",
-   "K04",
-   "K10",
-   "K07",
-   "K08"
-  ]
- },
- "B27-west": {
-  "id": "27w",
-  "ref": "P029",
-  "detail": "临河步道与草地边的长椅",
-  "seat": "长椅",
-  "allowed": [
-   "A1",
-   "A2",
-   "A3",
-   "B1",
-   "B2",
-   "B3",
-   "D1",
-   "D2",
-   "O5",
-   "O14"
-  ],
-  "conditions": [
-   "K01",
-   "K02",
-   "K03",
-   "K04",
-   "K10",
-   "K05",
-   "K06",
-   "K08"
-  ]
- },
- "B28-east": {
-  "id": "28e",
-  "ref": "P021",
-  "detail": "花桥下的错位围栏和沿河步道",
-  "seat": "",
-  "allowed": [
-   "A1",
-   "A2",
-   "A3",
-   "O5",
-   "O11",
-   "O14"
-  ],
-  "conditions": [
-   "K01",
-   "K02",
-   "K03",
-   "K04",
-   "K10",
-   "K08"
-  ]
- },
- "B28-west": {
-  "id": "28w",
-  "ref": "P023",
-  "detail": "柱间有木质阶座，步道旁是条形绿带",
-  "seat": "木坐阶",
-  "allowed": [
-   "A1",
-   "A2",
-   "A3",
-   "B1",
-   "B2",
-   "B3",
-   "D1",
-   "D2",
-   "O5",
-   "O14"
-  ],
-  "conditions": [
-   "K01",
-   "K02",
-   "K03",
-   "K04",
-   "K10",
-   "K05",
-   "K06",
-   "K08"
-  ],
-  "outside": [
-   "K08"
-  ]
- },
- "B29-east": {
-  "id": "29e",
-  "ref": "P004",
-  "detail": "圆柱旁的临水木平台与石铺路",
-  "seat": "",
-  "allowed": [
-   "A1",
-   "A2",
-   "A3",
-   "C1",
-   "C2",
-   "D1",
-   "D2",
-   "D3",
-   "D4",
-   "E2",
-   "O1",
-   "O4",
-   "O5",
-   "O6",
-   "O7",
-   "O12",
-   "O14"
-  ],
-  "conditions": [
-   "K01",
-   "K02",
-   "K03",
-   "K04",
-   "K10",
-   "K06",
-   "K08",
-   "K09"
-  ]
- },
- "B29-west": {
-  "id": "29w",
-  "ref": "P010",
-  "detail": "通道靠近木平台与绿地，长椅在路边",
-  "seat": "长椅",
-  "allowed": [
-   "A1",
-   "A2",
-   "A3",
-   "B1",
-   "B2",
-   "B3",
-   "C1",
-   "C2",
-   "C3",
-   "D1",
-   "D2",
-   "O5",
-   "O6",
-   "O12",
-   "O14",
-   "O16"
-  ],
-  "conditions": [
-   "K01",
-   "K02",
-   "K03",
-   "K04",
-   "K10",
-   "K05",
-   "K06",
-   "K08",
-   "K09"
-  ]
- },
- "B14-east": {
-  "id": "east",
-  "ref": "P580、P562",
-  "detail": "上层步道、面水坐阶与下层临栏平台",
-  "seat": "坐阶",
-  "allowed": [
-   "A1",
-   "A2",
-   "A3",
-   "B1",
-   "B2",
-   "B3",
-   "C1",
-   "C2",
-   "C3",
-   "D1",
-   "D2",
-   "D3",
-   "D4",
-   "E1",
-   "E2",
-   "E3",
-   "T1",
-   "O1",
-   "O2",
-   "O3",
-   "O4",
-   "O5",
-   "O6",
-   "O7",
-   "O8"
-  ],
-  "conditions": [
-   "K01",
-   "K02",
-   "K03",
-   "K04",
-   "K05",
-   "K06",
-   "K07",
-   "K08",
-   "K09",
-   "K10"
-  ]
- },
- "B14-west": {
-  "id": "west",
-  "ref": "P574、P604",
-  "detail": "木坐台、沿河通道与护坡",
-  "seat": "木坐台",
-  "allowed": [
-   "A1",
-   "A2",
-   "A3",
-   "B1",
-   "B2",
-   "B3",
-   "C1",
-   "C2",
-   "C3",
-   "D1",
-   "D2",
-   "D3",
-   "D4",
-   "E1",
-   "E2",
-   "E3",
-   "O1",
-   "O2",
-   "O3",
-   "O4",
-   "O5",
-   "O6",
-   "O7",
-   "O8"
-  ],
-  "conditions": [
-   "K01",
-   "K02",
-   "K03",
-   "K04",
-   "K05",
-   "K06",
-   "K07",
-   "K08",
-   "K09",
-   "K10"
-  ]
- }
-};
+window.visit={"gender":["男","女","不愿透露"],"groups":["通行","休息乘凉","运动娱乐","交流陪伴","玩耍探索"],"recognized":["通行","休息乘凉","运动娱乐","交流陪伴","玩耍探索","其他","没特别留意","都不适合"],"trips":["步行","骑自行车","跑步","推婴儿车","推自行车","其他方式"],"purpose10":["散步放松","跑步健身","骑行","带孩子玩","休息乘凉","朋友聚会","观赏自然","日常通行","摄影","其他"],"improvements":["改善照明","减少人车干扰","增加舒适坐处","改善绿化卫生","加强临水防护","保障儿童安全","增加运动空间","自然科普互动","大沙河文化展示","改善入口指引","保留现状","其他"],"outcome10":["直接完成","调整后完成","中途停止","说不清"],"items":{"A1":["找到入口并进入桥下","从您来的方向找到入口、进入桥下，容易吗？"],"A2":["沿河通过","按这次的通行方式，连续穿过桥下容易吗？"],"A3":["与人错身让行","遇到迎面来的人或车，错身通过容易吗？"],"B1":["找座位","当时找到合适的地方坐下，容易吗？"],"B2":["停下乘凉","想歇脚时，找到能遮住阳光的地方容易吗？"],"B3":["坐下休息","坐下后，不受打扰地继续休息容易吗？"],"C1":["个人健身","在原地伸展手脚、完成动作容易吗？"],"C2":["集体锻炼","和大家保持间距、一起完成动作容易吗？"],"C3":["唱歌、跳舞等文艺活动","按计划唱歌、跳舞或参加其他文艺活动，容易吗？"],"D1":["和别人聊天","聊天时听清对方说话，容易吗？"],"D2":["与同伴一起停留","和同伴一起坐着或站着停留，容易吗？"],"D3":["看护孩子","留在原处，持续看清孩子的活动容易吗？"],"D4":["走到孩子身边","需要过去时，走到孩子身边容易吗？"],"E1":["孩子攀爬护坡","孩子用手脚借力爬上坡面，容易吗？"],"E2":["孩子观察动植物","从孩子的高度看清动植物，容易吗？"],"E3":["孩子沿坡滑下","孩子滑到坡脚时，停稳脚步容易吗？"],"T1":["从上层步道下到临栏平台","走到靠水的木平台，容易吗？"],"O1":["观鱼"],"O2":["喂鱼"],"O3":["钓鱼"],"O4":["看鸟"],"O5":["倚栏看景"],"O6":["拍照"],"O7":["陪孩子玩"],"O8":["自己沿坡面滑下"],"O9":["在岸边观察水生动植物"],"O10":["在卵石面上走动"],"O11":["轮滑"],"O12":["看赛艇或龙舟"],"O13":["在低岸停留"],"O14":["临栏站立"],"O15":["自带坐具歇脚"],"O16":["观看表演"]},"recall":{"labels":{"C":"锻炼、唱歌或跳舞","D":"和人聊天、一起停留或照看孩子","E":"孩子在这里玩耍、观察动植物"},"states":{"past":"以前在这里做过","known":"知道能做，没做过","unnoticed":"之前没想到能这样做","blocked":"想过，但觉得做不了","na":"与我无关","unsure":"说不清"},"child":{"past":"孩子以前在这儿玩过","known":"知道能玩，孩子没玩过","unnoticed":"之前没想到能这样玩","blocked":"想过，但觉得玩不了","na":"没带孩子来过","unsure":"说不清"},"reasons":{"need":"没有需要","time":"没时间","company":"缺少同伴","gear":"没带用具","space":"地方不够或被占用","noise":"太吵或不舒服","risk":"担心不安全","rule":"不确定是否允许","ban":"有明确规定限制","other":"其他"}}};
+window.shoreBook={"B03-east":{"id":"03e","ref":"P495","detail":"木道沿砾坡转弯，外侧是浅水河床","seat":"","allowed":["A1","A2","A3"],"conditions":["K01","K02","K03","K04","K10","K07"]},"B06-east":{"id":"06e","ref":"P481","detail":"台阶下接木栈道，临河一侧是红色栏杆","seat":"","allowed":["A1","A2","A3","D1","D2","O5","O14","O15"],"conditions":["K01","K02","K03","K04","K10","K06","K07","K08"]},"B07-east":{"id":"07e","ref":"P475","detail":"草坡与芦苇之间的石铺小路","seat":"","allowed":["A1","A2","A3"],"conditions":["K01","K02","K03","K04","K10","K07"]},"B10-west":{"id":"10w","ref":"P454","detail":"斜撑和挡墙之间的木道，入口有侧门","seat":"","allowed":["A1","A2","A3"],"conditions":["K01","K02","K03","K04","K10","K06"]},"B11-east":{"id":"11e","ref":"P444","detail":"蓝边路与临栏步道，桥面种有花带","seat":"","allowed":["A1","A2","A3","C1","C2","C3","D1","D2","D3","D4","E2","O1","O2","O5","O6","O7","O14"],"conditions":["K01","K02","K03","K04","K10","K06","K08","K09"]},"B11-west":{"id":"11w","ref":"P431","detail":"石坎靠坡，柱列与绿带在步道另一侧","seat":"石坎","allowed":["A1","A2","A3","B1","B2","B3","D1","D2","O6"],"conditions":["K01","K02","K03","K04","K10","K05","K07","K08"],"outside":["K08"]},"B12-east":{"id":"12e","ref":"P425","detail":"圆柱分隔骑行道和临河木平台","seat":"石坎","allowed":["A1","A2","A3","B1","B2","B3","C1","C2","C3","D1","D2","D3","D4","E2","O1","O2","O4","O5","O6","O7","O14","O16"],"conditions":["K01","K02","K03","K04","K10","K05","K06","K07","K08","K09"]},"B12-west":{"id":"12w","ref":"P412","detail":"低矮石墙与桥墩之间的沿河路","seat":"石坎","allowed":["A1","A2","A3","B1","B2","B3","D1","D2","O5","O14"],"conditions":["K01","K02","K03","K04","K10","K05","K06","K07","K08"]},"B13-east":{"id":"13e","ref":"P404","detail":"沿河通道一侧是护坡，另一侧是红色栏杆","seat":"","allowed":["A1","A2","A3","D1","D2","D3","D4","O5","O6","O7","O14"],"conditions":["K01","K02","K03","K04","K10","K06","K08"],"unpictured":["D"]},"B13-west":{"id":"13w","ref":"P379","detail":"白色挡墙与木栏杆夹出的沿岸窄道","seat":"","allowed":["A1","A2","A3","O5","O6","O14"],"conditions":["K01","K02","K03","K04","K10","K08"]},"B15-east":{"id":"15e","ref":"P361","detail":"草坡下有长椅，木道沿水边延伸","seat":"长椅","allowed":["A1","A2","A3","B1","B2","B3","D1","D2","O7"],"conditions":["K01","K02","K03","K04","K10","K05","K06"]},"B15-west":{"id":"15w","ref":"P366","detail":"红拱桥下的坡边长椅，步道在椅子前方","seat":"长椅","allowed":["A1","A2","A3","B1","B2","B3","D1","D2","O7"],"conditions":["K01","K02","K03","K04","K10","K05","K06"]},"B16-east":{"id":"16e","ref":"P350","detail":"蓝线旁是护坡，行人走临河一侧的步道","seat":"","allowed":["A1","A2","A3","D3","D4","O5","O7","O14"],"conditions":["K01","K02","K03","K04","K10","K08","K09"]},"B16-west":{"id":"16w","ref":"P332","detail":"柱间木坐阶，临栏通道在坐阶前","seat":"木坐阶","allowed":["A1","A2","A3","B1","B2","B3","D1","D2","O5","O14"],"conditions":["K01","K02","K03","K04","K10","K05","K06","K07","K08"]},"B17-east":{"id":"17e","ref":"P325","detail":"廊桥下方的宽梯和木坐阶，步道在座前","seat":"木坐阶","allowed":["A1","A2","A3","B1","B2","B3","D1","D2","D3","D4","O5","O6","O7","O14"],"conditions":["K01","K02","K03","K04","K10","K05","K06","K08","K09"],"outside":["K08"]},"B17-west":{"id":"17w","ref":"P323","detail":"钢桁架下方的沿河步道与临水护栏","seat":"","allowed":["A1","A2","A3","D1","D2","O5","O6","O14"],"conditions":["K01","K02","K03","K04","K10","K06","K08"]},"B18-east":{"id":"18e","ref":"P297","detail":"蓝线沿车道转弯，紧贴混凝土护坡","seat":"","allowed":["A1","A2","A3","D1","D2","D3","D4","O5","O7","O14"],"conditions":["K01","K02","K03","K04","K10","K08","K09"],"outside":["K08"],"unpictured":["D"]},"B18-west":{"id":"18w","ref":"P290","detail":"沿河步道外侧是栏杆，内侧为连续坐阶","seat":"坐阶","allowed":["A1","A2","A3","B1","B2","B3","D1","D2","O5","O14"],"conditions":["K01","K02","K03","K04","K10","K05","K06","K07","K08"]},"B19-east":{"id":"19e","ref":"P267","detail":"上层路旁是桥柱和砌石坡，下方是浅水岸线","seat":"","allowed":["A1","A2","A3","D1","D2","D3","D4","E2","O1","O2","O3","O4","O7","O9","O13"],"conditions":["K01","K02","K03","K04","K10","K06","K07","K09"]},"B19-west":{"id":"19w","ref":"P250","detail":"桥柱穿过石坡，坡下是近水浅滩","seat":"","allowed":["A1","A2","A3","D1","D2","D3","D4","E2","O1","O3","O7","O9","O13"],"conditions":["K01","K02","K03","K04","K10","K06","K07"]},"B20-east":{"id":"20e","ref":"P237","detail":"木平台与连续坐阶相连，桥下有开敞区域","seat":"木坐阶","allowed":["A1","A2","A3","B1","B2","B3","C1","C2","C3","D1","D2","D3","D4","E2","O1","O2","O3","O5","O6","O7","O14","O16"],"conditions":["K01","K02","K03","K04","K10","K05","K06","K07","K08","K09"]},"B20-west":{"id":"20w","ref":"P216","detail":"靠花池的长座，通行带与临水栏杆并行","seat":"花池座缘","allowed":["A1","A2","A3","B1","B2","B3","D1","D2","D3","D4","E2","O1","O2","O4","O5","O6","O7","O14"],"conditions":["K01","K02","K03","K04","K10","K05","K06","K07","K08","K09"]},"B21-east":{"id":"21e","ref":"P183","detail":"绿化紧贴斜撑，桥下通道较窄","seat":"","allowed":["A1","A2","A3"],"conditions":["K01","K02","K03","K04","K10","K07"]},"B21-west":{"id":"21w","ref":"P199","detail":"斜撑与挡墙之间的沿岸窄道","seat":"","allowed":["A1","A2","A3"],"conditions":["K01","K02","K03","K04","K10","K07"]},"B22-east":{"id":"22e","ref":"P148","detail":"梁下窄路与木坐阶相邻，靠近绿带","seat":"木坐阶","allowed":["A1","A2","A3","B1","B2","B3","C3","D1","D2","O6","O16"],"conditions":["K01","K02","K03","K04","K10","K05","K06","K09"]},"B22-west":{"id":"22w","ref":"P154","detail":"宽木平台一侧是连续的浅色斜墙","seat":"","allowed":["A1","A2","A3","C1","C2","D1","D2","D3","D4","E1","O6","O7","O10"],"conditions":["K01","K02","K03","K04","K10","K06","K07","K09"]},"B23-east":{"id":"23e","ref":"P110","detail":"蓝边道旁的硬坡和坐台，靠河侧为木平台","seat":"坐台","allowed":["A1","A2","A3","B1","B2","B3","C1","C2","C3","D1","D2","D3","D4","E1","O5","O6","O7","O14","O16"],"conditions":["K01","K02","K03","K04","K10","K05","K06","K07","K08","K09"]},"B23-west":{"id":"23w","ref":"P119","detail":"桥墩旁的分道通路，沿河一侧有栏杆","seat":"","allowed":["A1","A2","A3","D1","D2","O5","O6","O14"],"conditions":["K01","K02","K03","K04","K10","K06","K08"]},"B24-east":{"id":"24e","ref":"P092","detail":"肋梁下的蓝边道与树池旁步道","seat":"","allowed":["A1","A2","A3","D1","D2","O5"],"conditions":["K01","K02","K03","K04","K10","K06","K09","K08"],"outside":["K08"]},"B24-west":{"id":"24w","ref":"P071","detail":"桥柱和绿带之间的窄步道","seat":"","allowed":["A1","A2","A3"],"conditions":["K01","K02","K03","K04","K10","K08"],"outside":["K08"]},"B25-east":{"id":"25e","ref":"P097","detail":"平梁段的蓝边通道、花盆和分隔绿带","seat":"","allowed":["A1","A2","A3","D1","D2","O5"],"conditions":["K01","K02","K03","K04","K10","K06","K08","K09"],"outside":["K08"]},"B25-west":{"id":"25w","ref":"P064","detail":"立交桥下有栏杆的窄木道","seat":"","allowed":["A1","A2","A3","O5","O14"],"conditions":["K01","K02","K03","K04","K10","K08"]},"B26-east":{"id":"26e","ref":"P051","detail":"柱列与栏杆之间的沿河路","seat":"","allowed":["A1","A2","A3","D1","D2","O5","O14"],"conditions":["K01","K02","K03","K04","K10","K06","K08"]},"B26-west":{"id":"26w","ref":"P050","detail":"绿带旁的长木座，椅前有骑行通道","seat":"长木座","allowed":["A1","A2","A3","B1","B2","B3","D1","D2","O5","O14"],"conditions":["K01","K02","K03","K04","K10","K05","K06","K08"]},"B27-east":{"id":"27e","ref":"P030","detail":"低梁下的转弯口，通道在前方汇合","seat":"","allowed":["A1","A2","A3","O5","O14"],"conditions":["K01","K02","K03","K04","K10","K07","K08"]},"B27-west":{"id":"27w","ref":"P029","detail":"临河步道与草地边的长椅","seat":"长椅","allowed":["A1","A2","A3","B1","B2","B3","D1","D2","O5","O14"],"conditions":["K01","K02","K03","K04","K10","K05","K06","K08"]},"B28-east":{"id":"28e","ref":"P021","detail":"花桥下的错位围栏和沿河步道","seat":"","allowed":["A1","A2","A3","O5","O11","O14"],"conditions":["K01","K02","K03","K04","K10","K08"]},"B28-west":{"id":"28w","ref":"P023","detail":"柱间有木质阶座，步道旁是条形绿带","seat":"木坐阶","allowed":["A1","A2","A3","B1","B2","B3","D1","D2","O5","O14"],"conditions":["K01","K02","K03","K04","K10","K05","K06","K08"],"outside":["K08"]},"B29-east":{"id":"29e","ref":"P004","detail":"圆柱旁的临水木平台与石铺路","seat":"","allowed":["A1","A2","A3","C1","C2","D1","D2","D3","D4","E2","O1","O4","O5","O6","O7","O12","O14"],"conditions":["K01","K02","K03","K04","K10","K06","K08","K09"]},"B29-west":{"id":"29w","ref":"P010","detail":"通道靠近木平台与绿地，长椅在路边","seat":"长椅","allowed":["A1","A2","A3","B1","B2","B3","C1","C2","C3","D1","D2","O5","O6","O12","O14","O16"],"conditions":["K01","K02","K03","K04","K10","K05","K06","K08","K09"]},"B14-east":{"id":"east","ref":"P580、P562","detail":"上层步道、面水坐阶与下层临栏平台","seat":"坐阶","allowed":["A1","A2","A3","B1","B2","B3","C1","C2","C3","D1","D2","D3","D4","E1","E2","E3","T1","O1","O2","O3","O4","O5","O6","O7","O8"],"conditions":["K01","K02","K03","K04","K05","K06","K07","K08","K09","K10"]},"B14-west":{"id":"west","ref":"P574、P604","detail":"木坐台、沿河通道与护坡","seat":"木坐台","allowed":["A1","A2","A3","B1","B2","B3","C1","C2","C3","D1","D2","D3","D4","E1","E2","E3","O1","O2","O3","O4","O5","O6","O7","O8"],"conditions":["K01","K02","K03","K04","K05","K06","K07","K08","K09","K10"]}};
+window.framework14={"version":14,"name":"V14 · 12行动 / 8条件 / 14关系","minimum":5,"groups":{"A":"通行","B":"休憩","C":"文体活动","D":"社会交往","E":"游戏探索"},"actions":{"A1":"进入桥下","A2":"连续通行","A3":"交会避让","B1":"选择坐处","B2":"避开日晒","C1":"健身锻炼","C3":"文艺活动","D2":"结伴停留","D3":"看护儿童","D4":"接近儿童","E1":"坡面攀爬","E2":"自然观察"},"conditions":{"K01":"路径衔接","K02":"通路宽度","K03":"梁底净高","K04":"遮阴条件","K05":"可坐条件","K07":"坡面地形","K09":"可用活动面积","K10":"视线通达性"},"pairs":{"A1":{"K01":"从您来的方向到桥下入口，这段路接得顺不顺，对您进去有什么影响？"},"A2":{"K01":"桥下通道和两头的沿河步道怎么衔接，对您一路通过有什么影响？","K02":"路上最窄的地方，留给您通行的宽度有什么影响？","K03":"经过桥底最低的地方时，头顶的空间对您通行有什么影响？"},"A3":{"K02":"迎面有人或车经过时，身旁剩下的宽度对您让行有什么影响？"},"B1":{"K05":"能坐的地方有多大、有多高，对您找到合适的坐处有什么影响？"},"B2":{"K04":"桥下阴影能遮住的范围，对您避开阳光有什么影响？"},"C1":{"K09":"当时能用来锻炼的空地大小，对您完成动作有什么影响？"},"C3":{"K09":"当时能用的场地大小，对您参加这次文艺活动有什么影响？"},"D2":{"K05":"这里能让大家一起坐下的位置够不够，对您和同伴一起停留有什么影响？"},"D3":{"K10":"从您停留的位置看过去，视线有没有被挡住？这对您照看孩子有什么影响？"},"D4":{"K01":"从您所在的地方到孩子身边，这段路是否连通，对您过去有什么影响？"},"E1":{"K07":"坡面的陡缓和起伏，对孩子爬上去有什么影响？"},"E2":{"K10":"从孩子所在的高度看过去，视线是否开阔，对孩子观察动植物有什么影响？"}},"supplements":{"company":["自己锻炼","和别人一起练","两种都有"],"joint":["一起坐下了","想一起坐，没坐成","只想站着停留"],"talk":["聊过天","没有聊天"],"yielding":["起身让过路","挪动过位置","没有受影响"],"foot":["能停稳","很难停稳","和行人有冲突","没遇到","难以判断"],"water":["感觉安全","担心滑落或落水","防护有缺口或不足","没靠近水边","难以判断"],"wade":["有涉水经历","没有涉水经历"]}};
 
 ;
 // Source rectangles and outlines refer to the user's 1360 × 2048 illustrated guide.
@@ -1659,7 +230,7 @@ function bridgeCode(n=current){return 'B'+fmt(n)}
 function bridgeName(){return sites[current-1].name}
 function shoreFor(s=side,n=current){return window.shoreBook[bridgeCode(n)+'-'+({'东岸':'east','西岸':'west'}[s]||s)]}
 function openBanks(n=current){return ['east','west'].filter(s=>shoreFor(s,n))}
-function bridgeURL(s='',n=current){return '?bridge='+fmt(n)+'&study='+dataset+(s?'&bank='+s:'')}
+function bridgeURL(s='',n=current){return '?bridge='+fmt(n)+'&study='+dataset+(s?'&bank='+s:'')+(dataset==='trial'?'&trial=1':'')}
 function image14(p){return (guides14[p]?'bridge-':'')+p+'.webp'+(['13e','16e','18e','22w'].includes(p)?'?v=15':'')}
 function condition15(c,k){
  return shoreFor().conditions.includes(k)&&!(current!==14&&k==='K07'&&c.startsWith('B'))
@@ -1671,6 +242,11 @@ function groupDesc(i){
  return ['进入桥下、沿河通过、错身避让',shoreFor().seat+'歇脚、停下乘凉',[enabled('C1')?'个人健身':'',enabled('C2')?'集体锻炼':'',enabled('C3')?'文艺活动':''].filter(Boolean).join('、'),[enabled('D1')?'聊天、结伴停留':'',enabled('D3')?'照看孩子':''].filter(Boolean).join('、'),enabled('E2')?'孩子观察动植物':enabled('E3')?'孩子攀爬或滑坡':'孩子攀爬护坡'][i]
 }
 function siteOptions14(k,values){
+ if(stage==='visit'){
+  const children=offers(4)||enabled('D3'),water=water14()
+  const rules={purposes:{3:children,4:offers(1),5:enabled('D2')},issues:{3:water,4:enabled('E1'),7:offers(1),8:enabled('D2'),9:offers(2)||children},context6:{3:offers(1),4:water,5:children},improvements:{2:offers(1),4:water,5:children,6:offers(2)}}
+  return values.filter((v,i)=>['future','obstacle'].includes(k)?offers(visit.groups.indexOf(v)):rules[k]?.[i]!==false)
+ }
  if(current===14)return values
  const children=offers(4)||enabled('D3')
  const rules={purposes:{3:children,4:offers(1),5:enabled('D1')},issues:{4:shoreFor().conditions.includes('K07'),7:offers(1),8:enabled('D1'),9:offers(2)||children},context6:{3:offers(1),5:children},improvements:{2:offers(1),5:children,6:offers(2)}}
@@ -1713,7 +289,7 @@ const issues=['人车容易相撞','夜间太暗','地面积水或打滑','临�
 const culture=['希望增加','维持原样','说不准'];
 const ideas=['本地鸟类和植物','大沙河的历史故事','沿河地标和路线','亲子观察小游戏','社区作品展','其他'];
 const wish=['通行和安全','休息和交流','运动和玩耍','自然与文化体验','清洁与维护','保留现状','暂无偏好'];
-let params=new URLSearchParams(location.search),dataset='field',studyName='公众问卷'
+let params=new URLSearchParams(location.search),dataset=params.has('trial')?'trial':'field',studyName=dataset==='trial'?'试填':'公众问卷'
 // An activity score measures the respondent's perceived ease. K codes are
 // candidate conditions for later fieldwork, never scores inferred from answers.
 // The first five entries refer to the common matrix. The last is the
@@ -1763,6 +339,7 @@ document.addEventListener('click',e=>{
 });
 window.addEventListener('resize',()=>{if(stage==='map'&&view){if(cameraKind==="all")fit();else if(cameraKind==="center")centerOn(current);paint()}});
 function launch(){
+
  if(params.get('connection')==='1')return connection28()
  if(params.get('recover')==='1')return recover28()
  const requested=params.get('bridge')
@@ -1773,7 +350,6 @@ function launch(){
  const bank=new URLSearchParams(location.search).get('bank');if(openBanks(current).includes(bank))start(bank);else {mapPage();if(bank)toast('该岸没有纳入评分的桥下空间。');if(new URLSearchParams(location.search).get('map')==='all'){fit();paint()}}
 }
 
-const matrix=[["通行","A1","进入桥下",[["常规","K01","出入衔接","入口和你来的那条路连得顺吗？"],["常规","K10","视线联系","走到岔路时能看清入口吗？"],["情境","K02","通路宽度","带着车从入口进去"],["情境","K07","坡面地形","入口有一段坡路"]]],["通行","A2","连续通过",[["常规","K01","出入衔接","能从这一头一直走到另一头吗？"],["常规","K02","通路宽度","经过最窄处时够宽吗？"],["常规","K03","梁底净空","走到最低处时需要低头吗？"],["情境","K07","坡面地形","途中遇到上下坡"],["情境","K08","临水防护","经过栏杆尽头的窄处"]]],["通行","A3","交会避让",[["常规","K02","通路宽度","跟对方错开时，身旁还留有空隙吗？"],["常规","K10","视线联系","你能提前看见对方吗？"],["情境","K06","边缘平台","退到平台上让路"],["情境","K09","开敞场地","借旁边的空地让路"]]],["休憩","B1","选择坐处",[["常规","K01","出入衔接","你能顺利走到想坐的地方吗？"],["常规","K05","坐阶坐面","坐面够深、高度合适吗？"],["情境","K06","边缘平台","坐的位置紧挨平台"],["情境","K07","坡面地形","坐在坡面上"]]],["休憩","B2","避开日晒",[["常规","K04","桥体遮蔽","坐下时，阴影能遮住身体吗？"],["常规","K05","坐阶坐面","阴凉处有合适的座位吗？"],["情境","K07","坡面地形","坐在坡上避晒"]]],["休憩","B3","持续休息",[["常规","K02","通路宽度","别人经过时，你需要收脚或起身吗？"],["常规","K05","坐阶坐面","你能坐得稳、坐得久吗？"],["情境","K06","边缘平台","需要在座位前的平台转身"],["情境","K09","开敞场地","旁边有人在集体活动"]]],["文体活动","C1","原地锻炼",[["常规","K09","开敞场地","你能伸展手脚吗？"],["情境","K03","梁底净空","向上伸手或举起物品"],["情境","K06","边缘平台","在平台边缘锻炼"]]],["文体活动","C2","结伴锻炼",[["常规","K09","开敞场地","大家能按想要的队形站开吗？"],["情境","K02","通路宽度","在通道旁锻炼"],["情境","K10","视线联系","需要看着领练的人"]]],["文体活动","C3","文艺活动",[["常规","K09","开敞场地","参与者和围观者都有地方站吗？"],["情境","K02","通路宽度","身旁有人经过"],["情境","K03","梁底净空","需要举起道具"],["情境","K04","桥体遮蔽","想找阴凉处活动"]]],["社会交往","D1","交谈听辨",[["情境","K05","坐阶坐面","坐在一起说话"],["情境","K06","边缘平台","在栏杆旁说话"],["情境","K09","开敞场地","围在空地上聊天"]]],["社会交往","D2","结伴停留",[["情境","K05","坐阶坐面","想坐在一起"],["情境","K06","边缘平台","想在栏杆旁并排站"],["情境","K09","开敞场地","想在空地上围在一起"]]],["社会交往","D3","看护视线",[["常规","K10","视线联系","从你当时的位置，能一直看清孩子吗？"],["情境","K05","坐阶坐面","坐着看孩子"],["情境","K07","坡面地形","隔着坡看孩子"],["情境","K08","临水防护","隔着栏杆看孩子"]]],["社会交往","D4","接近儿童",[["常规","K01","出入衔接","从你的位置能直接走到孩子身边吗？"],["常规","K02","通路宽度","旁边有人时，你能顺利穿过去吗？"],["情境","K06","边缘平台","需要经过平台转弯"],["情境","K07","坡面地形","需要走上或走下坡面"],["情境","K08","临水防护","需要从栏杆开口通过"]]],["游戏与探索","E1","坡面攀爬",[["常规","K07","坡面地形","孩子能找到可以撑手、落脚的地方吗？"],["情境","K06","边缘平台","从平台开始爬坡"]]],["游戏与探索","E2","自然观察",[["常规","K10","视线联系","孩子从自己的高度能看清吗？"],["情境","K06","边缘平台","站在平台边看"],["情境","K08","临水防护","隔着栏杆看"],["情境","K05","坐阶坐面","坐着观察"]]],["游戏与探索","E3","坡脚停稳",[["常规","K07","坡面地形","从斜坡过渡到平地时，孩子能停稳吗？"],["情境","K02","通路宽度","坡脚连着步道"],["情境","K06","边缘平台","坡脚连着平台"],["情境","K09","开敞场地","坡脚连着空地"]]],["东岸补题","T1","下到临栏平台",[["常规","K01","出入衔接","从上层步道能顺利找到下去的路吗？"],["常规","K06","边缘平台","下去之后有地方站稳、转身吗？"],["情境","K07","坡面地形","经过一段下坡路"]]]];
 
 ;
 const effect=['很妨碍','有些妨碍','没影响','有些帮助','很有帮助'];
@@ -1805,17 +381,24 @@ const glyphs=[
 'M4 26c10 0 16-14 28-14-4 11-11 18-22 11M16 21Q10 3 24 6q4 0 5 5l5 1M24 10h.2M15 27l-2 4m7-5-1 5']
 function ink(i){return '<svg viewBox="0 0 38 36" class="ink10" aria-hidden="true"><path fill="currentColor" opacity=".13" d="M3 22Q1 10 14 5T34 12Q40 30 18 31T3 22"/><path stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="currentColor" d="'+glyphs[i]+'"/></svg>'}
 let pg=0,reached13=0,openGroup=-1,selectedK='',sending=false,returning27=false
-const itemName=c=>current!==14&&c==='B1'?'选择坐处':visit.items[c][0],active=c=>data.used.includes(c),isE=c=>c[0]==='E'
-const mainList=()=>matrix.map(m=>m[1]).filter(active)
-const mainOf=()=>{const a=mainList();return a.length?a[parseInt(data.id.slice(0,8),16)%a.length]:null}
-const qFor=c=>matrix.find(m=>m[1]===c)?.[3].filter(q=>condition15(c,q[1]))||[]
+const frame14=window.framework14,trialKey14='dasha:trial:v14'
+const active=c=>data.used.includes(c),isE=c=>c[0]==='E'
+const itemName=c=>({C1:'健身锻炼',E1:'孩子爬过坡面',B1:'找地方坐下',B2:'找阴凉处避晒'}[c]||visit.items[c][0])
+const water14=()=>shoreFor().conditions.includes('K08')||enabled('O13')
+const mainList=()=>Object.keys(frame14.actions).filter(active)
+const mainOf=()=>{
+ const a=mainList().filter(c=>Number.isInteger(data.scores[c])&&(c!=='D2'||frame14.supplements.joint.slice(0,2).includes(data.joint)))
+ return a.length?a[parseInt(data.id.slice(0,8),16)%a.length]:null
+}
+const qFor=c=>Object.entries(frame14.pairs[c]||{}).map(([k,t])=>['常规',k,t])
+const group14=i=>Object.keys(frame14.actions).filter(c=>c[0]===codes[i]&&enabled(c)).map(c=>({A1:'进入桥下',A2:'沿河通过',A3:'错身让行',B1:'找坐处',B2:'避晒',C1:'锻炼',C3:'文艺活动',D2:'结伴停留',D3:'照看孩子',D4:'走到孩子身边',E1:'孩子爬坡',E2:'孩子观察动植物'})[c]).join('、')
 const arrToggle=(a,x)=>a.includes(x)?a.filter(p=>p!==x):[...a,x]
-const hasGroup=(n,u=data.used)=>u.some(x=>x.startsWith(codes[n])||n===0&&x==='T1')
+const hasGroup=(n,u=data.used)=>u.some(x=>x.startsWith(codes[n]))
 function start(s){
  if(!shoreFor(s))return
  history.replaceState(null,'',bridgeURL(s))
  returning27=false;side=s;stage='visit';pg=0;reached13=0;openGroup=-1;selectedK=''
- data={bridge:bridgeCode(),version:12,recall:{},dataset,id:crypto.randomUUID(),bank:sides[s],start:Date.now(),used:[],future:[],purposes:[],trips:[],scores:{},checks:{},triggers:[],ideas:[],issues:[],improvements:[]}
+ data={bridge:bridgeCode(),version:14,recall:{},dataset,id:crypto.randomUUID(),bank:sides[s],start:Date.now(),used:[],future:[],purposes:[],trips:[],scores:{},checks:{},triggers:[],ideas:[],issues:[],improvements:[]}
  draw10()
 }
 function tag(act,key,label,on=false,cls='',alt='',tint=''){
@@ -1847,7 +430,7 @@ function draw10(keep=false){
  const info=pg===1&&mainList().length?'已评 '+mainList().filter(c=>data.scores[c]).length+' / '+mainList().length+' 项':studyName
  const title='<span>'+bridgeName()+' <em>/</em> '+sides[side]+'<small class="mode13">'+info+'</small></span>'
  const top='<div class="top10">'+left+title+tag('map','',icon('home'),false,'nav10','返回地图')+'</div>'
- app.innerHTML='<div class="v10 step10-'+pg+'">'+top+nav13()+body+bar13()+'</div>'
+ app.innerHTML='<div class="v10 step10-'+pg+'">'+(dataset==='trial'?'<div class="trial14">试填模式 · 仅保存在本标签页，不计入正式调查</div>':'')+top+nav13()+body+bar13()+'</div>'
  scrollTo(0,keep?y:0)
 }
 const intro10=(h,p)=>'<div class="intro10"><h1>'+h+'</h1><p>'+p+'</p></div>'
@@ -1856,7 +439,7 @@ function panel10(pic,mode,big=false){
  let pins=[],paths=[]
  if(mode==='act')pins=(current===14?fig8[pic]:markers14(pic)).filter(([n])=>n<6).map(([n,x,y,u,v])=>[n,x,y,u,v,vg[n-1],tints[n-1],hasGroup(n-1),'group'])
  if(mode==='check')pins=currentQuestions().map(([t,k],i)=>{
- if(shoreFor().outside?.includes(k))return null
+ if(shoreFor().outside?.includes(k)||!shoreFor().conditions.includes(k))return null
  let [p,x,y]=location10(data.main,k)
  if(current!==14){
   const old=paths.filter(a=>Array.isArray(a))
@@ -1894,30 +477,39 @@ function about10(){
 }
 function scale10(id,txt,kind='scores',title=''){
  const kk=kind==='checks',val=data[kind][id]
- return '<div class="scale10" id="rate-'+id+'" role="group" aria-label="'+esc(txt)+'">'+(title||'')+'<strong>'+txt+'</strong><div class="levels10">'+(kk?effect:labels).map((t,i)=>tag(kind,id+'|'+(i+1),'<b>'+(i+1)+'</b>'+t,val===i+1,'rate10')).join('')+'</div><div class="skip10">'+tag(kind,id+'|X','难判断',val==='X')+(kk?tag(kind,id+'|Z','没遇到',val==='Z'):'')+'</div></div>'
+ return '<div class="scale10" id="rate-'+id+'" role="group" aria-label="'+esc(txt)+'">'+(title||'')+'<strong>'+txt+'</strong><div class="levels10">'+(kk?effect:labels).map((t,i)=>tag(kind,id+'|'+(i+1),'<b>'+(i+1)+'</b>'+t,val===i+1,'rate10')).join('')+'</div><div class="skip10">'+tag(kind,id+'|X','难以判断',val==='X')+(kk?tag(kind,id+'|Z','没有遇到',val==='Z'):'')+'</div></div>'
 }
-function rate10(c){return active(c)?scale10(c,c==='D2'&&!offers(1)?'和同伴一起站着停留，容易吗？':visit.items[c][1]):''}
+function extra14(k,title,choices=frame14.supplements[k]){
+ return '<div class="context14"><p>'+title+'</p>'+tiles(k,choices)+'</div>'
+}
+function rate10(c){
+ if(!active(c))return ''
+ const text={C1:'在这里做完您想做的锻炼动作，容易吗？',D2:'和同伴一起在这里停留，容易吗？',B2:'找到能避开阳光的地方，容易吗？'}[c]||visit.items[c][1]
+ const follow=c==='C1'?extra14('company','这次您是怎么锻炼的？'):c==='D2'?extra14('joint','停留时，您和同伴有一起坐下的需要吗？')+extra14('talk','停留期间，您和同伴聊过天吗？'):c==='B1'&&data.rest===opt10.rest[0]?extra14('yielding','坐下后，有没有为了让人通过而起身或挪动？'):''
+ return scale10(c,text)+follow
+}
 function use10(c){return '<div class="use10">'+tag('use',c,'<i>'+(active(c)?'✓':'+')+'</i>'+itemName(c),active(c),'act10')+rate10(c)+'</div>'}
 function inside10(i){
- if(i===0)return '<p>您怎样从桥下通过？选用过的方式，中途停下也算。全程推车只选推车。</p>'+tiles('trips')+(data.trips.length>1?'<p>请选最近一次通过的方式，按这次经历评分。</p>'+tiles('mode',data.trips):'')+rate10('A2')+'<p>还经历了哪些情况？点选后可以评分。</p>'+['A1','A3',...(enabled('T1')?['T1']:[])].map(use10).join('')
- if(i===1)return '<p>'+(current===14?'今天在这里坐着歇脚了吗？':'今天在这里歇脚时，您在'+shoreFor().seat+'上坐下来了吗？')+'</p>'+tiles('rest')+rate10('B1')+rate10('B3')+use10('B2')
- if(i===4&&!data.proxy)return data.age===age[0]?'<p>这组题由亲眼看到孩子活动的陪同成人回答。自己的经历可以写在下面的补充栏。</p>':'<p>孩子今天在这里玩过吗？这组题请亲眼看到活动的陪同成人代答。</p>'+tag('proxy','','我是陪同成人，亲眼看到了')
- const ls=i===2?['C1','C2','C3']:i===3?['D1','D2','D3','D4']:['E1','E2','E3']
- return '<p>'+(i===4?'只选亲眼看见的活动，无法代为判断时选“难判断”。':'点选您今天做过的事，可多选。')+'</p>'+ls.filter(c=>enabled(c)).map(use10).join('')
+ if(i===0)return '<p>您怎样从桥下通过？可多选。全程推车只选推车。</p>'+tiles('trips')+(data.trips.length>1?'<p>请选最近一次通过的方式，按这次经历评分。</p>'+tiles('mode',data.trips):'')+rate10('A2')+'<p>还经历了哪些情况？</p>'+['A1','A3'].map(use10).join('')
+ if(i===1)return '<p>今天在这里找过地方坐吗？'+(shoreFor().seat?'比如这里的'+shoreFor().seat+'。':'')+'</p>'+tiles('rest')+rate10('B1')+use10('B2')
+ if(i===4&&!data.proxy)return data.age===age[0]?'<p>这组题由亲眼看到孩子活动的陪同成人回答。自己的经历可以写在补充栏。</p>':'<p>请陪同成人按亲眼看到的情况代答。</p>'+tag('proxy','','我是陪同成人，亲眼看到了')
+ return '<p>'+(i===4?'只选亲眼看见的活动，无法判断时选“难以判断”。':'点选您今天做过的事，可多选。')+'</p>'+Object.keys(frame14.actions).filter(c=>c[0]===codes[i]&&enabled(c)).map(use10).join('')
 }
 function experience10(){
- const more=inventory(side).filter(x=>x[2]==='O')
+ const more=inventory(side).filter(x=>x[2]==='O'||x[0]==='T1')
  return intro10('今天，您在这里做了什么？','点图中人物或下方类别，选做过的事并打分。没做的直接略过。')+river10('act')+
  '<div class="guide10">1 分很困难，5 分很容易。'+(shoreFor().unpictured?'交往经历可在下方补选。':'图中人物仅示意。')+'</div>'+
- visit.groups.map((t,i)=>!offers(i)?'':'<div class="group10" id="cat-'+i+'" style="--t:'+tints[i]+';--p:'+categories8[i][4]+'">'+tag('group',i+1,ink(i)+'<span>'+t+'<small>'+groupDesc(i)+'</small></span><em>'+(hasGroup(i)?'✓ ':'')+(openGroup===i?'−':'+')+'</em>',openGroup===i,'fold10')+(openGroup===i?'<div class="inner10">'+inside10(i)+'</div>':'')+'</div>').join('')+
- ask10(more.length?'还做过这些事吗？':'还有其他活动吗？','<div class="tiles10">'+more.map(([id,name])=>tag('use',id,name,active(id))).join('')+'</div>'+write10('note','平时在这边桥下，您还做过哪些上面没提到的事？可以写下具体位置。（选填）'),'选填')+
+ visit.groups.map((t,i)=>!offers(i)?'':'<div class="group10" id="cat-'+i+'" style="--t:'+tints[i]+';--p:'+categories8[i][4]+'">'+tag('group',i+1,ink(i)+'<span>'+t+'<small>'+group14(i)+'</small></span><em>'+(hasGroup(i)?'✓ ':'')+(openGroup===i?'−':'+')+'</em>',openGroup===i,'fold10')+(openGroup===i?'<div class="inner10">'+inside10(i)+'</div>':'')+'</div>').join('')+
+ ask10(more.length?'还做过这些事吗？':'还有其他活动吗？','<div class="tiles10">'+more.map(([id,name])=>tag('use',id,name,active(id))).join('')+'</div>'+(enabled('O13')?extra14('wade','今天在低岸有过涉水经历吗？'):'')+write10('note','平时在这边桥下，您还做过哪些上面没提到的事？可以写下具体位置。（选填）'),'选填')+
  (!data.used.length?tag('none','','以上活动都没做过',data.noActivity,'none10'):'')+
  '<details class="optional10" '+(data.obstacle?'open':'')+'><summary>有活动没做成？可以补充原因</summary>'+tiles('obstacle')+(data.obstacle?tiles('reason')+write10('why','当时在哪里，后来怎么办？（选填）'):'')+'</details>'
 }
-const kName=(c,k)=>current!==14&&k==='K05'&&c==='B1'?shoreFor().seat+'的高度、宽度和位置':current!==14&&['D1','D2'].includes(c)&&k==='K06'?'边缘可供停留的空间':({
- A3K02:'与来人错身的余宽',B1K05:'座位的位置、高度和进深',B1K06:'座位前的平台余地',B1K07:'坡面对身体的支撑',B2K04:'阴影覆盖身体的范围',B3K09:'旁边集体活动占用的空间',C3K09:'表演和围观可用的空地',D3K08:'栏杆对看护视线的影响',D4K08:'栏杆开口的位置与宽度',E2K08:'栏杆对孩子视线的影响',E3K02:'坡脚与步道相接的位置',E3K06:'坡脚平台的缓冲余地',T1K06:'平台上站稳和转身的余地'
-})[c+k]||specific[c+k]||parts[k]
-const currentQuestions=()=>qFor(data.main).filter(([type,k])=>type==='常规'||data.triggers.includes(k))
+function kName(c,k){
+ if(c==='C1'&&data.company===frame14.supplements.company[1])return '大家一起锻炼时，空地大小对你们保持间距、完成动作有什么影响？'
+ if(c==='D2'&&!enabled('B1'))return '当时能不能找到大家一起坐的地方，对你们停留有什么影响？'
+ return frame14.pairs[c][k]
+}
+const currentQuestions=()=>qFor(data.main)
 function location10(c,k){
  if(current!==14)return geo14(c,k)
  const east=[[29,60],[49,59],[55,24],[31,39],[43,68],[67,74],[77,55],[20,69],[64,51],[36,52]]
@@ -1939,10 +531,10 @@ function recall12(){
   const j=codes.indexOf(g),r=data.recall[g]||{},child=g==='E'
   const reasons=['past','known','blocked'].includes(r.state)
   const why=r.state==='past'?'今天没做，主要是因为…':r.state==='known'?'一直没做，主要是因为…':'是什么让您觉得做不了？'
-  return '<article style="--t:'+tints[j]+'"><h3>'+ink(j)+(current===14?spec.labels[g]:groupDesc(j))+'</h3>'+
+  return '<article style="--t:'+tints[j]+'"><h3>'+ink(j)+(group14(j))+'</h3>'+
    (child?'<p>仅陪同成人回答，请按您自己的判断选择。</p>':'')+
-   '<div class="answers12" role="group" aria-label="'+(current===14?spec.labels[g]:groupDesc(j))+'">'+Object.entries(child?spec.child:spec.states).map(([id,t])=>tag('recall',g+'|'+id,t,r.state===id)).join('')+'</div>'+
-   (reasons?'<label class="why12"><span>'+why+'</span><select aria-label="'+(current===14?spec.labels[g]:groupDesc(j))+'的原因" data-reason="'+g+'"><option value="">选填原因</option>'+Object.entries(spec.reasons).map(([id,t])=>'<option value="'+id+'" '+(r.reason===id?'selected':'')+'>'+t+'</option>').join('')+'</select></label>':'')+'</article>'
+   '<div class="answers12" role="group" aria-label="'+(group14(j))+'">'+Object.entries(child?spec.child:spec.states).map(([id,t])=>tag('recall',g+'|'+id,t,r.state===id)).join('')+'</div>'+
+   (reasons?'<label class="why12"><span>'+why+'</span><select aria-label="'+(group14(j))+'的原因" data-reason="'+g+'"><option value="">选填原因</option>'+Object.entries(spec.reasons).map(([id,t])=>'<option value="'+id+'" '+(r.reason===id?'selected':'')+'>'+t+'</option>').join('')+'</select></label>':'')+'</article>'
  }).join('')
  return '<section class="recap12">'+intro10('这些事，您以前在这里做过吗？','只问今天没勾选的活动。请回想填写问卷前的情况，每类选最符合的一项，也可以跳过。')+cards+
  tag('correct','','今天做过但漏选了？返回补选',false,'correct12')+'</section>'
@@ -1950,18 +542,16 @@ function recall12(){
 function safety13(){
  return ask10('今天在这里，您感觉安全吗？',tiles('safety',safeLevels,'three10')+(safeLevels.slice(0,3).includes(data.safety)?'<p>什么时候最不放心？</p>'+tiles('context6'):''))
  +ask10('您今天什么时候来过这里？',tiles('period6'))
+ +(water14()?ask10('靠近水边时，您觉得这里的防护怎么样？',tiles('water',frame14.supplements.water),'选填'):'')
+ +(enabled('E1')?ask10('孩子在坡脚玩耍时，您注意到什么情况？',tiles('foot',frame14.supplements.foot),'安全补充 · 选填'):'')
 }
 function details10(){
- if(!data.main)return (pending12().length?recall12():intro10('今天在桥下的感受如何？','请按您今天在这一岸的实际感受填写。'))+safety13()
- const c=data.main,qs=qFor(c),more=qs.filter(a=>a[0]==='情境')
- const applicable=currentQuestions()
- const tags=more.length?ask10(qs.length===more.length?'当时您在哪儿？':'还遇到了这些情况吗？','<div class="tiles10">'+more.map(([t,k,l,x])=>tag('trigger',k,current!==14&&k==='K06'&&['D1','D2'].includes(c)?'在通道边停留':x,data.triggers.includes(k))).join('')+'</div>','只选亲历的情况'):''
- const rows=applicable.map(([t,k],i)=>scale10(k,kName(c,k)+(shoreFor().outside?.includes(k)?'（图外）':''),'checks','<i>'+(i+1)+'</i>'))
- const count=qs.length-more.length
- return intro10('回想一下'+(c==='A2'?data.mode+'通过':itemName(c))+'的时候','抽取一项经历来回顾。下面这些地方帮了忙，还是碍了事？')+
- river10('check')+'<div class="guide10">图中数字仅提示大致位置，请按实际经历作答。</div>'+
- rows.slice(0,count).join('')+tags+rows.slice(count).join('')+
- ask10('这件事最后做成了吗？',tiles('outcome'),'选填')+ask10('这里能满足'+(isE(c)?'孩子':'您')+'的需要吗？',tiles('fulfil'),'选填')+recall12()+safety13()
+ const c=data.main
+ const detail=c?intro10('回想一下'+(c==='A2'?data.mode+'通过':itemName(c))+'的时候','从已打分的活动中随机选了一项。请按当时的感受评价，没遇到或说不清也可以直接选。')+
+ river10('check')+'<div class="guide10">1 分很妨碍，3 分没影响，5 分很有帮助。图片只作位置提示。</div>'+
+ currentQuestions().map(([,k],i)=>scale10(k,kName(c,k)+(shoreFor().outside?.includes(k)?'（图外）':''),'checks','<i>'+(i+1)+'</i>')).join('')+
+ ask10('这件事最后做成了吗？',tiles('outcome'),'选填')+ask10('这里能满足'+(isE(c)?'孩子':'您')+'的需要吗？',tiles('fulfil'),'选填'):intro10('今天在桥下的感受如何？','请按这一岸的实际经历填写。')
+ return detail+recall12()+safety13()+ask10('想补充具体位置吗？',write10('place',shoreFor().conditions.includes('K06')?'例如步道边、平台边缘（选填）':'可以写下当时所在的位置（选填）'),'选填')
 }
 function wish10(){
  const ill=[5,6,1,7,8,8,2,13,9,10,11,12]
@@ -1980,7 +570,10 @@ function wish10(){
 function choose10(k,x){
  if(k==='rest'){
   data.rest=data.rest===x?null:x
-  for(const c of ['B1','B3'])setUse(c,data.rest===opt10.rest[0]||c==='B1'&&data.rest===opt10.rest[1])
+  delete data.yielding
+  delete data.scores.B1
+  if(data.main==='B1')data.main=null
+  setUse('B1',opt10.rest.slice(0,2).includes(data.rest))
   return
  }
  if(Array.isArray(data[k])){
@@ -1994,6 +587,7 @@ function choose10(k,x){
    setUse('A2',!!a.length)
   }
  }else{
+  if((k==='joint'&&data.main==='D2')||(k==='company'&&data.main==='C1'))data.main=null
   if(k==='mode'&&x!==data.mode){delete data.scores.A2;if(data.main==='A2')data.main=null}
   data[k]=x===data[k]&&k!=='mode'?null:x
   if(k==='age'&&x===age[0]){data.proxy=false;for(let c of ['E1','E2','E3'])setUse(c,false)}
@@ -2004,6 +598,8 @@ function choose10(k,x){
 function setUse(c,on){
  if(on!==active(c))data.used=arrToggle(data.used,c)
  if(on)delete data.recall[c==='O7'?'E':c[0]]
+ if(!on&&c==='D2'){delete data.joint;delete data.talk}
+ if(!on&&c==='C1')delete data.company
  if(!on){delete data.scores[c];if(data.main===c)data.main=null}
  else data.noActivity=false
 }
@@ -2048,7 +644,7 @@ const targets27={
 }
 function required27(){
  if(data.trips.length&&!data.trips.includes(data.mode))return 'trips'
- if(!(data.used.length||data.noActivity||data.rest||data.obstacle||data.safety||data.issues.length||
+ if(!(data.used.length||data.noActivity||data.rest||data.water||data.foot||data.wade||data.place?.trim()||data.obstacle||data.safety||data.issues.length||
    data.improvements.length||data.culture||data.future.length||[data.note,data.location,data.want].some(s=>s?.trim())))return 'empty'
 }
 function skipped27(){
@@ -2120,7 +716,7 @@ function connection28(){
 }
 function code28(payload){
  const {id,version,bridge,bank,dataset,used,scores,main,checks,triggers,trips,mode,rest,proxy,noActivity,age,gender,freq,freqOther,other,purposes,recall,obstacle,reason,why,note,outcome,fulfil,safety,context6,period6,improvements,suggestion,culture,ideas,issues,location:place,future,want,seconds}=payload
- const record={id,version,bridge,bank,dataset,used,scores,main,checks,triggers,trips,mode,rest,proxy,noActivity,age,gender,freq,freqOther:freq==='其他'?freqOther:undefined,other:purposes.includes('其他')?other:undefined,purposes,recall,obstacle,reason,why,note,outcome,fulfil,safety,context6:safeLevels.slice(0,3).includes(safety)?context6:undefined,period6,improvements,suggestion:improvements.includes('其他')?suggestion:undefined,culture,ideas,issues,location:place,future,want,seconds}
+ const record={supplements:payload.supplements,place:payload.place,id,version,bridge,bank,dataset,used,scores,main,checks,triggers,trips,mode,rest,proxy,noActivity,age,gender,freq,freqOther:freq==='其他'?freqOther:undefined,other:purposes.includes('其他')?other:undefined,purposes,recall,obstacle,reason,why,note,outcome,fulfil,safety,context6:safeLevels.slice(0,3).includes(safety)?context6:undefined,period6,improvements,suggestion:improvements.includes('其他')?suggestion:undefined,culture,ideas,issues,location:place,future,want,seconds}
  return 'DSH1-'+btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(record))))
 }
 function backup28(){
@@ -2137,7 +733,7 @@ function decode28(input){
  if(!s.startsWith('DSH1-')||s.length>33000)throw Error()
  const payload=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s.slice(5)),x=>x.charCodeAt(0))))
  const {bridge,bank,version,dataset,id,used}=payload
- if(!/^B\d{2}$/.test(bridge)||!['东岸','西岸'].includes(bank)||!shoreFor(bank,Number(bridge.slice(1)))||version!==12||dataset!=='field'||!Array.isArray(used)||typeof id!=='string'||!/^[a-f0-9-]{36}$/.test(id))throw Error()
+ if(!/^B\d{2}$/.test(bridge)||!['东岸','西岸'].includes(bank)||!shoreFor(bank,Number(bridge.slice(1)))||![12,13,14].includes(version)||dataset!=='field'||!Array.isArray(used)||typeof id!=='string'||!/^[a-f0-9-]{36}$/.test(id))throw Error()
  return payload
 }
 function recover28(){
@@ -2170,7 +766,8 @@ function recover28(){
  }
 }
 function payload28(){
- return {...data,rest:['sat','looked','none'][opt10.rest.indexOf(data.rest)]||null,seconds:(Date.now()-data.start)/1000}
+ const supplements=Object.fromEntries(Object.keys(frame14.supplements).filter(k=>data[k]).map(k=>[k,data[k]]))
+ return {...data,supplements,rest:['sat','looked','none'][opt10.rest.indexOf(data.rest)]||null,seconds:(Date.now()-data.start)/1000}
 }
 function retry27(text,allow=true){
  show('提交未完成','<div class="guide27"><p>'+mark27+'<span>'+esc(text)+'</span></p><p>回答仍在本页。可以切换网络后重试，或先复制答卷码，稍后补交。</p>'+
@@ -2192,7 +789,14 @@ async function save10(){
   if(r.status===400)return retry27('服务器未能识别这份问卷。请联系发放问卷的人，无需逐题重填。',false)
   return retry27('暂时无法确认提交结果，请稍后重试。')
  }
- stage='done';app.innerHTML='<div class="v10 end10">'+river10('view')+'<div class="sealend10">'+icon('check',32)+'</div><h1>谢谢您分享桥下的一天</h1><p>'+bridgeName()+' · '+data.bank+'　'+studyName+'已保存</p><p>答卷编号 '+data.id.slice(0,8)+'</p>'+btn('goMap','回到大沙河地图','','primary full')+(openBanks().length===2?'<a href="'+bridgeURL(side==='east'?'west':'east')+'">去看看另一岸 →</a>':'')+'</div>';scrollTo(0,0)
+ if(dataset==='trial'){
+  if(!result.trial||result.trial.dataset!=='trial')throw Error()
+  try{
+   const rows=JSON.parse(sessionStorage.getItem(trialKey14)||'[]')
+   if(!rows.some(r=>r.id===data.id))sessionStorage.setItem(trialKey14,JSON.stringify([...rows,result.trial]))
+  }catch{return show('无法保存试填','<p>当前浏览器未开启标签页存储。试填未写入正式库。</p>')}
+ }
+ stage='done';app.innerHTML='<div class="v10 end10">'+river10('view')+'<div class="sealend10">'+icon('check',32)+'</div><h1>谢谢您分享桥下的一天</h1><p>'+bridgeName()+' · '+data.bank+'　'+(dataset==='trial'?'试填已暂存，未计入正式调查':studyName+'已保存')+'</p><p>答卷编号 '+data.id.slice(0,8)+'</p>'+btn('goMap','回到大沙河地图','','primary full')+(openBanks().length===2?'<a href="'+bridgeURL(side==='east'?'west':'east')+'">去看看另一岸 →</a>':'')+'</div>';scrollTo(0,0)
  }catch(err){
  retry27(err.name==='AbortError'?'等待回执超时，尚未确认回收。':'未收到回执。请检查网络，或在系统浏览器中补交。')
  }finally{

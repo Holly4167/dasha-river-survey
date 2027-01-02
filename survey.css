@@ -396,3 +396,9 @@ body:has(.v10){background:#edf1e9}
 .row27 small{color:#185848;background:#e6f2e7;padding:5px 8px;border-radius:9px;white-space:nowrap}
 .row27 svg{margin-left:auto;transform:rotate(180deg)}
 .v10 .target27{outline:3px solid #cc702e;outline-offset:4px;scroll-margin-block:24px 108px;border-radius:15px}
+.v10 .context14{border-left:3px solid var(--t,#257360);padding:0 0 4px 12px;margin:14px 0}
+.v10 .context14 p{font-weight:600;font-size:15px}
+.v10 .trial14{padding:8px;background:#f9e9c5;color:#77491b;text-align:center;font-size:13px;border-radius:12px}
+.v10 .levels10 .rate10{padding-inline:1px;min-height:62px;line-height:1.4}
+.v10 .skip10 .tap10{min-height:40px}
+@media(max-width:375px){.v10 .levels10 .rate10{font-size:11px}}
