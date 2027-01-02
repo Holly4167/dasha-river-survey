@@ -1,0 +1,3565 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta http-equiv="Content-Security-Policy" content="connect-src 'none'; base-uri 'none'; form-action 'none'"><title>大沙河生态长廊 · 桥下的一天</title><link rel="icon" href="favicon.svg"><style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{font:16px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;--ink:#213f39;--green:#126554;--muted:#576e65;--cream:#fffdf7;--orange:#b4552f;--line:#e1e8df;color:var(--ink);background:#f9f8ef}
+body,h1,h2,h3,p{margin:0}button,input,textarea{font:inherit;color:inherit}button{user-select:none;background:none;border:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-weight:600;padding:0;touch-action:manipulation;min-height:44px}button:active{filter:brightness(.92)}button:focus-visible{outline:3px solid #dc9420;outline-offset:2px}button svg{flex:none}small{font-size:.82rem}button:disabled{opacity:.4;cursor:default}
+.atlas,#view{position:absolute;inset:0;overflow:hidden;overscroll-behavior:none;touch-action:none;user-select:none;background:#fcfbf4}#view{cursor:grab}#view:active{cursor:grabbing}#world{position:absolute;width:1340px;height:1788px;transform-origin:0 0}#world>*{position:absolute;inset:0}#world svg,.piece{pointer-events:none}.plate{width:100%;height:100%;overflow:hidden}.piece{position:absolute;background:url(guide.webp) no-repeat;mix-blend-mode:multiply;mask-image:radial-gradient(ellipse 64% 61%,#000 46%,#000d 60%,transparent 86%)}.draw{mask-image:linear-gradient(90deg,transparent,#000 9%,#000 93%,transparent)}.draw:before{content:"";inset:0;position:absolute;z-index:1;background:linear-gradient(#fcfbf4,transparent 5%,transparent 95%,#fcfbf4);pointer-events:none}
+.marker{position:absolute;display:flex;width:48px;height:48px;line-height:1;touch-action:none;min-height:0}.marker span{padding:0;pointer-events:none;display:grid;place-items:center;width:33px;height:33px;border-radius:50%;background:#1a7667;color:#fffdf8;font:600 14px Georgia,serif;font-variant-numeric:tabular-nums;box-shadow:0 2px 4px #45391a33;outline:2px solid #fffdf8}.marker.closed span{background:#a46927}.marker.active{z-index:3}.marker.active span{width:42px;height:42px;outline-width:3px;background:#c85334;box-shadow:0 0 0 8px #db643434,0 2px 8px #56332042;font-size:18px}.marker:hover span{background:#bc5734}.marker.active:after{position:absolute;content:"丽水路桥";top:53px;width:max-content;left:50%;transform:translateX(-50%);font:700 16px/1.2 serif;letter-spacing:1px;color:#84351d;padding:6px 11px;background:#fffdf5;border-radius:18px;box-shadow:0 2px 8px #73512428}.marker.active:not(#pin14):after,.tiny .marker.active:after{display:none}
+.mast{position:absolute;top:0;left:0;pointer-events:none;padding:clamp(22px,3.5vw,50px);isolation:isolate}.mast:before{content:'';position:absolute;inset:-30px -105px -65px -55px;background:radial-gradient(ellipse 67% 67% at 32% 32%,#fffdf5 38%,#fffdf5dc 54%,transparent 92%);z-index:-1}.mast img{width:clamp(243px,28vw,386px);display:block;mix-blend-mode:multiply}.mast div{font-size:15px;color:#5f5335;letter-spacing:.14em;margin:6px 0 0 6px;font-weight:500}.mast b{color:#c7673f}
+.tools,.ztools{position:absolute;display:flex;gap:10px;top:32px;right:32px}.tools button,.ztools button,.all,.circle{border:1px solid #d8ded3;background:#fffef8;border-radius:50%;width:45px;height:45px;box-shadow:0 3px 14px #35482712;color:#224f46}
+.tools .pill{width:auto;padding:0 19px;border-radius:30px;font-size:15px}.ztools{flex-direction:column;top:auto;bottom:32px;left:32px;right:auto;gap:7px}.ztools small{font-size:12px}.key{position:absolute;left:94px;bottom:32px;font-size:13px;display:flex;gap:14px;align-items:center;padding:8px 13px;background:#fffef5e8;border-radius:22px;color:#495749}.key span:before{content:"";display:inline-block;width:9px;height:9px;border-radius:100%;margin-right:5px;background:#1a7667}.key span+span:before{background:#a46927}
+#sheet{position:absolute;bottom:32px;right:32px;width:min(370px,33vw);background:var(--cream);border:1px solid #e2e0d0;box-shadow:0 8px 30px #405b4424;border-radius:24px;padding:15px 16px 18px}
+.thumb{border-radius:15px;overflow:hidden;display:flex;background:#efeeda;align-items:center;justify-content:center;height:clamp(130px,21vh,200px);isolation:isolate}.thumb img{width:100%;height:100%;object-fit:cover;object-position:50% 66%}.thumb.placeholder{height:102px;color:#669788}.desc{margin:14px 3px 17px}.desc small,.eyebrow{font-weight:650;color:var(--green);letter-spacing:.08em}.desc div,.muted,.hint{color:var(--muted);font-size:.91rem}.desc div{margin-top:3px}.all{position:absolute;right:18px;bottom:114px;box-shadow:none;width:41px;height:41px;min-height:41px}.desc h1{font:700 1.73rem/1.3 "Songti SC","STSong",serif;max-width:calc(100% - 48px);margin-top:3px}.rowbtn{display:flex;gap:10px}.rowbtn button{flex:1}
+.primary,.second{min-height:48px;border-radius:15px;color:white;background:var(--green);padding:8px 12px}.primary:hover{background:#0b5644}.second{background:#e6f1e9;color:var(--green)}.full{width:100%}
+dialog{color:inherit;border:none;border-radius:24px;background:var(--cream);max-height:min(85dvh,840px);width:min(94vw,535px);padding:0;box-shadow:0 20px 80px #172f2d38;overscroll-behavior:contain}dialog::backdrop{background:#19352572;backdrop-filter:blur(3px)}body:has(dialog[open]){overflow:hidden}.dh{position:sticky;top:0;z-index:5;background:var(--cream);padding:15px 22px 9px;display:flex;align-items:center;justify-content:space-between;gap:12px}.dh h2{font-size:1.22rem}.circle{box-shadow:none;background:#f4f4ea;border:0;flex-shrink:0}.dc{padding:5px 22px max(23px,env(safe-area-inset-bottom))}.dc p{margin:0 0 15px}.dc input,textarea{display:block;width:100%;padding:11px 13px;border:1px solid #cbd9ce;background:#fff;border-radius:13px;outline-color:var(--green);resize:vertical}textarea{line-height:1.45;min-height:68px}
+#choices{min-height:40dvh}.option{display:flex;width:100%;text-align:left;justify-content:flex-start;gap:14px;border-bottom:1px solid var(--line);padding:13px 4px}.option b{font-family:Georgia;color:var(--green);min-width:22px}.option small{margin-left:auto;color:#62726d;white-space:nowrap}.option.featured,.option.featured small{color:#b6522b}
+#notice{position:fixed;top:12%;left:50%;transform:translateX(-50%);z-index:100;border-radius:10px;color:white;background:#243c32;padding:10px 16px;max-width:90vw;width:max-content;pointer-events:none}#notice:empty{display:none}
+.frame{width:min(100%,760px);margin:0 auto;padding:0 26px 35px;min-height:100dvh;background:var(--cream)}.stephead{display:flex;align-items:center;gap:14px;padding:17px 0 12px}.stephead b{font-size:1.1rem}.stephead small{color:var(--muted);margin-left:auto}.progress{display:flex;gap:5px;margin-bottom:21px}.progress i{height:4px;background:#e4e9df;flex:1;border-radius:5px}.progress i.on{background:#459684}.frame h1{font:bold 1.68rem/1.4 "Songti SC",serif;margin-bottom:6px}.frame h2{font-size:1.04rem;font-weight:630;margin-bottom:10px}section{margin:20px 0}.chips{display:flex;flex-wrap:wrap;gap:8px}.chip,.pick{background:#fff;border:1px solid #d8e2d8;font-size:15px;min-height:44px;border-radius:14px;padding:10px 15px;font-weight:500;line-height:1.35}.chip.on,.pick.on{background:#ddf0e7;border-color:#218065;color:#135944;font-weight:600}.optgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pick{justify-content:flex-start;text-align:left;padding:12px}.pick.on:before{content:'✓';margin-right:1px}.frame p{margin:9px 0;color:var(--muted)}.bottom{display:flex;align-items:center;gap:12px;background:var(--cream);margin:18px -2px 0;padding:12px 2px max(14px,env(safe-area-inset-bottom));position:sticky;bottom:0;z-index:6;border-top:1px solid var(--line)}.bottom button.primary{flex:1}.text{color:var(--green);font-size:15px;text-decoration:underline;text-underline-offset:4px;padding:0 4px}.subtle{font-size:14px;color:var(--muted);font-weight:400}
+.welcome{position:relative;overflow:hidden;border-radius:18px;height:clamp(110px,22dvh,192px);margin-bottom:16px}.welcome img{width:100%;height:100%;object-fit:cover;object-position:center 57%}.welcome span{position:absolute;bottom:10px;left:12px;font-size:13px;border-radius:8px;color:#fff;background:#214638c7;padding:4px 8px}.scene{width:100%;aspect-ratio:4/3;margin:11px auto 5px;position:relative;isolation:isolate}.scene img{display:block;width:100%;height:100%;position:absolute;inset:0;border-radius:16px}.spot{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%}.spot span{display:grid;place-items:center;background:#c14d22;border:2px solid #fffef4;color:#fff;width:25px;height:25px;border-radius:50%;font:600 14px Georgia;box-shadow:0 1px 4px #58372199}.spot:before{content:'';position:absolute;border-radius:50%;width:26px;height:26px;box-shadow:0 0 0 2px white;animation:pulse 2.7s infinite}.done span{background:#136656}.done:before{animation:none;opacity:0}@keyframes pulse{0%,20%{transform:scale(.8);opacity:.8}75%,100%{transform:scale(1.5);opacity:0}}
+@media(prefers-reduced-motion:reduce){.spot:before{animation:none}}
+.flex{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}.switch{display:flex;gap:2px;background:#efefe6;padding:3px;border-radius:13px}.switch button{font-size:14px;padding:6px 12px;min-height:35px;border-radius:10px;color:#61716b}.switch button.on{background:#fff;box-shadow:0 1px 4px #2343;color:var(--green)}.hints{font-size:14px;color:#547365;margin:9px 0 15px}.dotnum{width:21px;height:21px;background:#f9e6d8;color:#a94b2b;border-radius:50%;display:inline-grid;place-items:center;font:600 14px Georgia}.chip{gap:7px}.cond{border-top:1px solid var(--line);padding-top:16px;margin-top:16px}.question{font-weight:600;margin-bottom:9px}.rate{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}.rate .chip{flex-direction:column;font-size:14px;gap:3px;padding:9px 1px;min-height:57px}.rate b{font-size:1rem}.rate .chip.on{background:var(--green);color:white}.tinybtn{font-size:14px;min-height:36px;padding:6px 12px;margin-top:6px;border-radius:11px}
+.error{font-size:14px;color:#a33b1a;margin:12px 0}.tick{background:#ddefdd;color:var(--green);height:70px;width:70px;border-radius:50%;display:grid;place-items:center;margin:18px auto}.finish{text-align:center;padding-top:20px}.log{display:block;border:1px solid var(--line);border-radius:14px;padding:14px;margin:14px 0;background:#fff}.log p{font-size:14px;overflow-wrap:anywhere;margin:6px 0}.log .chips{margin-top:9px}.badge{background:#ebf2e8;font-size:14px;border-radius:9px;padding:4px 9px;color:var(--green)}.danger{color:#a94b2b}.welcomeLabel{font:600 1rem/1.6 serif}
+@media(min-width:850px){.frame{padding:0 40px 50px}.frame.sceneFrame{width:min(1190px,100%)}.twocol{display:grid;gap:30px;grid-template-columns:1.45fr 1fr;margin-top:25px}.twocol .bottom{position:static}.twocol .scene{margin-top:4px}.twocol .flex{margin-bottom:12px}.twocol section{margin-top:7px}}
+@media(max-width:849px){
+#sheet{left:10px;bottom:max(10px,env(safe-area-inset-bottom));right:10px;width:auto;padding:15px;border-radius:24px}.intro{display:flex;align-items:center;gap:12px;margin-bottom:13px}.desc{margin:0;flex:1}.desc small{font-size:12px}.desc div{font-size:13px}.desc h1{font-size:1.33rem;max-width:none;margin:0}.thumb,.thumb.placeholder{width:24%;height:78px;border-radius:14px}.all{position:static;flex-shrink:0;width:39px;min-height:39px;height:39px}.mast{padding:21px 15px}.mast img{width:clamp(167px,51vw,245px)}.mast div{font-size:13px;letter-spacing:1px;margin:4px 0 0 1px}.tools{top:20px;right:13px;gap:6px}.tools .pill{padding:0 12px;font-size:14px}.tools button{height:41px;min-height:41px;width:41px}.ztools{left:auto;right:13px;bottom:calc(210px + env(safe-area-inset-bottom));gap:5px}.ztools button{width:40px;height:40px;min-height:40px}.key{left:12px;bottom:calc(204px + env(safe-area-inset-bottom));font-size:12px}.frame{padding:0 18px 18px}.frame h1{font-size:1.38rem}.chip{padding:10px 12px}.rate .chip{font-size:13px}
+dialog{margin:auto auto 0;border-radius:24px 24px 0 0;width:100%;max-width:none;max-height:91dvh}.dc{padding:5px 17px max(22px,env(safe-area-inset-bottom))}.dh{padding:13px 17px 10px}.stephead{padding-top:12px}.progress{margin-bottom:14px}}
+@media(max-height:620px) and (max-width:849px){#sheet{padding:10px}.thumb,.thumb.placeholder{height:53px}.desc div,.key{display:none}.ztools{bottom:150px;flex-flow:row}}
+@media(max-width:370px){.all{display:none}.desc div{font-size:12px}.tools .pill{padding:0 7px}.tools .pill svg{display:none}.rate .chip{font-size:12px}.mast div{font-size:12px}}
+
+.agree{display:flex;gap:9px;align-items:center;padding:13px 12px;background:#eef4eb;border-radius:14px;font-size:15px}.agree input{width:21px;height:21px;accent-color:#126554}#why{margin-top:12px}.frame button.text+.text{margin-left:13px}body:has(.atlas){overflow:hidden}
+.thumb{position:relative}.look{position:absolute;right:10px;bottom:10px;min-height:36px;line-height:1.2;border:1px solid #fff9;border-radius:12px;font-size:14px;font-weight:650;color:#154d40;background:#fffff3ef;box-shadow:0 1px 7px #192a2130;padding:8px 12px}.compare{display:grid;grid-template-columns:repeat(3,1fr)}.compare button{padding:5px 2px;line-height:1.4}.paired{display:grid;gap:10px;margin-top:12px}.pairpic{position:relative}.pairpic img{display:block;border-radius:14px;width:100%;max-height:35dvh;object-fit:contain}.pairpic small{position:absolute;right:8px;top:8px;background:#fffcedea;color:#215548;padding:3px 8px;border-radius:6px}.dh h2{line-height:1.4}.marker.active:after{white-space:nowrap}.rate .chip{letter-spacing:0}
+@media(max-width:849px){.thumb .look{inset:0;align-items:flex-end;padding:6px 0;border-radius:0;color:white;font-size:13px;background:linear-gradient(transparent 30%,#132f2cdc);border:0}.paired img{max-height:31dvh}.ztools{bottom:calc(203px + env(safe-area-inset-bottom))}.key{bottom:calc(195px + env(safe-area-inset-bottom))}.spot span{width:23px;height:23px}.spot:before{width:22px;height:22px}.rate .chip{padding:8px 0;font-size:clamp(11px,3.4vw,14px)}}
+@media(max-height:620px) and (max-width:849px){.ztools{bottom:155px}}
+.tiny .marker span{font-size:20px;font-weight:bold;outline-width:1.6px}
+.tiny .marker.active span{font-size:23px}
+#pins{pointer-events:none}.marker{pointer-events:auto}.draw{mask-image:none}.draw:before{display:none}.leaders{position:absolute;inset:0;overflow:visible}.leaders polyline{stroke-dasharray:2 4;stroke-linecap:round}
+.land{position:absolute;display:block;min-height:0;mix-blend-mode:multiply;isolation:isolate;touch-action:none}.land span{display:inline-block;white-space:nowrap;font:bold 18px/1.25 'STKaiti','KaiTi',serif;color:#754a0e;letter-spacing:.055em;padding:3px 7px;border-radius:10px;background:#fffdf4f5;text-shadow:0 0 3px #fff}.land:hover span{color:#a44a1f;text-decoration:underline}.vignette{display:block;background:url(guide.webp) no-repeat;width:100%;pointer-events:none;flex:none}.land>*{pointer-events:none}.tiny .land span{font-size:22px;letter-spacing:0;padding:1px}.findland{position:absolute;top:88px;right:34px;min-height:40px;border-radius:23px;color:#785321;padding:8px 14px;font-size:15px;background:#fffdf6f7;border:1px solid #ddd9ca;box-shadow:0 2px 9px #423c2110}.guidewhole{display:block;width:100%;margin-bottom:10px}.placard{max-width:355px;margin:16px auto 20px;display:flex;align-items:center;justify-content:center;mix-blend-mode:multiply}.directory{display:grid;grid-template-columns:1fr 1fr;gap:12px}.landitem{flex-direction:column;justify-content:space-between;padding:10px;border:1px solid var(--line);border-radius:16px;font-size:14px;color:#725521;line-height:1.4}.landitem .vignette{margin:auto 0;mix-blend-mode:multiply}.landitem span{margin-top:5px}
+@media(max-width:849px){.findland{right:13px;top:72px;font-size:13px;min-height:36px;padding:6px 12px}.land span{font-size:19px}}
+.progress{grid-template-columns:1fr 1fr}.imagegroup{display:grid;gap:8px;align-items:center;grid-template-columns:1fr}.imagegroup.west{grid-template-columns:1fr 1fr}.imagegroup img{display:block;width:100%;border-radius:13px}.imagegroup .scene{margin:0}.banner{position:relative;margin:0 auto 16px;overflow:hidden}.banner img{height:clamp(100px,19dvh,218px);object-fit:cover;object-position:50% 57%}.banner.west img{height:auto;aspect-ratio:4/3;object-fit:contain}.picview img{display:block;width:100%}.picview{display:block;width:100%}.imagegroup.east .picview img{max-height:31dvh;object-fit:contain}.comprow{font-weight:600;font-size:.93rem;margin:12px 0 6px}.switch.compare{display:grid;grid-template-columns:1fr 1fr}.minor{font-size:.875rem;color:var(--muted)}.purpose{margin-top:10px}#otherbox{margin-top:9px}.frame .flex small{color:var(--green)}.directions{font-size:15px}.rule{display:flex;align-items:center;font-size:.875rem;gap:5px;margin:10px 0 13px;color:#445f53}.rule i{max-width:100px;height:5px;flex:1;margin:0 6px;background:linear-gradient(90deg,#dc845b,#efcd86,#409e81);border-radius:5px}.rule b:first-child{color:#a04827}.rule b:last-child{color:#126554}.visuals .flex{margin-bottom:9px}.ties{width:100%;height:100%;position:absolute;top:0;left:0;stroke:#a94821;stroke-width:1.2;filter:drop-shadow(0 1px 1px white);pointer-events:none}.ties line{stroke-width:1.4px;vector-effect:non-scaling-stroke}.ties circle{stroke:white;stroke-width:.45}.enlarge{position:absolute;right:3px;top:3px;width:33px;height:33px;min-height:33px;color:var(--green);background:#fffdf5df;border-radius:10px}.spot span{background:#af4724}.spot.done span{background:var(--green)}.spot.done:after{content:'✓';position:absolute;right:1px;bottom:5px;background:white;border-radius:50%;color:var(--green);font-size:12px;width:16px;height:16px;display:grid;place-items:center}
+.simpleline,.rowtitle{display:flex;align-items:center;justify-content:space-between;gap:5px}.simpleline{font-size:15px;border-bottom:1px solid #e4e9e0;padding:7px 0}.simpleline>b{font-weight:550;display:flex;align-items:center;gap:6px;line-height:1.35}.dotnum{flex:none}.binary{display:flex;gap:6px;flex:none}.binarybtn{min-height:40px;min-width:59px;font-weight:500;color:#3e594e;border-radius:13px;border:1px solid #cfdcd3;background:white}.binarybtn.on{border-color:#166555;color:white;background:#166555}.binarybtn.on:last-child{background:#f1ece0;color:#5d4b38;border-color:#b7a48f}.rowtitle{color:#577366;font-size:14px;padding:14px 0 4px}.rowtitle span{width:124px;text-align:center}.notelabel{font-size:15px;font-weight:550;display:block;margin-top:12px}.notelabel textarea{font-size:16px;font-weight:400;margin-top:6px}.rightcol details{padding-top:6px}.rightcol summary{padding:9px 0;cursor:pointer;color:var(--green);font-weight:550}.scorebox{font-weight:550;margin:10px 0}.scorebox .rate{margin:14px 0 8px}.scorebox .chip{padding:13px 1px;gap:6px;border-color:#b9d4c9}.scorebox .rate b{font-size:22px;color:var(--green)}.scorebox .on b{color:white}.scorebox .rate span{font-size:clamp(11px,3.4vw,14px)}.dc h3{font-size:17px;margin:10px 0}.pageTwo .bottom small{min-width:30%;text-align:center;color:#31584a;font-size:15px}.frame .bottom{margin-top:10px}.pageTwo .bottom{background:#fffdf7fa}.pageTwo .bottom button{max-width:440px}.pageTwo .bottom{justify-content:flex-end}
+@media(min-width:850px){.frame.pageTwo{width:min(1180px,100%)}.questionlayout{display:grid;grid-template-columns:1.32fr 1fr;gap:30px;align-items:start}.visuals{position:sticky;top:15px}.visuals .imagegroup{margin-top:12px}.rowtitle{padding:12px 0}.visuals .west .spot span{width:25px;height:25px}.pageTwo .bottom{margin-left:auto;max-width:550px}.pageTwo .rule{margin-bottom:19px}}
+@media(max-width:849px){.pageTwo .stephead{padding-top:9px;padding-bottom:8px}.pageTwo .progress{margin-bottom:10px}.pageTwo h1{font-size:1.28rem}.pageTwo .directions{margin:5px 0;line-height:1.45}.pageTwo .visuals .flex{margin-bottom:6px}.pageTwo .rule{margin:7px 0}.pageTwo .bottom{padding-top:8px;padding-bottom:max(8px,env(safe-area-inset-bottom))}.imagegroup.west{gap:6px}.west .spot{width:36px;height:36px;min-height:36px}.west .spot span{width:22px;height:22px;font-size:13px}.west .spot:before{width:20px;height:20px}.west .scene .enlarge{min-height:27px;height:27px;width:27px;right:0;top:0}.west .scene .enlarge svg{width:15px}.rowtitle{padding-top:9px}.banner .look{right:6px;bottom:6px;min-height:32px;padding:6px 9px;font-size:13px}.purpose .chip{padding:9px 11px}.frame section{margin:16px 0}}
+@media(max-width:370px){.frame{padding-left:14px;padding-right:14px}.frame .flex h1{font-size:1.2rem}.binarybtn{min-width:50px}.rowtitle span{width:106px}.simpleline{font-size:14px}.scorebox .rate span{font-size:11px}.west .spot{width:33px;min-height:33px;height:33px}}
+.accent{position:absolute;pointer-events:none;mix-blend-mode:multiply}.ztools button[data-a=full]{flex-direction:column;gap:0;height:54px;border-radius:22px}.spot.done:after{width:13px;height:13px;font-size:10px;bottom:2px;right:0}.west .spot.done:after{bottom:0;right:0}.land .vignette,.placard .vignette,.landitem .vignette{mask-image:linear-gradient(to right,transparent,#000 3%,#000 97%,transparent),linear-gradient(to bottom,transparent,#000 5%,#000 94%,transparent);mask-composite:intersect}
+@media(max-width:849px){.ztools{bottom:calc(194px + env(safe-area-inset-bottom))}.key{bottom:calc(194px + env(safe-area-inset-bottom))}.ztools button[data-a=full]{height:50px}.pageTwo .directions{font-size:14px}.tiny .land span{font-size:25px}}
+@media(max-width:849px) and (max-height:620px){.ztools{bottom:150px}}
+@media(min-width:850px){.findland{top:32px;right:192px;min-height:45px}.tools,.findland{top:14px}.key{left:88px}.land .vignette{mix-blend-mode:multiply}}
+@media(max-width:849px){.key{left:8px}.frame .banner.west img{object-fit:cover}.frame .pageTwo .directions{font-size:14px}}
+.groups{margin:19px 0 18px}.groups h2{font-size:1rem;color:#28483d;margin-bottom:5px}.rightcol .activityset{border-bottom:1px solid var(--line);padding:0}.activityset summary{list-style:none;display:flex;align-items:center;font-size:15px;gap:10px;padding:12px 2px}.activityset summary::-webkit-details-marker{display:none}.activityset summary b{white-space:nowrap;font-weight:550}.activityset summary small{font-weight:400;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#566d61}.activityset summary:after{content:'＋';font-size:18px;line-height:1;margin-left:auto}.activityset[open] summary:after{content:'−'}.activityset[open] summary small{display:none}.activityset[open] .aline{padding-left:8px}.activityset[open] .aline:last-child .simpleline{border:0}.notelabel span{display:block;color:#536c60;font-weight:400;font-size:14px;margin:4px 0 8px}.notelabel textarea{min-height:100px}.scene .spot{min-width:40px}.imagegroup.west .spot{min-width:0}.visuals .imagegroup{margin-top:10px}
+.follow{border:1px solid #cbded3;background:#f1f7f2;border-radius:18px;margin-top:16px;padding:15px}.follow h2{margin:4px 0 9px}.follow small,.follow summary{color:#226458}.follow summary{cursor:pointer;padding:9px 0;font-size:14px}.krow{margin-top:12px;font-size:15px;border-top:1px solid #d6e5db;padding-top:10px}.rank{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-top:9px}.rankbtn,.minoropt{font-size:14px;font-weight:500;border-radius:10px;line-height:1.35}.rankbtn{background:white;color:#265449;border:1px solid #c3dace;padding:5px 1px;min-height:48px}.rankbtn.on,.minoropt.on{background:var(--green);color:white}.kskip{display:flex;justify-content:flex-end;gap:8px;margin-top:4px}.minoropt{padding:5px 12px;color:#48625b;min-height:34px}.follow .chip{font-size:14px}.error{overflow-wrap:anywhere}button:disabled{opacity:.6}.frame h2{line-height:1.52}@media(max-width:440px){.rankbtn{font-size:clamp(11px,3.1vw,13px)}.follow{padding:12px}.simpleline>b{max-width:60%}}
+.reports{max-width:720px;margin:auto;padding:16px 18px 72px;color:#1e433a}.reports nav,.rhero,.reports summary,.rp{display:flex;align-items:center;justify-content:space-between;gap:6px}.reports nav{margin:8px 0 32px}.reports a,.rhero button{color:#146653;font-weight:600;text-underline-offset:4px;font-size:14px}.reports h1{font-size:clamp(23px,5vw,34px);margin:5px 0 22px}.toggle{display:flex;padding:4px;background:#e6ece1;border-radius:14px;margin:15px 0 12px}.toggle button{flex:1;font-size:15px}.toggle button[aria-pressed=true]{box-shadow:0 2px 4px #25463217;background:white;border-radius:11px;color:#116451}.rhero strong{font-size:36px;font-family:Georgia,serif}.reports section{padding:17px 15px;border-radius:18px;background:#fffefb;margin:21px 0;border:1px solid var(--line)}.reports section p{margin:9px 0 13px;font-size:14px;color:#577267;overflow-wrap:anywhere}.reports summary{font-size:15px;font-weight:650;cursor:pointer;padding:13px 0;border-top:1px solid #e5ebe4}.reports summary:before{content:"+";margin-right:4px;color:#58877a}.reports details[open] summary:before{content:"−"}.reports summary b,.rp b{margin-left:auto;white-space:nowrap;font-variant-numeric:tabular-nums}.rp{font-size:13px;color:#43665c;padding:7px 0 7px 6px}.rp b{font-weight:500}.reports details{margin:4px 0}.reports .minor{font-size:13px;color:#516b62;margin:10px 0}.reports h2{font-size:18px}
+.eyebrow6,.intro6 small,.experience6 small{color:#915230;font-weight:650;letter-spacing:1.2px;display:block;margin:6px 0}
+.frame .intro6 p,.frame .minor,.category6 p{font-size:14px;line-height:1.65}
+.senses{margin:15px 0 4px;padding:6px 14px;border-radius:17px;background:#f0f5eb}
+.sense{display:flex;align-items:center;justify-content:space-between;gap:6px;border-bottom:1px solid #d9e5d7;padding:6px 0}
+.sense strong{font-size:14px;line-height:1.4;font-weight:600}.sense:last-child{border:0}
+.sense>div{display:flex;gap:4px;flex-shrink:0}
+.mini6{border-radius:10px;background:#fffefa;font-size:14px;font-weight:500;min-width:42px;padding:5px 8px;border:1px solid #d6e1d6}
+.mini6.on,.task6.on{color:white;background:#196956;border-color:#196956}
+.attempt .mini6{min-width:74px}.attempt{padding:6px 0}.more6 summary{color:var(--green);cursor:pointer;padding:12px 0;font-size:14px;font-weight:600}
+.inventory6 .category6{margin:0;border-top:1px solid #dae2d8;padding:16px 0}
+.category6:first-child{border:0}.category6 h2{display:flex;align-items:center;gap:9px}
+.category6 i{font:italic bold 17px Georgia,serif;color:#a05d33}
+.category6 p{margin:6px 0}.category6 .chips{gap:6px}
+.category6 .chip{font-size:14px;padding:8px 12px;border-radius:12px}.task6.on:before{content:"✓";font-size:13px}
+.why6{padding:10px 12px;background:#f1f5ec;border-radius:12px;margin:6px 0}.why6 .chip{font-size:13px;min-height:40px}.why6 small{font-weight:600}
+.experience6{padding:15px;background:#f9efdc;border-radius:17px}.experience6 .rate{margin-top:10px}.experience6 strong,.frame .goal6{font-size:15px;color:var(--ink);font-weight:600}.experience6 .chip{font-size:14px}
+@media(max-width:460px){.senses{padding:5px 8px}.sense strong{font-size:13px}.mini6{font-size:13px;min-width:38px;padding:6px}.sense>div{gap:3px}.experience6 .rate .chip{font-size:12px}.experience6 .chips{gap:5px}.experience6 .chips .chip{padding:8px;font-size:13px}}
+@media(max-width:360px){.sense:not(.attempt){display:block}.sense:not(.attempt)>div{margin-top:4px}.sense:not(.attempt) .mini6{flex:1}}
+.frame .progress{grid-template-columns:1fr 1fr}
+.item7{border-top:1px solid var(--line);padding:5px 0;scroll-margin:12px 0 90px;transition:background .2s}.item7.lit7{background:#fff1ce}
+.item7 .attempt{border:0;padding:6px 0}.item7 .attempt strong{font-size:16px}.item7 .attempt .mini6{min-width:67px}.item7 .attempt>div{gap:7px}
+.frame .pass7 p,.frame .cat7 p{font-size:14px;margin:6px 0 12px}
+.inventory6 .pass7 h2{margin:10px 0 0;color:#17614c;font-size:19px}
+.pane7{border-radius:14px;background:#eef5ed;padding:13px 11px 6px;margin:0 0 8px;position:relative}
+.pane7>strong{font-size:15px;font-weight:600;display:block;margin:0 0 10px}
+.pane7 .rate .chip{font-size:clamp(11px,3vw,14px);border-radius:10px}
+.pane7 .rate b{font-size:18px}
+.sub7{display:flex;justify-content:flex-end;margin:6px 0 0}.sub7 .minoropt{font-size:13px;padding:4px 9px}
+.rightcol .why7{padding:0;margin-top:-35px}.rightcol .why7>summary{font-size:13px;width:calc(100% - 68px);color:#396c5b;line-height:20px}
+.why7 .follow{background:#fffefa;padding:10px;margin:10px 0 6px}.why7 .chips{gap:5px}.why7 .chip{font-size:13px;padding:6px 8px;min-height:39px}
+.rightcol .cat7{padding:0;border-top:1px solid #dae2d8}
+.rightcol .cat7>summary{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 10px;padding:15px 0;list-style:none}
+.cat7>summary::-webkit-details-marker{display:none}.cat7>summary b{font-weight:630;font-size:17px}
+.cat7>summary small{grid-row:2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;color:#597069;font-weight:400}
+.cat7>summary:after{content:'＋';grid-column:2;grid-row:1/3;font-size:20px}
+.cat7[open]>summary:after{content:'−'}.cat7[open]>summary small{display:none}
+.comfort7{margin-top:24px;padding-top:3px;border-top:2px solid #dbe6d9}.frame .comfort7 section{margin:24px 0}
+.frame.pageTwo .bottom{position:sticky;bottom:0}
+@media(min-width:900px){.frame.pageTwo .bottom{width:45%;justify-content:space-between}}
+@media(max-width:360px){.item7 .attempt .mini6{min-width:56px}.item7 .attempt strong{font-size:14px}.pane7{padding:10px 6px 4px}.pane7 .rate{gap:3px}}
+/* Category navigation uses the same colour and number in the scene and form. */
+#freqCustom{padding:12px 0 0;color:#295748;font-size:14px;font-weight:550}
+#freqCustom input{margin:6px 0 0;border:1px solid #8bb4a4;border-radius:12px;padding:12px 14px;width:100%;outline-color:var(--green);font-size:16px;background:white;font-weight:400}
+.visuals .caption8{font-size:13px;color:#68736b;text-align:center;margin:10px auto 16px}
+.painted8{container-type:inline-size;box-shadow:0 0 0 1px #7963461a;border-radius:15px}
+.painted8>img{pointer-events:none}
+.threads8{height:100%;width:100%;inset:0;position:absolute;pointer-events:none}
+.threads8 line{vector-effect:non-scaling-stroke;stroke-linecap:round}
+.halo8{stroke:#fffef6ce;stroke-width:3.5px}.wire8{stroke:var(--cat);stroke-width:1.5px;stroke-dasharray:2.6 2.6}
+.threads8 circle{fill:var(--cat);stroke:#fffdf6;stroke-width:1.3px;vector-effect:non-scaling-stroke}
+.painted8 .enlarge{z-index:5;top:5px;right:5px;box-shadow:0 1px 4px #354e411a}
+.pin8,.person8{position:absolute;transform:translate(-50%,-50%);border-radius:24px;min-height:0;padding:0}
+.pin8{height:42px;z-index:3;white-space:nowrap}
+.pin8 span{display:flex;gap:4px;align-items:center;justify-content:center;background:#fffef7;color:var(--cat);border:1.2px solid var(--cat);font-size:clamp(12px,3.5cqw,15px);font-weight:700;line-height:1;padding:3px 8px 3px 3px;border-radius:20px;box-shadow:0 2px 5px #4d372b2b,0 0 0 1px #ffffff98}
+.pin8 i,.badge8{display:inline-grid;place-items:center;border-radius:50%;color:white;background:var(--cat);font:700 14px/1 Georgia,serif;font-variant-numeric:lining-nums}
+.pin8 i{height:1.48em;width:1.48em;font-size:1em}
+.person8{z-index:2;width:clamp(32px,9cqw,68px);height:clamp(34px,11cqw,90px);border-radius:45%}
+.person8:hover,.person8:focus-visible{outline:2px dashed #156b55;outline-offset:1px;background:#fff2}
+.pin8:hover span,.pin8:focus-visible span{box-shadow:0 1px 6px #4d372b40;transform:translateY(-1px)}
+.dual8 .pin8{height:clamp(30px,17cqw,42px)}
+.dual8 .pin8 span{font-size:clamp(11px,5.8cqw,14px);padding:2px 6px 2px 2px;gap:3px}
+.dual8 .person8{width:clamp(27px,15cqw,64px);height:clamp(28px,17cqw,68px)}
+.dual8 .enlarge{height:clamp(23px,12cqw,32px);width:clamp(23px,12cqw,32px);min-height:0;top:3px;right:3px}
+@container (max-width:165px){.dual8 .pin8 span{padding:2px 4px 2px 2px;gap:2px}.dual8 .pin8{height:26px}}
+@container (max-width:310px){.big8 .pin8 span,.east .pin8 span{font-size:11px;padding:2px 5px 2px 2px}}
+dialog:has(.big8){width:min(96vw,930px);max-width:none;margin:auto;border-radius:20px}
+.big8{max-width:92dvh}
+.inventory6 .section8{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;color:#203f36;margin:0 0 12px}
+.section8>b{font-size:20px;font-family:"Songti SC",STSong,serif;letter-spacing:.04em}
+.section8>span{font-size:13px;line-height:1.6;color:#61736b}
+.rightcol .activity8{border-radius:17px;background:#fffefa;border:1px solid #e3e6dd;margin:0 0 11px;padding:0;overflow:hidden;scroll-margin:16px 0 92px;transition:box-shadow .18s;box-shadow:0 2px 4px #253d2f04}
+.rightcol .activity8[open]{border-color:color-mix(in srgb,var(--cat) 35%,#f7f7ef);box-shadow:0 3px 12px #344b3710}
+.rightcol .activity8.pointed8{box-shadow:0 0 0 2px var(--cat),0 3px 14px #144b3522}
+.rightcol .activity8>summary{background:var(--tint);color:var(--cat);display:flex;align-items:center;gap:12px;list-style:none;padding:13px 15px;min-height:68px;user-select:none}
+.activity8>summary::-webkit-details-marker{display:none}
+.activity8>summary:focus-visible{outline:2px solid var(--cat);outline-offset:-3px;border-radius:15px}
+.activity8 .badge8{width:33px;height:33px;flex:none;font-size:19px;border:1px solid #ffffffd9}
+.catTitle8{min-width:0;display:flex;flex:1;flex-direction:column;gap:3px}
+.catTitle8 b{font-size:19px;letter-spacing:.04em;line-height:1.3;font-weight:700}
+.catTitle8 small{font-weight:400;font-size:13px;line-height:1.5;color:#52635d;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+.activity8[open]>.catTitle8 small,.activity8[open]>summary .catTitle8 small{display:none}
+.activity8[open]>summary{min-height:58px;padding-block:11px}
+.progress8{flex:none;font-size:12px;font-weight:500}.progress8:empty{display:none}
+.arrow8{display:block;width:10px;height:10px;border-bottom:2px solid;border-right:2px solid;transform:rotate(45deg);margin:-5px 5px 0 2px;flex:none}
+.activity8[open] .arrow8{transform:rotate(225deg);margin-top:5px}
+.inside8{padding:0 16px 4px 23px;position:relative}
+.inside8:before{content:'';width:3px;border-radius:4px;position:absolute;left:9px;top:12px;bottom:15px;background:var(--tint)}
+.inventory6 .hint8{font-size:13px;line-height:1.55;margin:0;padding:12px 0;color:#63746b}
+.inside8>.item7:first-child{border-top:none}
+.inside8 .attempt strong{font-size:15px;color:#263e36;font-weight:500}
+.inside8 .attempt .mini6{font-size:14px;min-height:40px;background:#fff;border:1px solid #dbe1d8;color:#406155;min-width:60px;border-radius:11px}
+.inside8 .attempt .mini6.on,.inside8 .rate .chip.on{background:var(--cat);border-color:var(--cat);color:white}
+.inside8 .pane7{background:var(--tint);padding:13px 11px 6px}
+.inside8 .pane7>strong{font-size:14px;font-weight:550;color:#294639}
+.inside8 .why7>summary{color:var(--cat)}
+.inside8 .rate .chip:not(.on){border-color:#fff;background:#fffffff0}
+.inventory6 .notelabel{margin:24px 0 8px;font-weight:500}
+.inventory6 .comfort7{padding-top:22px}
+.reports .writtenFreq b{max-width:70%;white-space:normal;overflow-wrap:anywhere}
+@media(max-width:450px){
+ .inside8{padding:0 11px 2px 18px}.inside8:before{left:6px}
+ .rightcol .activity8>summary{padding-inline:12px;gap:10px}
+ .catTitle8 b{font-size:18px}.catTitle8 small{font-size:12px}
+ .inside8 .attempt strong{font-size:15px}
+ .inside8 .pane7{padding-inline:8px}.inside8 .rate{gap:4px}
+ .section8>b{font-size:18px}.section8>span,.visuals .caption8{font-size:12px}
+ .pageTwo .visuals h1{font-size:20px}
+ .visuals .directions{font-size:14px}
+}
+@media(max-width:350px){.inside8 .attempt .mini6{min-width:48px}.inside8 .attempt strong{font-size:14px}.inside8 .pane7{padding-inline:5px}.inside8 .rate{gap:2px}}
+@media(min-width:850px){.pageTwo .questionlayout{grid-template-columns:minmax(0,1.3fr) minmax(340px,1fr);gap:28px}.inventory6{min-width:0}.visuals{min-width:0}.visuals .caption8{margin-top:14px}}
+.bundle9{padding:16px 0 13px;border-top:1px solid var(--line)}
+.bundle9:first-child{border-top:0}
+.bundleHead9{display:flex;gap:8px;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.bundleHead9 strong{color:#263e36;font-size:15px;font-weight:550}
+.bundleHead9 small{font-size:12px;flex:none;color:#5b6e62}
+.bundleOpts9{display:flex;gap:6px;flex-wrap:wrap}
+.option9{flex:1 0 auto;padding:8px 9px;border:1px solid #dbe1d8;background:white;border-radius:11px;font-size:14px;font-weight:500;line-height:1.35;color:#374f46;min-height:42px}
+.option9.on{color:#fff;background:var(--cat);border-color:var(--cat)}
+.inside8 .score9{border-top:none;padding:11px 0 0}.score9 .pane7{margin-bottom:0}
+.add9{font-size:13px;color:var(--cat);font-weight:500;min-height:38px;text-decoration:underline;text-underline-offset:3px;margin-top:4px}
+@media(max-width:405px){.bundleOpts9{gap:5px}.option9{font-size:13px;padding-inline:7px}.bundleHead9 strong{font-size:15px}}
+@media(max-width:355px){.option9{font-size:12px;padding-inline:4px}.bundleHead9 strong{font-size:14px}}
+#sheet .noscore14{padding:12px 10px;background:#f8eeda;color:#6b4716;font-size:14px;line-height:1.5;margin:0;border-radius:15px;flex:1;text-align:center;font-weight:600}
+#sheet .rowbtn button:disabled{opacity:.62;color:#58645b;background:#f2f4ef;cursor:default}
+/* Keep both shore buttons stable while switching the view. */
+.mapIntro15 .desc{position:relative}
+.mapIntro15 .all{top:16px;right:16px;bottom:auto;z-index:1}
+.mapIntro15 .desc h1{max-width:none;font-size:clamp(19px,1.7vw,25px)}
+.mapIntro15 .desc div{line-height:1.55;min-height:3.1em;text-wrap:pretty}
+.mapIntro15 .mapThumb15{border:none;padding:0;gap:3px;width:100%;height:clamp(130px,23vh,219px);background:#fffbf3;cursor:zoom-in}
+.mapThumb15>i,.view15 strong{position:absolute;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;border-radius:10px;line-height:1.2;z-index:1}
+.mapThumb15>i{right:6px;bottom:6px;width:24px;height:24px;background:#fffef4e8;color:#17493d;box-shadow:0 1px 4px #213f391c}
+.view15{display:flex;min-width:0;position:relative;flex:1;height:100%;gap:2px}
+.view15 strong{bottom:7px;left:7px;padding:4px 8px;background:#153f36e6;color:white}
+.mapThumb15 img,.mapThumb15 .view15 img{min-width:0;flex:1;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.mapThumb15.split15,.mapThumb15:has(.two15){height:clamp(130px,19vh,175px)}
+.mapThumb15:focus-visible,#sheet .rowbtn button:focus-visible{outline:3px solid #d48936;outline-offset:3px}
+#sheet .rowbtn button{font-weight:650;font-size:16px;padding:7px 3px;white-space:nowrap;gap:4px;touch-action:manipulation}
+#sheet .rowbtn .ready15{color:white;background:#105746;box-shadow:0 3px 9px #103e3328}
+.inspect15 .view15{width:100%;height:auto;overflow:hidden;border-radius:14px}
+.inspect15 img,.closedLarge15{display:block;min-width:0;width:100%;max-height:65dvh;object-fit:contain;border-radius:14px}
+.inspect15 .two15{flex-direction:column;gap:6px}
+.inspect15 p{font-size:15px;margin:8px 0 16px;line-height:1.65}
+@media(min-width:850px){
+ .mapIntro15{position:relative}
+ .mapIntro15 .all{right:7px;top:7px;width:36px;min-height:36px;height:36px}
+ .mapIntro15 .desc{margin:12px 1px}
+ .mapIntro15 .desc small{font-size:13px}
+ #sheet{max-height:calc(100dvh - 50px);overflow:auto}
+}
+@media(max-width:849px){
+ .mapIntro15{display:grid;grid-template-columns:minmax(0,40%) minmax(0,1fr);gap:12px;align-items:center;margin-bottom:12px}
+ .mapIntro15 .all{display:none}
+ .mapIntro15 .mapThumb15,.mapIntro15 .mapThumb15.split15,.mapIntro15 .mapThumb15:has(.two15){height:clamp(94px,26vw,131px);border-radius:12px}
+ .mapIntro15 .desc h1{line-height:1.27;font-size:clamp(17px,5vw,21px);margin:3px 0}
+ .mapIntro15 .desc small{font-size:12px;letter-spacing:.035em}
+ .mapIntro15 .desc div{font-size:13px;display:block;line-height:1.42;min-height:0}
+ .mapIntro15 .desc{line-height:1.25}
+ .mapIntro15 .view15 strong{font-size:12px;bottom:4px;left:4px;padding:3px 6px}
+ .mapIntro15 .mapThumb15>i{top:4px;right:4px;bottom:auto;width:20px;height:20px;border-radius:6px}
+ .mapIntro15 .split15 .view15 img{object-position:50% 60%}
+ .ztools,.key{bottom:calc(var(--map-card-bottom,225px) + env(safe-area-inset-bottom))}
+}
+@media(max-width:365px){#sheet .rowbtn button{font-size:14px}.mapIntro15{gap:9px}.mapIntro15 .desc div{font-size:12px}}
+@media(max-height:620px) and (max-width:849px){
+ .mapIntro15 .mapThumb15,.mapIntro15 .mapThumb15.split15,.mapIntro15 .mapThumb15:has(.two15){height:76px}
+ .mapIntro15 .desc div{font-size:12px}
+ .mapIntro15 .desc h1{font-size:16px}
+ .mapIntro15 .desc small{font-size:11px}
+ .mapIntro15{grid-template-columns:minmax(0,32%) minmax(0,1fr);gap:9px}
+}
+
+.v10{--border:#dedfd3;--forest:#1c5e50;--t:var(--forest);width:min(100%,640px);margin:auto;background:#fffef9;color:#203e35;padding:0 clamp(15px,4vw,28px) calc(112px + env(safe-area-inset-bottom));min-height:100dvh;line-height:1.55;text-align:left}
+body:has(.v10){background:#edf1e9}
+.top10,.bar10,.path10,.group10 .fold10,.ask10 h2,.line10,.row10{display:flex;justify-content:space-between;align-items:center}
+.top10{height:58px;font-size:15px;font-weight:700;letter-spacing:1px;color:var(--forest)}
+.top10 em{color:#b28448;margin:0 5px;font-weight:400}
+.tap10{min-height:43px;color:inherit;letter-spacing:0;font-size:14px;font-weight:500;line-height:1.38}
+.tap10.nav10{width:42px;border:1px solid #e7e8dc;border-radius:50%;min-height:40px}
+.mode13{font-weight:500;font-size:12px;color:#536f63;border-left:1px solid #c1d3ca;margin-left:10px;padding-left:10px;letter-spacing:0}
+.path10{gap:5px;line-height:1.3}
+.path10>button{min-height:44px;flex:1;gap:5px;font-size:14px;border-radius:12px;color:#1a594b;background:#e7f1e9}
+.path10>button span{display:grid;place-items:center;border-radius:50%;font-size:12px;min-width:18px;height:18px;background:#fff}
+.path10>button.now{color:white;background:#195f4c}
+.path10>button.now span{color:#195f4c}
+.path10>button.later{background:transparent;color:#72796e;font-weight:400;opacity:1}
+.path10>button.later span{background:#eeeee7;color:#6a6e64}
+.path10>button.visited{background:#f7faf4;border:1px solid #b8d1c1}
+.bar10 .prev13{min-height:48px;min-width:30%;flex:1;background:#f6faf6;gap:3px;border:1px solid #89ad9f;border-radius:50px;color:#195f4c;font-size:15px}
+.bar10 .go10{flex:2;min-height:48px}
+.step10-0 .bar10 .go10{flex:none}
+.intro10{margin:24px 0 16px}
+.v10 h1,.report10 h1{font:700 clamp(21px,5.8vw,29px)/1.45 'Songti SC','STSong','Noto Serif CJK SC',serif;letter-spacing:.35px;margin-bottom:5px;color:#203e35}
+.v10 p,.hint10,.guide10,.v10 .inner10>p{font-size:14px;line-height:1.65;color:#576b60}
+.hint10,.v10 .hint10{font-size:13px;color:#657568;margin:24px 0}
+.river10{display:flex;gap:6px}
+.art10{position:relative;flex:1;min-width:0;isolation:isolate;background:#f9edda;aspect-ratio:4/3;overflow:hidden;border-radius:18px;box-shadow:0 0 0 1px #ae7d4321}
+.art10>img,.art10>svg{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none}
+.art10>img{animation:inkwash .55s ease-in}
+.art10>svg line{paint-order:stroke;stroke-width:.55}
+.art10 .spot10{position:absolute;transform:translate(-50%,-50%);min-height:36px;padding:0;white-space:nowrap;color:var(--t);z-index:3}
+.spot10 span{background:#fffef7fa;border:1px solid var(--t);box-shadow:0 1px 4px #674b2f28;display:flex;align-items:center;gap:4px;padding:3px 7px 3px 3px;border-radius:22px;font-size:13px;line-height:1;font-weight:700}
+.spot10 b,.scale10 i{border-radius:100%;background:var(--t);color:white;display:inline-grid;place-items:center;width:20px;height:20px;font:600 13px/1 Georgia}
+.set10 span,.hot10 span{background:var(--t);color:white}
+.spot10.num10 span{width:29px;height:29px;display:grid;place-items:center;border:2px solid #fff;padding:0;background:#ab571d;color:white;box-shadow:0 0 0 4px #fff9}
+.num10.set10 span{background:#0f6951}.art10 .target10{width:36px;height:36px;min-height:0;z-index:2}
+.art10 .zoom10{position:absolute;right:4px;top:4px;z-index:4;min-height:31px;width:31px;background:#fffdf5dd;border-radius:10px;color:#18473d}
+.pair10 .art10{border-radius:12px}.pair10 .spot10 span{font-size:11px;gap:2px;padding:2px 4px 2px 2px}.pair10 .spot10 b{width:15px;height:15px;font-size:10px}.pair10 .spot10.num10 span{width:23px;height:23px;padding:0}
+.stamps10{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:20px 0 15px}
+.seal10,.card10{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;min-width:0;background:#fbfaf3;border:1px solid #eae7d9;color:#495650;border-radius:15px;padding:10px 0;min-height:85px;font-weight:600;font-size:clamp(12px,3.2vw,15px)}
+.ink10{width:36px;height:36px;color:var(--t)}
+.v10 .picked13{display:flex;align-items:center;gap:9px;margin:0 0 14px;min-height:48px;padding:6px 10px;border-radius:12px;background:#edf4eb;font-size:13px;color:#194e3c;line-height:1.5}
+.picked13 strong{flex:none;color:#fff;background:#195f4c;padding:4px 9px;border-radius:10px;font-size:12px;font-weight:600}
+.picked13 span{overflow-wrap:anywhere}
+.v10 :is(.seal10,.card10).chosen10{color:white;background:#14614d;border-color:#0b4f3d;box-shadow:0 2px 5px #164f3520;font-weight:700}
+.v10 .chosen10:is(.seal10,.card10) .ink10{color:#fff}
+.chosen10:is(.seal10,.card10):after{content:'✓';display:grid;place-items:center;position:absolute;right:4px;top:4px;border-radius:50%;height:20px;width:20px;background:#ffdf8e;color:#113f30;font:900 15px/1 system-ui}
+.chosen10.seal10:after{right:-2px;top:-4px;width:18px;height:18px;font-size:13px}
+@media(max-width:370px){.path10>button{gap:3px;font-size:13px}.picked13 span{font-size:12px}.mode13{padding-left:6px;margin-left:6px}.chosen10.card10:after{right:3px;top:3px;height:17px;width:17px;font-size:13px}}
+.cards10{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:24px}
+.card10{font-size:13px;min-height:78px}
+.tiles10{display:flex;gap:8px;flex-wrap:wrap}
+.tiles10 .tap10,.skip10 .tap10,.none10,.inner10>.tap10{border:1px solid var(--border);border-radius:13px;background:#fff;padding:9px 13px}
+.tiles10 .chosen10,.skip10 .chosen10,.none10.chosen10{color:#fff;background:var(--t);border-color:var(--t)}
+.grid10,.three10{display:grid;grid-template-columns:repeat(2,1fr)}
+.three10{grid-template-columns:repeat(3,1fr)}
+.grid10 .tap10,.three10 .tap10,.minor10 .tap10{padding:9px 3px}.minor10 .tap10{flex:auto}
+.ask10{margin:22px 0 14px;padding-top:18px;border-top:1px solid var(--border)}
+.ask10 h2{font-size:17px;margin:0 0 12px;font-weight:700;gap:8px}
+.ask10 h2 small{font-weight:400;color:var(--muted);flex:none;font-size:12px}
+.v10 .bar10{position:fixed;bottom:0;left:50%;width:min(640px,100%);transform:translateX(-50%);z-index:15;background:#fffef9fa;padding:12px clamp(15px,4vw,28px) calc(12px + env(safe-area-inset-bottom));border-top:1px solid #e9e5d8;gap:8px}
+.bar10 .go10{background:#195f4c;border-radius:50px;color:#fff;font-size:15px;padding:13px 20px;font-weight:600;min-width:57%;box-shadow:0 3px 10px #2a52421a}
+.bar10 small{color:#667569;font-size:12px}
+.guide10{margin:10px 0 17px;font-size:13px}
+.group10{margin:10px 0;border-radius:16px;overflow:hidden;background:var(--p);border:1px solid var(--p);scroll-margin-top:12px}
+.group10 .fold10{text-align:left;width:100%;padding:13px;gap:12px;color:var(--t);font-size:17px;font-weight:700}
+.fold10 span{flex:1}.fold10 small{font-weight:400;display:block;font-size:12px;margin-top:2px;color:#4b584f}
+.fold10 em{font-style:normal;font-size:19px}
+.inner10{margin:0 4px 4px;background:white;padding:12px;border-radius:13px}
+.inner10>p,.optional10>p,.ask10>p{margin:6px 0 9px}
+.inner10 .tiles10{gap:6px}.inner10 .tiles10 button{font-size:13px;padding:8px}
+.act10{display:flex;width:100%;justify-content:flex-start;gap:10px;font-size:15px;padding:10px 0}
+.act10 i{display:grid;place-items:center;color:var(--t);font-style:normal;width:23px;height:23px;border-radius:7px;background:var(--p)}
+.act10.chosen10{font-weight:700;color:var(--t)}.act10.chosen10 i{background:var(--t);color:#fff}.use10{margin-top:7px;border-top:1px solid #e9e9e0}
+.scale10{background:var(--p,#f1f5ef);border-radius:14px;padding:11px;margin:10px 0;scroll-margin-top:80px}
+.scale10 strong{font-size:15px;line-height:1.6;font-weight:600}
+.scale10 i{margin-right:8px;background:#a65b27}
+.levels10{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:12px 0 0;gap:5px}
+.rate10{display:flex;flex-direction:column;background:white;gap:3px;border:1px solid #0000000b;border-radius:10px;font-size:12px;padding:8px 0;min-height:58px}
+.rate10 b{font:600 20px Georgia}
+.rate10.chosen10{background:var(--t);color:white}.skip10{display:flex;gap:6px;justify-content:flex-end;margin-top:7px}.skip10 .tap10{min-height:35px;border-radius:10px;font-size:12px;padding:4px 11px}
+.glow10{box-shadow:0 0 0 2px #cc883c}
+.optional10{margin:18px 0 10px;border:1px solid var(--border);border-radius:12px;padding:11px}.optional10 summary{cursor:pointer;font-size:14px;font-weight:600}.optional10 .tiles10{margin-top:12px}
+.v10 textarea{width:100%;padding:12px;color:var(--ink);background:#fff;border:1px solid var(--border);border-radius:12px;margin:12px 0 0;font-size:16px;min-height:70px}
+.end10{text-align:center;padding-top:8vh}.end10 p{margin:10px}.end10 a{display:block;color:#176857;margin-top:16px}.sealend10{display:grid;place-items:center;margin:23px auto 14px;width:54px;height:54px;border-radius:100%;background:#e3f0df;color:var(--green)}
+@keyframes inkwash{from{opacity:.78}to{opacity:1}}
+@media(max-width:380px){.stamps10{gap:3px}.seal10{font-size:11px}.pair10 .spot10 span{font-size:10px}.cards10{gap:6px}.card10{font-size:12px}.bar10 .go10{font-size:14px;padding:13px}.tiles10{gap:6px}.tiles10 .tap10{font-size:13px}.inner10{padding:9px}.levels10{gap:3px}.rate10{font-size:11px}.v10 p{font-size:13px}}
+@media(min-width:800px){.v10{margin:18px auto 0;border-radius:24px 24px 0 0;box-shadow:0 0 54px #2b503a0c}.step10-0 .river10:not(.pair10){max-width:480px;margin:auto}.v10 h1{font-size:26px}}
+@media(prefers-reduced-motion:reduce){.art10>img{animation:none}}
+.report10{margin:0 auto;padding:10px clamp(12px,4vw,28px) 60px;max-width:770px;font-size:14px}
+.report10 .row10{margin:3px auto 14px}
+.report10 a,.report10 button{color:#125f51;text-decoration:none;font-size:14px;font-weight:600}
+.report10>small,.muted10,.panel10 p{color:#526e63;font-size:13px;line-height:1.65}
+.report10 .muted10{padding:12px 0}
+.report10 h1{margin:4px 0}
+.rbuttons10{display:flex;background:#e8ece2;padding:4px;border-radius:15px;margin:7px 0;gap:3px;overflow:auto}
+.rbuttons10 button{flex:1;min-height:40px;font-size:13px;flex-shrink:0;white-space:nowrap;padding:0 8px}
+.rbuttons10 button[aria-pressed=true]{background:#fffef9;border-radius:11px;box-shadow:0 1px 3px #172f2420;color:#194433}
+.count10{border-radius:18px;padding:19px 12px;background:#174e43;color:#fff;display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:5px;margin:15px 0}
+.count10>div{text-align:center;display:grid;gap:2px;align-content:start}
+.count10 small{font-size:12px;color:#d8ebdc}.count10 strong{font:600 25px/1.5 Georgia,serif;color:white}.report10 .primary{color:white}
+.panel10{margin:15px 0;padding:18px;background:#fffef9;border-radius:17px;border:1px solid #e2e7de}
+.panel10 h2{font-size:18px;margin:0 0 9px}.panel10 h3{margin:15px 0 4px;color:#205747;font-size:15px;background:#e9f2e9;padding:8px;border-radius:8px}
+.panel10 details{background:none;border:0;border-radius:0;margin:0;border-bottom:1px solid #e9e9dc}
+.panel10 summary{font-size:14px;font-weight:600;padding:14px 0;cursor:pointer}
+.panel10 summary b{float:right;color:#1b6b58;font-weight:500;font-size:13px}
+.line10{gap:14px;padding:8px 0;border-bottom:1px solid #eeede5;font-size:13px}
+.line10 b{text-align:right;font-weight:600;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.line10 span{flex:none;max-width:64%}
+.metric10 .line10{border:0}.metric10>div:last-child{height:5px;background:#f3f2eb;border-radius:4px}.metric10 i{display:block;height:100%;border-radius:4px;background:#37896f}
+.panel10 p{overflow-wrap:anywhere}.old10{text-align:center;margin:25px 0}
+@media(max-width:380px){.count10 small{font-size:10px}.panel10{padding:12px}.panel10 summary,.panel10 summary b{font-size:12px}}
+.welcome11{margin:16px 0 0}
+.welcome11 .river10:not(.pair10) .art10{aspect-ratio:1.95}
+.welcome11 .art10>img{object-fit:cover;object-position:50% 76%}
+.step10-0 .intro10{margin:16px 0 12px}
+.step10-0 .intro10 p{font-size:13px}
+.future11{border:1px solid #c9dbcd;border-radius:14px;background:#f3f8ef;padding:14px 10px;margin-top:12px}
+.future11 summary{font-size:14px;font-weight:650;color:#245845;cursor:pointer}
+.future11 summary small{font-size:12px;margin-left:6px;font-weight:400}
+.future11 .stamps10{margin:17px 0 5px;gap:4px}
+.future11 .seal10{font-size:clamp(11px,3.1vw,14px);line-height:1.4}
+.filter11{display:flex;align-items:center;gap:1em;font-size:14px;color:#356051;margin:16px 0}
+.filter11 select{flex:1;min-width:0;color:#20473e;background:white;font:inherit;padding:10px;border:1px solid #c2d6cb;border-radius:12px}
+@media(max-width:350px){.future11 .stamps10{grid-template-columns:repeat(3,1fr)}}
+.recap12{margin-top:24px;border-top:1px solid #dce4d8}
+.recap12:first-of-type{border:0;margin-top:14px}
+.recap12 article{background:color-mix(in srgb,var(--t) 6%,#fffef9);border-radius:16px;padding:11px;margin:12px 0}
+.recap12 h3{display:flex;align-items:center;gap:8px;font:bold 15px/1.5 system-ui;color:var(--t);margin:0}
+.recap12 article p{font-size:12px;margin-top:3px}
+.recap12 .ink10{width:27px;height:27px;flex-shrink:0}
+.answers12{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:9px}
+.answers12 .tap10{padding:6px 1px;border:1px solid #1d432319;background:#fff;color:#30493e;font-size:clamp(12px,3.55vw,14px);border-radius:12px}
+.answers12 .chosen10{background:var(--t);color:#fff}
+.why12{display:flex;align-items:center;justify-content:space-between;gap:5px;font-size:13px;margin-top:10px;color:var(--t)}
+.why12 select{max-width:52%;font:inherit;color:inherit;padding:9px 4px;background:white;border:1px solid currentColor;border-radius:10px}
+.correct12{color:var(--forest);width:100%;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:390px){.recap12 article{padding:9px}.answers12 .tap10{font-size:12px}}
+.step10-3 .intro10 h1{font-size:clamp(17px,5.65vw,26px);text-wrap:balance}
+.shore14{margin:12px 0 16px;font-size:13px;line-height:1.7;color:#546960;text-wrap:pretty}
+.shore14 b{font-size:12px;margin-right:6px;color:#145b4a;white-space:nowrap}
+.top10>span{text-align:center;line-height:1.5;text-wrap:balance}
+@media(max-width:410px){.top10{letter-spacing:0;font-size:14px}.top10 .mode13{display:block;margin:1px auto 0;width:fit-content}}
+@media(max-width:350px){.art10 .spot10:not(.num10) span{gap:2px;font-size:11px;padding:2px 5px 2px 2px}}
+.report10.review14{max-width:1040px;padding:20px clamp(14px,4.2vw,40px) 90px;line-height:1.75;color:#315148}
+.review14>p{margin:8px 0 14px;max-width:46em}
+.review14 .filter11{position:sticky;top:0;z-index:3;background:#f9faf5;padding:10px 8px;border-bottom:1px solid #d4e0d7}
+.review14>section{scroll-margin-top:82px;padding:22px 0;border-bottom:1px solid #cadcd1}
+.review14 h2,.review14 h3{display:flex;align-items:center;justify-content:space-between;margin:0 0 9px}
+.review14 h2 a{font:700 clamp(17px,4.5vw,22px)/1.45 serif}
+.review14 small{font:500 13px/1.5 system-ui;color:#586f67}
+.review14 .note14{margin:6px 0 12px;color:#72512c}
+.duo14,.photo14{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.duo14 article{border-radius:18px;background:#fff;box-shadow:0 3px 16px #1839270d;overflow:hidden;align-self:start}
+.photo14{display:flex;align-items:center;gap:3px;background:#faf8ee}
+.photo14 img{display:block;width:100%;min-width:0;height:auto;aspect-ratio:4/3;object-fit:cover}
+.caption14{padding:14px 16px 4px}
+.caption14 h3{font-size:17px}
+.keys14{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.keys14 span{font-size:13px;border:1px solid;color:var(--col);padding:0 9px;border-radius:20px}
+.caption14 details{border-block:1px solid #e4ece6;margin:12px auto;padding:8px 0}
+.caption14 summary{cursor:pointer;color:#36594c}
+.caption14 details p{padding:4px}
+.absent14{background:#edf2eb;display:grid;place-items:center;border-radius:14px;min-height:56px}
+@media(max-width:680px){.duo14{grid-template-columns:1fr}}
+.review14 .noForm15{display:flex;align-items:center;gap:16px;background:#fff;border-radius:15px;overflow:hidden;padding-right:12px}
+.noForm15 img{display:block;width:clamp(108px,34vw,210px);height:auto;aspect-ratio:4/3;object-fit:cover}
+.noForm15 small{display:block;padding-bottom:5px}
+
+/* Mobile review sheet and in-place question target */
+.mark27{display:inline-grid;place-items:center;flex:0 0 22px;height:22px;border-radius:50%;color:#fff;background:#a64b21;font:bold 16px/1 sans-serif}
+.review27{display:flex;width:100%;padding:10px 12px;min-height:48px;color:#76391e;background:#fff3df;border-radius:14px;font-size:14px;gap:8px;margin:18px 0 12px;text-align:left}
+.review27 span:last-child{margin-left:auto;white-space:nowrap}
+.guide27 p:first-child{display:flex;gap:10px;align-items:flex-start;line-height:1.6}
+.guide27 .mark27{margin-top:2px}
+.row27{display:flex;width:100%;min-height:53px;gap:12px;background:white;color:#174d40;border:1px solid #c9ddd2;line-height:1.4;padding:10px 13px;border-radius:15px;text-align:left}
+.row27+.row27,.guide27 .primary{margin-top:9px}
+.row27 small{color:#185848;background:#e6f2e7;padding:5px 8px;border-radius:9px;white-space:nowrap}
+.row27 svg{margin-left:auto;transform:rotate(180deg)}
+.v10 .target27{outline:3px solid #cc702e;outline-offset:4px;scroll-margin-block:24px 108px;border-radius:15px}
+.v10 .context14{border-left:3px solid var(--t,#257360);padding:0 0 4px 12px;margin:14px 0}
+.v10 .context14 p{font-weight:600;font-size:15px}
+.v10 .trial14{padding:8px;background:#f9e9c5;color:#77491b;text-align:center;font-size:13px;border-radius:12px}
+.v10 .levels10 .rate10{padding-inline:1px;min-height:62px;line-height:1.4}
+.v10 .skip10 .tap10{min-height:40px}
+@media(max-width:375px){.v10 .levels10 .rate10{font-size:11px}}
+#popup.done15{margin:auto;width:min(368px,calc(100vw - 38px));border-radius:25px;background:#fffef8;max-height:90dvh;box-shadow:0 18px 62px #153d363b}
+#popup.done15 .dh{background:none;justify-content:center;position:relative;border:none;padding:112px 10px 2px}
+#popup.done15 .dh h2{color:#115b49;font-size:26px;text-align:center}
+#popup.done15 .dh button{position:absolute;right:13px;top:13px}
+.thanks15{text-align:center;color:#264d42;padding:0 8px 7px}
+.thanks15 .ok15{position:absolute;top:29px;left:calc(50% - 34px);display:grid;place-items:center;height:68px;width:68px;border-radius:50%;background:#176957;color:white;box-shadow:0 0 0 8px #e5f1e7}
+.thanks15 h3{margin:2px auto 16px;font-weight:500;font-size:16px}
+#popup .thanks15 p{font-size:14px;color:#486b60;line-height:1.6;margin:6px 0}
+#popup .thanks15 button{margin-top:17px;background:#15634f;min-height:48px}
+.v10 .trial14{color:#386555;background:#edf4eb}
+</style></head><body><main id="app"></main><dialog id="popup"></dialog><div id="notice" role="status"></div><script>'use strict';
+const revision='12';
+window.visit={"gender":["男","女","不愿透露"],"groups":["通行","休息乘凉","运动娱乐","交流陪伴","玩耍探索"],"recognized":["通行","休息乘凉","运动娱乐","交流陪伴","玩耍探索","其他","没特别留意","都不适合"],"trips":["步行","骑自行车","跑步","推婴儿车","推自行车","其他方式"],"purpose10":["散步放松","跑步健身","骑行","带孩子玩","休息乘凉","朋友聚会","观赏自然","日常通行","摄影","其他"],"improvements":["改善照明","减少人车干扰","增加舒适坐处","改善绿化卫生","加强临水防护","保障儿童安全","增加运动空间","自然科普互动","大沙河文化展示","改善入口指引","保留现状","其他"],"outcome10":["直接完成","调整后完成","中途停止","说不清"],"items":{"A1":["找到入口并进入桥下","从您来的方向找到入口、进入桥下，容易吗？"],"A2":["沿河通过","按这次的通行方式，连续穿过桥下容易吗？"],"A3":["与人错身让行","遇到迎面来的人或车，错身通过容易吗？"],"B1":["找座位","当时找到合适的地方坐下，容易吗？"],"B2":["停下乘凉","想歇脚时，找到能遮住阳光的地方容易吗？"],"B3":["坐下休息","坐下后，不受打扰地继续休息容易吗？"],"C1":["个人健身","在原地伸展手脚、完成动作容易吗？"],"C2":["集体锻炼","和大家保持间距、一起完成动作容易吗？"],"C3":["唱歌、跳舞等文艺活动","按计划唱歌、跳舞或参加其他文艺活动，容易吗？"],"D1":["和别人聊天","聊天时听清对方说话，容易吗？"],"D2":["与同伴一起停留","和同伴一起坐着或站着停留，容易吗？"],"D3":["看护孩子","留在原处，持续看清孩子的活动容易吗？"],"D4":["走到孩子身边","需要过去时，走到孩子身边容易吗？"],"E1":["孩子攀爬护坡","孩子用手脚借力爬上坡面，容易吗？"],"E2":["孩子观察动植物","从孩子的高度看清动植物，容易吗？"],"E3":["孩子沿坡滑下","孩子滑到坡脚时，停稳脚步容易吗？"],"T1":["从上层步道下到临栏平台","走到靠水的木平台，容易吗？"],"O1":["观鱼"],"O2":["喂鱼"],"O3":["钓鱼"],"O4":["看鸟"],"O5":["倚栏看景"],"O6":["拍照"],"O7":["陪孩子玩"],"O8":["自己沿坡面滑下"],"O9":["在岸边观察水生动植物"],"O10":["在卵石面上走动"],"O11":["轮滑"],"O12":["看赛艇或龙舟"],"O13":["在低岸停留"],"O14":["临栏站立"],"O15":["自带坐具歇脚"],"O16":["观看表演"]},"recall":{"labels":{"C":"锻炼、唱歌或跳舞","D":"和人聊天、一起停留或照看孩子","E":"孩子在这里玩耍、观察动植物"},"states":{"past":"以前在这里做过","known":"知道能做，没做过","unnoticed":"之前没想到能这样做","blocked":"想过，但觉得做不了","na":"与我无关","unsure":"说不清"},"child":{"past":"孩子以前在这儿玩过","known":"知道能玩，孩子没玩过","unnoticed":"之前没想到能这样玩","blocked":"想过，但觉得玩不了","na":"没带孩子来过","unsure":"说不清"},"reasons":{"need":"没有需要","time":"没时间","company":"缺少同伴","gear":"没带用具","space":"地方不够或被占用","noise":"太吵或不舒服","risk":"担心不安全","rule":"不确定是否允许","ban":"有明确规定限制","other":"其他"}}};
+window.shoreBook={"B03-east":{"id":"03e","ref":"P495","detail":"木道沿砾坡转弯，外侧是浅水河床","seat":"","allowed":["A1","A2","A3"],"conditions":["K01","K02","K03","K04","K10","K07"]},"B06-east":{"id":"06e","ref":"P481","detail":"台阶下接木栈道，临河一侧是红色栏杆","seat":"","allowed":["A1","A2","A3","D1","D2","O5","O14","O15"],"conditions":["K01","K02","K03","K04","K10","K06","K07","K08"]},"B07-east":{"id":"07e","ref":"P475","detail":"草坡与芦苇之间的石铺小路","seat":"","allowed":["A1","A2","A3"],"conditions":["K01","K02","K03","K04","K10","K07"]},"B10-west":{"id":"10w","ref":"P454","detail":"斜撑和挡墙之间的木道，入口有侧门","seat":"","allowed":["A1","A2","A3"],"conditions":["K01","K02","K03","K04","K10","K06"]},"B11-east":{"id":"11e","ref":"P444","detail":"蓝边路与临栏步道，桥面种有花带","seat":"","allowed":["A1","A2","A3","C1","C2","C3","D1","D2","D3","D4","E2","O1","O2","O5","O6","O7","O14"],"conditions":["K01","K02","K03","K04","K10","K06","K08","K09"]},"B11-west":{"id":"11w","ref":"P431","detail":"石坎靠坡，柱列与绿带在步道另一侧","seat":"石坎","allowed":["A1","A2","A3","B1","B2","B3","D1","D2","O6"],"conditions":["K01","K02","K03","K04","K10","K05","K07","K08"],"outside":["K08"]},"B12-east":{"id":"12e","ref":"P425","detail":"圆柱分隔骑行道和临河木平台","seat":"石坎","allowed":["A1","A2","A3","B1","B2","B3","C1","C2","C3","D1","D2","D3","D4","E2","O1","O2","O4","O5","O6","O7","O14","O16"],"conditions":["K01","K02","K03","K04","K10","K05","K06","K07","K08","K09"]},"B12-west":{"id":"12w","ref":"P412","detail":"低矮石墙与桥墩之间的沿河路","seat":"石坎","allowed":["A1","A2","A3","B1","B2","B3","D1","D2","O5","O14"],"conditions":["K01","K02","K03","K04","K10","K05","K06","K07","K08"]},"B13-east":{"id":"13e","ref":"P404","detail":"沿河通道一侧是护坡，另一侧是红色栏杆","seat":"","allowed":["A1","A2","A3","D1","D2","D3","D4","O5","O6","O7","O14"],"conditions":["K01","K02","K03","K04","K10","K06","K08"],"unpictured":["D"]},"B13-west":{"id":"13w","ref":"P379","detail":"白色挡墙与木栏杆夹出的沿岸窄道","seat":"","allowed":["A1","A2","A3","O5","O6","O14"],"conditions":["K01","K02","K03","K04","K10","K08"]},"B15-east":{"id":"15e","ref":"P361","detail":"草坡下有长椅，木道沿水边延伸","seat":"长椅","allowed":["A1","A2","A3","B1","B2","B3","D1","D2","O7"],"conditions":["K01","K02","K03","K04","K10","K05","K06"]},"B15-west":{"id":"15w","ref":"P366","detail":"红拱桥下的坡边长椅，步道在椅子前方","seat":"长椅","allowed":["A1","A2","A3","B1","B2","B3","D1","D2","O7"],"conditions":["K01","K02","K03","K04","K10","K05","K06"]},"B16-east":{"id":"16e","ref":"P350","detail":"蓝线旁是护坡，行人走临河一侧的步道","seat":"","allowed":["A1","A2","A3","D3","D4","O5","O7","O14"],"conditions":["K01","K02","K03","K04","K10","K08","K09"]},"B16-west":{"id":"16w","ref":"P332","detail":"柱间木坐阶，临栏通道在坐阶前","seat":"木坐阶","allowed":["A1","A2","A3","B1","B2","B3","D1","D2","O5","O14"],"conditions":["K01","K02","K03","K04","K10","K05","K06","K07","K08"]},"B17-east":{"id":"17e","ref":"P325","detail":"廊桥下方的宽梯和木坐阶，步道在座前","seat":"木坐阶","allowed":["A1","A2","A3","B1","B2","B3","D1","D2","D3","D4","O5","O6","O7","O14"],"conditions":["K01","K02","K03","K04","K10","K05","K06","K08","K09"],"outside":["K08"]},"B17-west":{"id":"17w","ref":"P323","detail":"钢桁架下方的沿河步道与临水护栏","seat":"","allowed":["A1","A2","A3","D1","D2","O5","O6","O14"],"conditions":["K01","K02","K03","K04","K10","K06","K08"]},"B18-east":{"id":"18e","ref":"P297","detail":"蓝线沿车道转弯，紧贴混凝土护坡","seat":"","allowed":["A1","A2","A3","D1","D2","D3","D4","O5","O7","O14"],"conditions":["K01","K02","K03","K04","K10","K08","K09"],"outside":["K08"],"unpictured":["D"]},"B18-west":{"id":"18w","ref":"P290","detail":"沿河步道外侧是栏杆，内侧为连续坐阶","seat":"坐阶","allowed":["A1","A2","A3","B1","B2","B3","D1","D2","O5","O14"],"conditions":["K01","K02","K03","K04","K10","K05","K06","K07","K08"]},"B19-east":{"id":"19e","ref":"P267","detail":"上层路旁是桥柱和砌石坡，下方是浅水岸线","seat":"","allowed":["A1","A2","A3","D1","D2","D3","D4","E2","O1","O2","O3","O4","O7","O9","O13"],"conditions":["K01","K02","K03","K04","K10","K06","K07","K09"]},"B19-west":{"id":"19w","ref":"P250","detail":"桥柱穿过石坡，坡下是近水浅滩","seat":"","allowed":["A1","A2","A3","D1","D2","D3","D4","E2","O1","O3","O7","O9","O13"],"conditions":["K01","K02","K03","K04","K10","K06","K07"]},"B20-east":{"id":"20e","ref":"P237","detail":"木平台与连续坐阶相连，桥下有开敞区域","seat":"木坐阶","allowed":["A1","A2","A3","B1","B2","B3","C1","C2","C3","D1","D2","D3","D4","E2","O1","O2","O3","O5","O6","O7","O14","O16"],"conditions":["K01","K02","K03","K04","K10","K05","K06","K07","K08","K09"]},"B20-west":{"id":"20w","ref":"P216","detail":"靠花池的长座，通行带与临水栏杆并行","seat":"花池座缘","allowed":["A1","A2","A3","B1","B2","B3","D1","D2","D3","D4","E2","O1","O2","O4","O5","O6","O7","O14"],"conditions":["K01","K02","K03","K04","K10","K05","K06","K07","K08","K09"]},"B21-east":{"id":"21e","ref":"P183","detail":"绿化紧贴斜撑，桥下通道较窄","seat":"","allowed":["A1","A2","A3"],"conditions":["K01","K02","K03","K04","K10","K07"]},"B21-west":{"id":"21w","ref":"P199","detail":"斜撑与挡墙之间的沿岸窄道","seat":"","allowed":["A1","A2","A3"],"conditions":["K01","K02","K03","K04","K10","K07"]},"B22-east":{"id":"22e","ref":"P148","detail":"梁下窄路与木坐阶相邻，靠近绿带","seat":"木坐阶","allowed":["A1","A2","A3","B1","B2","B3","C3","D1","D2","O6","O16"],"conditions":["K01","K02","K03","K04","K10","K05","K06","K09"]},"B22-west":{"id":"22w","ref":"P154","detail":"宽木平台一侧是连续的浅色斜墙","seat":"","allowed":["A1","A2","A3","C1","C2","D1","D2","D3","D4","E1","O6","O7","O10"],"conditions":["K01","K02","K03","K04","K10","K06","K07","K09"]},"B23-east":{"id":"23e","ref":"P110","detail":"蓝边道旁的硬坡和坐台，靠河侧为木平台","seat":"坐台","allowed":["A1","A2","A3","B1","B2","B3","C1","C2","C3","D1","D2","D3","D4","E1","O5","O6","O7","O14","O16"],"conditions":["K01","K02","K03","K04","K10","K05","K06","K07","K08","K09"]},"B23-west":{"id":"23w","ref":"P119","detail":"桥墩旁的分道通路，沿河一侧有栏杆","seat":"","allowed":["A1","A2","A3","D1","D2","O5","O6","O14"],"conditions":["K01","K02","K03","K04","K10","K06","K08"]},"B24-east":{"id":"24e","ref":"P092","detail":"肋梁下的蓝边道与树池旁步道","seat":"","allowed":["A1","A2","A3","D1","D2","O5"],"conditions":["K01","K02","K03","K04","K10","K06","K09","K08"],"outside":["K08"]},"B24-west":{"id":"24w","ref":"P071","detail":"桥柱和绿带之间的窄步道","seat":"","allowed":["A1","A2","A3"],"conditions":["K01","K02","K03","K04","K10","K08"],"outside":["K08"]},"B25-east":{"id":"25e","ref":"P097","detail":"平梁段的蓝边通道、花盆和分隔绿带","seat":"","allowed":["A1","A2","A3","D1","D2","O5"],"conditions":["K01","K02","K03","K04","K10","K06","K08","K09"],"outside":["K08"]},"B25-west":{"id":"25w","ref":"P064","detail":"立交桥下有栏杆的窄木道","seat":"","allowed":["A1","A2","A3","O5","O14"],"conditions":["K01","K02","K03","K04","K10","K08"]},"B26-east":{"id":"26e","ref":"P051","detail":"柱列与栏杆之间的沿河路","seat":"","allowed":["A1","A2","A3","D1","D2","O5","O14"],"conditions":["K01","K02","K03","K04","K10","K06","K08"]},"B26-west":{"id":"26w","ref":"P050","detail":"绿带旁的长木座，椅前有骑行通道","seat":"长木座","allowed":["A1","A2","A3","B1","B2","B3","D1","D2","O5","O14"],"conditions":["K01","K02","K03","K04","K10","K05","K06","K08"]},"B27-east":{"id":"27e","ref":"P030","detail":"低梁下的转弯口，通道在前方汇合","seat":"","allowed":["A1","A2","A3","O5","O14"],"conditions":["K01","K02","K03","K04","K10","K07","K08"]},"B27-west":{"id":"27w","ref":"P029","detail":"临河步道与草地边的长椅","seat":"长椅","allowed":["A1","A2","A3","B1","B2","B3","D1","D2","O5","O14"],"conditions":["K01","K02","K03","K04","K10","K05","K06","K08"]},"B28-east":{"id":"28e","ref":"P021","detail":"花桥下的错位围栏和沿河步道","seat":"","allowed":["A1","A2","A3","O5","O11","O14"],"conditions":["K01","K02","K03","K04","K10","K08"]},"B28-west":{"id":"28w","ref":"P023","detail":"柱间有木质阶座，步道旁是条形绿带","seat":"木坐阶","allowed":["A1","A2","A3","B1","B2","B3","D1","D2","O5","O14"],"conditions":["K01","K02","K03","K04","K10","K05","K06","K08"],"outside":["K08"]},"B29-east":{"id":"29e","ref":"P004","detail":"圆柱旁的临水木平台与石铺路","seat":"","allowed":["A1","A2","A3","C1","C2","D1","D2","D3","D4","E2","O1","O4","O5","O6","O7","O12","O14"],"conditions":["K01","K02","K03","K04","K10","K06","K08","K09"]},"B29-west":{"id":"29w","ref":"P010","detail":"通道靠近木平台与绿地，长椅在路边","seat":"长椅","allowed":["A1","A2","A3","B1","B2","B3","C1","C2","C3","D1","D2","O5","O6","O12","O14","O16"],"conditions":["K01","K02","K03","K04","K10","K05","K06","K08","K09"]},"B14-east":{"id":"east","ref":"P580、P562","detail":"上层步道、面水坐阶与下层临栏平台","seat":"坐阶","allowed":["A1","A2","A3","B1","B2","B3","C1","C2","C3","D1","D2","D3","D4","E1","E2","E3","T1","O1","O2","O3","O4","O5","O6","O7","O8"],"conditions":["K01","K02","K03","K04","K05","K06","K07","K08","K09","K10"]},"B14-west":{"id":"west","ref":"P574、P604","detail":"木坐台、沿河通道与护坡","seat":"木坐台","allowed":["A1","A2","A3","B1","B2","B3","C1","C2","C3","D1","D2","D3","D4","E1","E2","E3","O1","O2","O3","O4","O5","O6","O7","O8"],"conditions":["K01","K02","K03","K04","K05","K06","K07","K08","K09","K10"]}};
+window.framework14={"version":14,"name":"V14 · 12行动 / 8条件 / 14关系","minimum":5,"groups":{"A":"通行","B":"休憩","C":"文体活动","D":"社会交往","E":"游戏探索"},"actions":{"A1":"进入桥下","A2":"连续通行","A3":"交会避让","B1":"选择坐处","B2":"避开日晒","C1":"健身锻炼","C3":"文艺活动","D2":"结伴停留","D3":"看护儿童","D4":"接近儿童","E1":"坡面攀爬","E2":"自然观察"},"conditions":{"K01":"路径衔接","K02":"通路宽度","K03":"梁底净高","K04":"遮阴条件","K05":"可坐条件","K07":"坡面地形","K09":"可用活动面积","K10":"视线通达性"},"pairs":{"A1":{"K01":"从您来的方向到桥下入口，这段路接得顺不顺，对您进去有什么影响？"},"A2":{"K01":"桥下通道和两头的沿河步道怎么衔接，对您一路通过有什么影响？","K02":"路上最窄的地方，留给您通行的宽度有什么影响？","K03":"经过桥底最低的地方时，头顶的空间对您通行有什么影响？"},"A3":{"K02":"迎面有人或车经过时，身旁剩下的宽度对您让行有什么影响？"},"B1":{"K05":"能坐的地方有多大、有多高，对您找到合适的坐处有什么影响？"},"B2":{"K04":"桥下阴影能遮住的范围，对您避开阳光有什么影响？"},"C1":{"K09":"当时能用来锻炼的空地大小，对您完成动作有什么影响？"},"C3":{"K09":"当时能用的场地大小，对您参加这次文艺活动有什么影响？"},"D2":{"K05":"这里能让大家一起坐下的位置够不够，对您和同伴一起停留有什么影响？"},"D3":{"K10":"从您停留的位置看过去，视线有没有被挡住？这对您照看孩子有什么影响？"},"D4":{"K01":"从您所在的地方到孩子身边，这段路是否连通，对您过去有什么影响？"},"E1":{"K07":"坡面的陡缓和起伏，对孩子爬上去有什么影响？"},"E2":{"K10":"从孩子所在的高度看过去，视线是否开阔，对孩子观察动植物有什么影响？"}},"supplements":{"company":["自己锻炼","和别人一起练","两种都有"],"joint":["一起坐下了","想一起坐，没坐成","只想站着停留"],"talk":["聊过天","没有聊天"],"yielding":["起身让过路","挪动过位置","没有受影响"],"foot":["能停稳","很难停稳","和行人有冲突","没遇到","难以判断"],"water":["感觉安全","担心滑落或落水","防护有缺口或不足","没靠近水边","难以判断"],"wade":["有涉水经历","没有涉水经历"]}};
+
+;
+// Source rectangles and outlines refer to the user's 1360 × 2048 illustrated guide.
+// The last column traces each leader from the corresponding river reach on the bridge map.
+const places=[
+ ['研理平台',[1061,315,276,160,'0,0 276,0 276,123 107,122 105,160 75,160 75,130 0,100'],[1115,-49,196],'1127,221 1121,116 1212,116 1212,92'],
+ ['密林栈道',[974,483,286,217,'5,95 32,49 150,24 197,1 285,0 285,202 23,217 0,204'],[1078,300,210],'1054,226 1079,281 1184,281 1184,300'],
+ ['嘻游草坪',[716,147,364,206,'0,85 83,85 92,0 364,0 364,204 250,192 94,177 0,171'],[762,-53,248],'951,300 957,271 957,127 895,127 895,110'],
+ ['河畔剧场',[528,274,352,214,'0,0 183,0 226,40 298,74 352,74 352,214 300,214 294,202 64,211 65,142 0,119'],[498,9,227],'775,332 780,297 780,196 715,187 620,187 620,170'],
+ ['学院茶室',[687,598,315,195,'0,83 22,83 25,57 85,14 134,4 284,0 284,97 315,126 315,195 0,195'],[638,484,188],'658,340 636,369 636,469 735,469 735,484'],
+ ['水上赛道',[452,447,146,88,'0,0 146,0 146,55 101,55 101,66 60,68 59,88 0,88'],[403,84,93],'497,344 510,319 510,215 450,215 450,162'],
+ ['自然教室',[306,314,188,105,'1,29 64,4 178,4 177,59 188,76 182,96 72,105 3,90'],[164,124,175],'378,371 344,319 249,319 249,245'],
+ ['九祥岭湿地公园',[10,214,438,329,'0,0 299,0 299,134 304,168 294,189 334,204 337,231 438,231 438,329 287,329 232,295 205,278 0,278'],[29,315,215],'355,455 316,455 316,523 137,523 137,500'],
+ ['河岸挑台',[357,705,229,205,'0,37 71,37 86,0 229,0 229,205 137,205 137,145 0,142'],[436,485,144],'309,549 385,549 385,575 436,575'],
+ ['树屋、林中栈道',[18,593,330,211,'0,0 296,0 296,83 259,83 259,105 330,105 330,211 208,211 208,148 0,148'],[4,571,210],'280,741 226,741 226,751 110,751 110,730'],
+ ['猜火车',[63,882,262,70],[9,829,205],'326,878 250,878 250,919 110,919 110,906'],
+ ['游客服务中心',[525,939,350,239,'0,0 350,0 350,239 183,239 183,185 0,185'],[588,771,256],'325,944 502,944 502,900 588,900'],
+ ['“昆虫之家”',[477,1214,316,198,'0,0 316,0 316,198 48,198 48,136 0,103'],[575,1010,232],'342,1051 425,1051 425,1112 575,1112'],
+ ['找“大象”',[13,1032,329,200],[17,1043,223],'349,1169 266,1169 266,1222 128,1222 128,1202'],
+ ['大看台',[94,1269,265,177,'0,0 69,0 93,28 125,32 150,47 215,49 222,95 265,166 211,172 187,166 166,166 157,151 0,158'],[29,1269,195],'282,1356 245,1356 245,1414 126,1414 126,1412'],
+ ['紫花风铃木',[427,1409,231,159,'0,0 231,0 231,159 147,159 147,114 0,114'],[419,1334,214],'265,1451 351,1451 351,1402 419,1402'],
+ ['悠时光环保书吧',[5,1470,316,250,'0,0 208,0 249,46 300,44 300,94 277,94 277,164 113,164 124,249 0,249'],[9,1442,189],'263,1519 224,1519 224,1622 103,1622 103,1610'],
+ ['赛艇俱乐部',[255,1388,103,62,'0,25 47,0 80,24 103,44 103,55 59,49 34,52 12,43 0,45'],[419,1539,128],'261,1569 350,1569 350,1580 419,1580']
+];
+function artwork([x,y,w,h,outline]){
+ const shape=outline?'clip-path:polygon('+outline.split(' ').map(pt=>{let [u,v]=pt.split(',');return u/w*100+'% '+v/h*100+'%'}).join(',')+');':'';
+ return '<i class="vignette" style="'+shape+'aspect-ratio:'+w+'/'+h+';background-size:'+136000/w+'% auto;background-position:'+x/(1360-w)*100+'% '+y/(2048-h)*100+'%"></i>'
+}
+function landscape(){
+ const leaders=places.map(([name,src,box,path])=>{
+ let [x,y]=path.split(' ')[0].split(',');
+ return '<polyline points="'+path+'"/><circle cx="'+x+'" cy="'+y+'" r="4.1" fill="#8b5b22" stroke="#fff"/>'
+ }).join('');
+ const art=places.map(([name,src,[x,y,w]],i)=>'<button data-a="land" data-v="'+i+'" class="land" style="left:'+x+'px;top:'+y+'px;width:'+w+'px">'+artwork(src)+'<span>'+name+'</span></button>').join('');
+ const accents=[
+ [1041,693,192,122,905,618,163],[950,899,96,60,805,710,80],[392,1561,99,119,318,1624,88],[398,861,73,148,391,741,47],[325,1180,71,89,491,1174,65],[587,771,108,65,708,1265,105]
+ ].map(([sx,sy,w,h,x,y,width])=>'<div aria-hidden="true" class="accent" style="left:'+x+'px;top:'+y+'px;width:'+width+'px">'+artwork([sx,sy,w,h])+'</div>').join('');
+ return accents+'<svg class="leaders" viewBox="0 0 1340 1788" aria-hidden="true" fill="none" stroke="#946824" stroke-width="1.85">'+leaders+'</svg>'+art
+}
+function landModal(i){
+ const [name,src]=places[i];
+ show(name,'<div class="placard">'+artwork(src)+'</div><p class="muted">图源为《大沙河生态长廊导览图》。棕色虚线标出所在河段的大致位置。</p><div class="rowbtn">'+btn('guide','完整导览图','','second')+btn('locate','在地图上看',i,'primary')+'</div>')
+}
+function centerPlace(i){
+ const [name,src,[x,y,w],p]=places[i],d=zone(),h=w*src[3]/src[2]+30;
+ const [u,v]=p.split(' ')[0].split(',').map(Number);
+ let l=Math.min(x,u),r=Math.max(x+w,u),a=Math.min(y,v),b=Math.max(y+h,v);
+ const ww=innerWidth>=850?card.getBoundingClientRect().left:innerWidth-38;
+ const z=Math.max(.54,Math.min(1.55,(ww-40)/(r-l),(d.h-152)/(b-a)));
+ cameraKind="manual";cam={x:ww*.5-z*(l+r)/2,y:d.h*.51+12-z*(a+b)/2,z};
+ hide();paint()
+}
+function placeAction(a,v){
+ if(a==='land'&&!hit)landModal(+v);
+ if(a==='locate')centerPlace(+v);
+ if(a==='guide')show('大沙河生态长廊导览图','<img class="guidewhole" src="guide.webp" alt="全线原始节点导览图">'+btn('places','按名称找景点','','second full'));
+ if(a==='places')show('沿河节点', '<p>选一处，在地图上查看它与桥梁的位置关系。</p>'+btn('guide','查看完整导览图','','text')+'<div class="directory">'+places.map(([name,src],i)=>btn('locate',artwork(src)+'<span>'+name+'</span>',i,'landitem')).join('')+'</div>');
+}
+
+;
+// Coordinates in pixels of the supplied bridge distribution map's frame, original origin (43,123).
+// Crossing centre, original label centre, rotation from vertical, and type of crossing.
+const sites=[
+['南科大四号门桥',1161,198,1233,130,-19],['南科大三号桥',1080,222,1135,136,-23],['南科大二号门桥',1017,260,1049,154,-36],['南科大一号桥',984,293,999,210,-21],['修远桥',933,293,932,185,5],['南科一路桥',877,281,876,216,0],['校园步行小桥',852,293,815,173,-16],['深大内部桥Ⅰ',827,295,765,220,-15],['深大内部桥Ⅱ',805,306,716,178,-40],['笃学路桥',789,325,678,253,-22],['幽兰路附近跨河桥',719,341,728,408,-8],['南科路桥',685,342,679,451,6],['学康路桥',644,334,623,408,14],['丽水路桥',604,321,574,451,-4],['彩虹桥',548,339,524,408,-14],['秋实路桥',513,344,475,451,-6],['科技图书馆廊桥',481,344,426,407,0],['春华路桥',428,345,370,451,-18],['丽山路桥',370,385,284,395,-62],['留仙大道桥',342,504,432,507,-65],['珠光路桥',281,574,197,574,-71],['龙珠一路跨河桥',277,714,185,716,81],['龙珠大道—茶光路桥',327,854,432,852,77],['南坪沙河西立交',324,969,444,935,90],['京港澳高速跨河桥',324,983,506,980,85],['北环沙河西立交',324,1001,444,1034,88],['沙河大桥',336,1233,432,1228,-83],['白石路高架桥',270,1378,179,1377,-78],['滨海大道桥组',261,1588,179,1586,-85]
+].map(([name,x,y,u,v,rot],i)=>{let n=i+1;return {name,x,y,u,v,rot,n,id:String(n).padStart(2,'0'),closed:[1,2,4,5,8,9].includes(n),type:[5,7,15,17].includes(n)?'人行桥 / 廊桥':[24,25,26,27,28,29].includes(n)?'高架 / 立交桥组':'普通跨河桥'}});
+const river='M1177 174 Q1170 190 1161 198 Q1135 231 1103 223 C1073 216 1036 217 1017 260 Q993 297 973 299 Q952 301 933 293 Q900 263 868 287 Q854 298 828 295 Q812 294 789 325 C768 340 740 342 696 342 C655 343 636 313 590 322 C558 327 552 347 522 344 L446 344 Q408 340 392 355 Q363 384 356 447 L342 504 Q325 535 281 574 Q269 581 269 610 L272 687 C274 740 332 793 327 854 L324 1001 C322 1047 370 1062 360 1118 C355 1154 331 1181 336 1233 Q341 1265 293 1332 Q267 1366 267 1403 L261 1617';
+const ico={
+list:'M4 6h2m4 0h10M4 12h2m4 0h10M4 18h2m4 0h10',
+about:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18M12 11v5m0-9v.3',
+plus:'M5 12h14M12 5v14',minus:'M5 12h14',home:'M3 10l9-7 9 7v10h-6v-7H9v7H3Z',
+full:'M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5',close:'M6 6l12 12M6 18 18 6',back:'M14 5l-7 7 7 7',
+check:'M4 12l5 5L20 6',
+search:'M15 15l6 6M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0',
+pin:'M12 22S4 14 4 9a8 8 0 1 1 16 0c0 5-8 13-8 13ZM15 9a3 3 0 1 1-6 0 3 3 0 0 1 6 0',
+bridge:'M2 9h20M3 6v9M21 6v9M3 15c5-7 13-7 18 0M3 17q2 2 5 0q2 2 4 0 2 2 4 0 3 2 5 0M7 6v3M12 6v3M17 6v3',
+file:'M6 3h9l4 4v14H6zM14 3v5h4M9 12h7m-7 4h5'}
+const icon=(n,w=20)=>'<svg width="'+w+'" height="'+w+'" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+ico[n]+'"/></svg>';
+let cameraKind="center",current=14,cam,view,world,card,raf,hit=false,mapEvents;
+function baseArt(){
+ let hides=sites.map(s=>'<circle cx="'+s.u+'" cy="'+s.v+'" r="34" fill="black"/><path d="M'+s.u+' '+s.v+' L'+s.x+' '+s.y+'" stroke="black" stroke-width="6"/>').join('');
+ return '<svg class="plate" viewBox="0 0 1340 1788" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><mask id="roads"><rect width="1340" height="1788" fill="white"/>'+hides+'<rect x="1041" y="63" width="169" height="50" fill="black"/><rect x="645" y="265" width="72" height="40" fill="black"/><rect x="550" y="1693" width="178" height="65" fill="black"/><rect x="380" y="382" width="166" height="87" fill="black"/><rect x="411" y="1040" width="96" height="95" fill="black"/></mask><filter id="chalk" x="-5%" width="110%"><feTurbulence baseFrequency=".05" numOctaves="3" result="p"/><feDisplacementMap in="SourceGraphic" in2="p" scale="5"/></filter></defs><g mask="url(#roads)" opacity=".17"><image x="-43" y="-123" width="2011" height="2048" href="source.webp"/></g><path d="'+river+'" fill="none" stroke="#addfcf" stroke-width="28" opacity=".82" filter="url(#chalk)"/><path d="'+river+'" fill="none" stroke="#459eaa" stroke-width="16"/><path d="'+river+'" fill="none" stroke="#82cfdf" stroke-width="11" filter="url(#chalk)"/><path d="'+river+'" fill="none" stroke="white" stroke-width="1.7" stroke-dasharray="7 17" opacity=".85"/><g fill="#3d726c" font-size="18" font-family="serif"><text transform="translate(394 1074) rotate(83)" letter-spacing="6">大沙河</text><text x="540" y="1711" font-size="28" letter-spacing="12">深圳湾</text><text x="973" y="40">长岭陂方向</text></g></svg>'+landscape()
+}
+const fmt=n=>String(n).padStart(2,'0');
+function mapPage(){
+ app.innerHTML='<div class="atlas"><div id="view" aria-label="大沙河桥位导览图，可拖动并缩放"><div id="world"><div class="draw">'+baseArt()+'</div><svg id="lines" viewBox="0 0 1340 1788"></svg><div id="pins"></div></div></div><div class="mast"><img src="title.webp" alt="大沙河生态长廊"><div>桥下的一天 <b>·</b> 29 处桥位体验地图　展示版</div></div><div class="tools"><button class="pill" data-a="list">'+icon('search',18)+'找桥</button><button data-a="about" aria-label="调研说明">'+icon('about',21)+'</button></div><button class="findland pill" data-a="places">沿河节点　⌄</button><div class="key"><span>至少一岸可通行</span><span>不可通行</span></div><div class="ztools"><button data-a="full" aria-label="全线总览">'+icon('full')+'<small>全图</small></button><button data-a="plus" aria-label="放大">'+icon('plus')+'</button><button data-a="minus" aria-label="缩小">'+icon('minus')+'</button></div><div id="sheet"></div></div>';
+ view=document.querySelector('#view');world=document.querySelector('#world');card=document.querySelector('#sheet');
+ document.querySelector('#pins').innerHTML=sites.map(({n,id,closed,name})=>'<button aria-label="'+id+' '+name+'" class="marker '+(closed?'closed':'')+'" id="pin'+n+'" data-a="pick" data-v="'+n+'"><span>'+id+'</span></button>').join('');
+ sheetResize15?.disconnect()
+ sheetResize15=new ResizeObserver(()=>card.parentElement?.style.setProperty('--map-card-bottom',(card.offsetHeight+19)+'px'))
+ sheetResize15.observe(card)
+ mapDetails();if(!cam)centerOn(current);paint();pan();
+}
+// Preview is deliberately independent of a started response and never stored in its URL.
+let previewBank='', sheetResize15
+const closedPhotos={1:'P528',2:'P505',4:'P492',5:'P485',8:'P472',9:'P465'}
+const bridgeArt=n=>'bridge-'+fmt(n)+'.webp'
+function bankPhoto(s,large=false){
+ const allPics=pictures(s)
+ const images=(large||previewBank===s?allPics:allPics.slice(0,1))
+ return '<span class="view15 '+(images.length===2?'two15':'')+'">'+images.map(p=>'<img src="'+image14(p)+'" alt="'+bridgeName()+sides[s]+' · '+pictureNames[p]+'">').join('')+'<strong>'+sides[s]+'</strong></span>'
+}
+function viewScene15(){
+ const {n,name,closed}=sites[current-1]
+ const list=previewBank?[previewBank]:openBanks()
+ const scene=closed?'<img class="closedLarge15" src="'+bridgeArt(n)+'" alt="'+name+'">':list.map(s=>bankPhoto(s,true)+'<p>'+shoreFor(s).detail+'</p>').join('')
+ show(fmt(n)+' · '+name,'<div class="inspect15">'+scene+'</div>')
+}
+function bankTap15(s){
+ if(stage!=='map'||!openBanks().includes(s))return
+ if(previewBank===s){start(s);return}
+ mapDetails(s)
+ card.querySelector('[data-v="'+s+'"]')?.focus({preventScroll:true})
+}
+function mapDetails(selection=''){
+ const {n,name,id,closed,type}=sites[current-1],banks=openBanks(n)
+ previewBank=banks.includes(selection)?selection:''
+ const shown=previewBank?[previewBank]:banks
+ const thumb=closed?'<img src="'+bridgeArt(n)+'" alt="'+name+'桥景">':shown.map(s=>bankPhoto(s)).join('')
+ const choice=['east','west'].map(s=>{
+  const label=sides[s],on=s===previewBank
+  if(!banks.includes(s))return '<button class="second" disabled>'+label+'不评分</button>'
+  return '<button class="'+(on?'primary ready15':'second')+'" data-a="bank" data-v="'+s+'" aria-pressed="'+on+'">'+(on?icon('check',17)+'进入'+label+'问卷':label+'问卷')+'</button>'
+ }).join('')
+ const hint=closed?'点插画可放大查看桥景。':previewBank?shoreFor(previewBank).detail:banks.length===1?'仅'+sides[banks[0]]+'可填。点一次看图，再点进入。':'先点东岸或西岸看图，再点同一岸进入。'
+ const area=closed?'桥景':previewBank?sides[previewBank]+'预览':banks.length===2?'两岸对照':sides[banks[0]]+'桥景'
+ const caption=closed?'桥位 '+id+' / 29　'+type:'桥位 '+id+'　·　'+area
+ card.innerHTML='<div class="sheetline"></div><div class="intro mapIntro15"><button class="thumb mapThumb15 '+(shown.length===2?'split15 ':'')+(closed?'closed15':'')+'" data-a="viewScene" aria-label="放大'+name+area+'">'+thumb+'<i>'+icon('full',15)+'</i></button><div class="desc" aria-live="polite" aria-atomic="true"><small>'+caption+'</small><h1>'+name+'</h1><div>'+hint+'</div></div><button data-a="list" class="all" aria-label="桥位名录">'+icon('list',22)+'</button></div><div class="rowbtn">'+(closed?'<p class="noscore14" role="status">此处无可评价的桥下公共空间，不参与问卷评分。</p>':choice)+'</div>'
+}
+function zone(){const box=card.getBoundingClientRect(),bounds=view.getBoundingClientRect(),wide=bounds.width>=850,w=bounds.width,h=wide?bounds.height:box.top-bounds.top;return {w,h,cx:wide?Math.min(w*.44,box.left*.74):w*.5,cy:h*(wide?.47:.52)}}
+function centerOn(n){cameraKind="center";let s=sites[n-1],d=zone(),z=Math.min(1.42,Math.max(.91,d.w/1210));if(n===14&&d.w>=850){z=Math.min(1.18,(d.w-206)/1340,Math.max(.59,(card.getBoundingClientRect().top-view.getBoundingClientRect().top-134)/494));cam={x:Math.max(88,(d.w-1340*z)/2-35),y:118,z};return}
+ if(d.w<850)z=Math.max(.66,Math.min(.98,d.w/555));cam={x:d.cx-z*s.x,y:d.cy-z*s.y,z};}
+function fit(){cameraKind="all";let d=zone(),w=d.w>=850?card.getBoundingClientRect().left:d.w-22,z=Math.min((w-22)/1340,(d.h-142)/1790);cam={x:w*.5-z*667,y:119+z*50,z};}
+const clamp=(x,l,h)=>Math.max(l,Math.min(x,h));
+function paint(){
+ let {x,y,z}=cam;let d=zone();cam.x=x=clamp(x,Math.min(d.cx-1320*z,d.w-1390*z-35),Math.max(d.cx-120*z,d.w*.65));cam.y=y=clamp(y,Math.min(d.cy-1660*z,d.h-1770*z),d.cy);
+ world.style.transform='translate('+x+'px,'+y+'px) scale('+z+')';
+ let lines='',tiny=z<.57;
+ for(let s of sites){
+ let px=s.u,py=s.v;
+  if(s.n>=11&&s.n<=18){let k=s.n-11;px=s.x+(k%2===0?4:-12);py=s.y+((k%2===0?-1:1)*(64+(s.n===14?14:0)));}
+  if(s.n===10){px=809;py=404} if(s.n===9){px=744;py=215} if(s.n===8){px=875;py=377}if(s.n===7){px=815;py=181}
+  if(s.n===6){px=884;py=210}if(s.n===5){px=912;py=150}if(s.n===4){py=370;px=1010}
+  if(s.n===19){px=290;py=395}
+  if(s.n===25){px=242;py=994} if(s.n===1){px=1280;py=165}if(s.n===2){px=1148;py=164}
+  if(s.n===20){px=400;py=483}if(s.n===21){px=335;py=613} if(s.n===22){px=350;py=704}
+  if(s.n===28){px=352;py=1350} if(s.n===29){px=352;py=1611}
+  if(s.n===24||s.n===26){py=s.n===24?929:1043}
+  lines+='<line x1="'+s.x+'" y1="'+s.y+'" x2="'+px+'" y2="'+py+'" stroke="'+(s.n===current?'#b3522e':'#575e57')+'" stroke-width="1.7" stroke-dasharray="3 3" />'
+ let sz=(s.n===current?1.32:1)*(z<.6?1.1:1);
+ lines+='<g transform="translate('+s.x+' '+s.y+') rotate('+s.rot+') scale('+sz+')"><rect x="-6" y="-16" width="12" height="32" rx="2" fill="'+(s.n===current?'#d35f37':s.closed?'#ab7024':'#1c6c61')+'" stroke="white" stroke-width="1.6"/><path d="M-3 -12v24 M3 -12v24" stroke="#fffcdf" stroke-width="1.3" stroke-dasharray="2 2"/></g>';
+ let el=document.getElementById('pin'+s.n);el.classList.toggle('active',current===s.n);el.style.left=px+'px';el.style.top=py+'px';el.style.transform='translate(-50%,-50%) scale('+(tiny?1.54:Math.min(1.26,1/z))+')';
+ }
+ document.getElementById('lines').innerHTML=lines;world.classList.toggle('tiny',tiny);
+}
+function zoomAt(v,x,y){cameraKind="manual";let d=zone(),z=clamp(v,Math.max(.07,Math.min((d.w-40)/1340,(d.h-142)/1790)),2.75);cam.x=x-(x-cam.x)*z/cam.z;cam.y=y-(y-cam.y)*z/cam.z;cam.z=z;paint()}
+function pan(){
+ let tracks=new Map(),last,first;
+ const delta=()=>{let [a,b]=[...tracks.values()];return b?[(a[0]+b[0])/2,(a[1]+b[1])/2,Math.hypot(a[0]-b[0],a[1]-b[1])]:a};
+ view.onpointerdown=e=>{if(!tracks.size)hit=false;tracks.set(e.pointerId,[e.clientX,(e.clientY-view.getBoundingClientRect().top)]);first=last=delta();e.target.setPointerCapture(e.pointerId)};
+ view.onpointermove=e=>{if(!tracks.has(e.pointerId))return;tracks.set(e.pointerId,[e.clientX,(e.clientY-view.getBoundingClientRect().top)]);let pos=delta();if(Math.hypot(pos[0]-first[0],pos[1]-first[1])>5||tracks.size>1)hit=true;if(hit){cameraKind="manual";cam.x+=pos[0]-last[0];cam.y+=pos[1]-last[1];if(pos[2]&&last[2])zoomAt(cam.z*pos[2]/last[2],pos[0],pos[1]);else world.style.transform='translate('+cam.x+'px,'+cam.y+'px) scale('+cam.z+')';} last=pos};
+ view.onpointerup=view.onpointercancel=e=>{tracks.delete(e.pointerId);last=delta();if(!tracks.size)paint()};
+ view.addEventListener('click',e=>{
+ if(hit||e.target.closest('button'))return;
+ const sorted=sites.map(s=>[s.n,Math.hypot(e.clientX-cam.x-s.x*cam.z,(e.clientY-view.getBoundingClientRect().top)-cam.y-s.y*cam.z)]).sort((a,b)=>a[1]-b[1]);
+ if(sorted[0][1]<Math.max(13,18*cam.z)){eventTarget=e.target;mapAction('pick',String(sorted[0][0]))}
+ });
+ view.onwheel=e=>{e.preventDefault();zoomAt(cam.z*Math.exp(-e.deltaY*.0014),e.clientX,(e.clientY-view.getBoundingClientRect().top))};
+}
+function mapAction(a,v){
+ placeAction(a,v);
+ if(a==='pick'){if(hit&&!popup.open&&eventTarget?.closest('#view')){hit=false;return}hide();current=Number(v);history.replaceState(null,'',bridgeURL());mapDetails();centerOn(current);paint()}
+ if(a==='full'){fit();paint()}
+ if(a==='plus'||a==='minus'){let d=zone();zoomAt(cam.z*(a==='plus'?1.35:.74),d.cx,d.cy)}
+ if(a==='list'){show('查找桥位','<input id="find" placeholder="输入桥名或编号" type="search" aria-label="桥名或编号"><div id="choices"></div>');const search=document.getElementById('find');search.oninput=()=>{let word=search.value.trim().replace(/^B/i,'');document.getElementById('choices').innerHTML=sites.filter(s=>(s.id+s.name).includes(word)).map(s=>'<button class="option '+(s.n===current?'featured':'')+'" data-a="pick" data-v="'+s.n+'"><b>'+s.id+'</b><strong>'+s.name+'</strong><small>'+(s.closed?'不评分':openBanks(s.n).length===1?'仅'+sides[openBanks(s.n)[0]]:'东岸 / 西岸')+'</small></button>').join('')||'<p>没有找到，试试输入 14。</p>'};search.oninput()}
+ if(a==='about')show('关于这次体验','<p>这是一份关于深圳大沙河桥下空间的体验问卷。点击桥号查看桥位，拖动地图或双指缩放。</p><p>29 处桥位按所提供的分布图定位，桥位短线标出过河位置。棕色引线按原导览图的沿河顺序与邻近道路示意景点所在河段。点插画可看大图。通行情况为调查记录，不作实时导航。</p><p>19 处双岸、4 处单岸，共 42 个岸段开放问卷。其余 6 处仅展示桥位。先点岸别看图，再点同一岸进入问卷。点图中人物回顾今天的实际活动。插画依据现场影像和分岸台账绘制，人物示意可能的活动，不代表实测人数。24、25 号按连续桥组影像示意。每份只抽一项经历追问空间条件。填写自愿，提交内容仅供研究者分析。请勿填写个人信息。</p>')
+}
+
+
+;
+// One key per photographed bank. Coordinates are percentages in each panel,
+// ordered by activity group, then approach, path, slope and protection.
+const guides14={
+ '03e':'17,65 - - - - / 15,51 26,85 6,57',
+ '06e':'16,77 - - 43,58 - / 39,48 32,74 24,89 74,60',
+ '07e':'43,66 - - - - / 37,52 54,86 19,66',
+ '10w':'52,66 - - - - / 31,48 46,86',
+ '11e':'14,74 - 34,64 64,67 67,78 / 55,58 40,84 - 79,81',
+ '11w':'38,64 64,69 - 70,60 - / 33,55 42,86 81,52',
+ '12e':'14,64 30,62 58,74 82,62 85,70 / 20,55 24,73 8,60 93,72',
+ '12w':'56,67 24,74 - 29,66 - / 54,54 52,89 - 90,64',
+ '13e':'57,53 - - - - / 48,54 56,85 26,71 79,71',
+ '13w':'39,57 - - - - / 30,50 46,82 - 15,69',
+ '15e':'45,63 88,68 - 79,61 - / 40,55 56,86',
+ '15w':'49,70 19,76 - 24,69 - / 44,65 44,86',
+ '16e':'90,74 - - 78,62 - / 72,56 50,84 43,60 94,64',
+ '16w':'36,69 88,70 - 81,63 - / 44,57 51,86 - 21,67',
+ '17e':'70,80 21,80 - 28,74 - / 73,62 51,92 - 12,47',
+ '17w':'27,73 - - 16,61 - / 21,54 33,89 - 54,80',
+ '18e':'21,66 - - - - / 9,63 40,85 64,62',
+ '18w':'38,62 86,63 - 82,56 - / 42,53 53,84 - 18,68',
+ '19e':'94,50 - - 14,69 10,78 / 91,43 95,74 54,76 88,59',
+ '19w':'5,43 - - 63,75 70,81 / 3,37 15,61 39,82',
+ '20e':'14,61 75,61 37,61 82,55 65,83 / 22,51 25,82 - 7,67',
+ '20w':'50,60 21,68 - 66,65 70,72 / 50,51 51,86 - 83,75',
+ '21e':'72,68 - - - - / 84,59 60,87 32,71',
+ '21w':'57,68 - - - - / 29,60 42,85 10,64',
+ '22e':'46,64 87,67 66,58 80,58 - / 36,49 36,82',
+ '22w':'75,62 - 63,61 21,61 13,69 / 83,58 76,85 32,61',
+ '23e':'47,62 28,60 80,65 33,57 11,57 / 61,55 39,78 11,51 91,65',
+ '23w':'80,69 - - 44,68 - / 71,57 66,87 - 20,75',
+ '24e':'67,67 - - 89,64 - / 72,59 57,86',
+ '24w':'15,78 - - - - / 36,57 36,86 - 55,73',
+ '25e':'56,64 - - 86,66 - / 50,56 48,84 - 96,63',
+ '25w':'63,60 - - - - / 57,54 66,83 - 79,74',
+ '26e':'96,62 - - 82,70 - / 93,53 63,86 - 50,72',
+ '26w':'79,68 31,73 - 35,64 - / 65,51 59,84 - 87,61',
+ '27e':'33,71 - - - - / 40,62 46,86 75,69 19,78',
+ '27w':'58,66 13,74 - 19,67 - / 65,57 53,84 - 79,74',
+ '28e':'52,65 - - - - / 44,58 44,86 - 71,76',
+ '28w':'92,71 24,71 - 32,65 - / 90,60 86,86 - 8,43',
+ '29e':'93,59 - 68,67 16,61 13,67 / 86,55 87,73 - 7,70',
+ '29w':'48,66 86,69 19,60 81,64 - / 39,56 41,86 - 11,56'
+}
+function bridgeCode(n=current){return 'B'+fmt(n)}
+function bridgeName(){return sites[current-1].name}
+function shoreFor(s=side,n=current){return window.shoreBook[bridgeCode(n)+'-'+({'东岸':'east','西岸':'west'}[s]||s)]}
+function openBanks(n=current){return ['east','west'].filter(s=>shoreFor(s,n))}
+function bridgeURL(s='',n=current){return '?bridge='+fmt(n)+''+(s?'&bank='+s:'')}
+function image14(p){return (guides14[p]?'bridge-':'')+p+'.webp'+(['13e','16e','18e','22w'].includes(p)?'?v=15':'')}
+function condition15(c,k){
+ return shoreFor().conditions.includes(k)&&!(current!==14&&k==='K07'&&c.startsWith('B'))
+}
+function enabled(c,s=side){return shoreFor(s).allowed.includes(c)}
+function offers(i,s=side){return shoreFor(s).allowed.some(c=>c[0]===codes[i])}
+function groupDesc(i){
+ if(current===14)return ['沿河通过、进入桥下、错身避让','找座、坐下休息、乘凉','个人健身、集体锻炼、文艺活动','聊天、一起停留、照看孩子','陪同成人代述孩子的活动'][i]
+ return ['进入桥下、沿河通过、错身避让',shoreFor().seat+'歇脚、停下乘凉',[enabled('C1')?'个人健身':'',enabled('C2')?'集体锻炼':'',enabled('C3')?'文艺活动':''].filter(Boolean).join('、'),[enabled('D1')?'聊天、结伴停留':'',enabled('D3')?'照看孩子':''].filter(Boolean).join('、'),enabled('E2')?'孩子观察动植物':enabled('E3')?'孩子攀爬或滑坡':'孩子攀爬护坡'][i]
+}
+function siteOptions14(k,values){
+ if(stage==='visit'){
+  const children=offers(4)||enabled('D3'),water=water14()
+  const rules={purposes:{3:children,4:offers(1),5:enabled('D2')},issues:{3:water,4:enabled('E1'),7:offers(1),8:enabled('D2'),9:offers(2)||children},context6:{3:offers(1),4:water,5:children},improvements:{2:offers(1),4:water,5:children,6:offers(2)}}
+  return values.filter((v,i)=>['future','obstacle'].includes(k)?offers(visit.groups.indexOf(v)):rules[k]?.[i]!==false)
+ }
+ if(current===14)return values
+ const children=offers(4)||enabled('D3')
+ const rules={purposes:{3:children,4:offers(1),5:enabled('D1')},issues:{4:shoreFor().conditions.includes('K07'),7:offers(1),8:enabled('D1'),9:offers(2)||children},context6:{3:offers(1),5:children},improvements:{2:offers(1),5:children,6:offers(2)}}
+ return values.filter((v,i)=>['future','obstacle'].includes(k)?offers(visit.groups.indexOf(v)):rules[k]?.[i]!==false)
+}
+function anchor14(p){return guides14[p].replace(' / ',' ').split(' ').map(v=>v==='-'?null:v.split(',').map(Number))}
+function markers14(p){
+ const pts=anchor14(p).slice(0,5).map((v,i)=>v&&[i+1,...v]).filter(Boolean).sort((a,b)=>a[1]-b[1])
+ return pts.map(([n,x,y],i)=>[n,x,y,pts.length===1?Math.max(20,Math.min(74,x+12)):14+i*72/(pts.length-1),i%2?36:22])
+}
+function geo14(c,k){
+ const p=shoreFor().id,[a,b,t,d,e,path,width,slope,rail]=anchor14(p)
+ const point={K01:path,K02:width,K03:[50,23],K04:[38,40],K05:b&&[b[0],Math.min(91,b[1]+8)],K06:[54,81],K07:slope,K08:rail,K09:t?[t[0],Math.min(88,t[1]+14)]:[33,74],K10:[Math.min(86,path[0]+16),path[1]-9]}[k]
+ return [p,...(point||a).map(x=>Math.min(93,Math.max(7,x)))]
+}
+
+
+;
+const withDashboard=true
+const app=document.querySelector('#app'),popup=document.querySelector('#popup'),key='dasha:trial:2';
+let stage="map",side,data,records=[],eventTarget,noticeTimer,lastSaved=true;
+let manager17=false
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function toast(text){clearTimeout(noticeTimer);const box=document.querySelector('#notice');box.textContent=text;noticeTimer=setTimeout(()=>box.textContent='',3000)}
+function show(title,html,restore=0){
+ popup.innerHTML='<div class="dh"><h2>'+esc(title)+'</h2><button data-a="hide" class="circle" aria-label="关闭">'+icon('close')+'</button></div><div class="dc">'+html+'</div>';if(!popup.open)popup.showModal();popup.scrollTop=restore
+}
+function hide(){popup.close();popup.innerHTML=''}
+function btn(a,txt,v='',cls='chip'){return '<button type="button" data-a="'+a+'" data-v="'+esc(v)+'" class="'+cls+'">'+txt+'</button>'}
+const input=(k,t='',value=data[k]||'')=>'<textarea rows="2" maxlength="450" aria-label="'+esc(t)+'" data-field="'+k+'" placeholder="'+esc(t)+'">'+esc(value)+'</textarea>';
+const opts=(k,values,selected=data[k],a='choose',klass='chips')=>'<div class="'+klass+'">'+values.map((t,i)=>btn(a,t,k+':'+i,(klass==='chips'?'chip':'pick')+(selected===i?' on':''))).join('')+'</div>';
+const section=(label,text)=>'<section><h2>'+label+'</h2>'+text+'</section>';
+const age=['18 岁以下','18–25 岁','26–35 岁','36–45 岁','46–59 岁','60 岁及以上','不透露'];
+const freq=['第一次来','每月不到 1 次','每月 1–3 次','每周 1 次','每周 2–3 次','每周 4–6 次','每天至少 1 次','其他'];
+const purposes=['散步放松','带孩子玩','跑步健身','骑行','看风景、拍照','观鸟、看鱼','休息聊天','顺路经过','其他'];
+const sides={east:'东岸',west:'西岸'},sources={east:'F44',west:'F41',slope:'F36'};
+const pictures=s=>current!==14?[shoreFor(s).id]:s==='east'?['east']:['west','slope'];
+const labels=['很困难','较困难','一般','较容易','很容易'];
+const issues=['人车容易相撞','夜间太暗','地面积水或打滑','临水防护不足','坡脚与行人冲突','通道太窄','入口难找或绕路','坐着不舒服','太吵，聊天费劲','缺少活动空间','环境单调','其他','没遇到问题'];
+const culture=['希望增加','维持原样','说不准'];
+const ideas=['本地鸟类和植物','大沙河的历史故事','沿河地标和路线','亲子观察小游戏','社区作品展','其他'];
+const wish=['通行和安全','休息和交流','运动和玩耍','自然与文化体验','清洁与维护','保留现状','暂无偏好'];
+let params=new URLSearchParams(location.search),dataset='trial',studyName='展示版'
+// An activity score measures the respondent's perceived ease. K codes are
+// candidate conditions for later fieldwork, never scores inferred from answers.
+// The first five entries refer to the common matrix. The last is the
+// supplementary inventory; the scene is a navigation aid, never a response.
+const categories8=[
+ ['通行','通行','步行、骑车、慢跑、推车与避让','#176554','#e3f1e8'],
+ ['休憩','休憩','坐下歇脚、乘凉','#94551e','#fbefd7'],
+ ['文体','文体活动','锻炼身体、唱歌、跳舞','#2c6386','#e4f1f7'],
+ ['交往','社会交往','聊天、一起歇脚、照看孩子','#a54a43','#fbe9e3'],
+ ['游戏','游戏与探索','孩子爬坡、从坡上滑下、观察动植物','#705689','#f0ebf7'],
+ ['临水','临水及其他活动','看鱼、喂鱼、观鸟、拍照等','#286a78','#def1f1']
+]
+// Category number, figure centre, label centre (in % of each panel)
+const fig8={
+ east:[[1,40,59,29,33],[2,37,65,36,89],[3,61.5,58,53,35],[4,52.5,65,62,88],[5,79,55,78,30],[6,18,65,12,87]],
+ west:[[1,24,75,17,38],[2,39.5,62,44,15],[4,55.5,65,76,38]],
+ slope:[[3,54,42,46,14],[5,64,61,78,84],[6,8.5,60,20,33]]
+}
+function color8(n){const cat=categories8[n-1];return '--cat:'+cat[3]+';--tint:'+cat[4]+';'}
+// Illustrations provide optional shortcuts only. The same bank-specific
+// inventory drives the survey, the backend validation and the report.
+const list=s=>['10','11','12'].includes(revision)?inventory(s):window.riverInventory[s];
+const lookup=id=>list(side).find(a=>a[0]===id);
+const selected=(a,t,v,on,cls='chip')=>btn(a,t,v,cls+(on?' on':'')).replace('<button','<button aria-pressed="'+!!on+'"');
+const noticeChoices=['能','不能','没留意','说不准']
+const barriers=['这次没需要','没带车或用品','没找到合适位置','担心不安全','太挤或被占用','现场规定限制','不清楚是否允许','其他']
+const achieved=['完全满足','部分满足','没有满足','说不准']
+const safeLevels=['很不安全','较不安全','一般','较安全','很安全','难判断']
+const safeContexts=['步行时','骑车时','与人或车交会时','坐着休息时','靠近水边时','孩子玩耍时','进出桥下时','其他']
+const exposure=['白天','天黑后','两个时段都有']
+const activityWords={walk:'沿河步行',cycle:'沿河骑车',enter:'进入桥下',pass:'与来人错身',pram:'推婴儿车通过',jog:'慢跑通过',lower:'下到临水平台',sit:'坐下休息一会儿',seat:'找地方坐',shade:'乘凉避晒',chat:'和同伴聊天',stay:'和同伴一起停留',care:'照看孩子',reach:'走到孩子身边',stretch:'原地锻炼',group:'结伴锻炼',sing:'唱歌',dance:'跳舞',climb:'孩子在坡面攀爬',observe:'孩子观察动植物',stop:'孩子下坡后站稳',fishwatch:'看水里的鱼',feed:'给鱼投食',fish:'钓鱼',birds:'观鸟',camera:'拍照',view:'倚栏看景',play:'和孩子一起玩',slide:'沿坡面滑下'}
+const word9={seat:'找座位',sit:'坐下后持续休息',stretch:'独自锻炼时伸展手脚',group:'一起锻炼时保持间距',chat:'听清对方说话',stay:'找到大家能一起坐或站的位置',care:'看清孩子的活动',reach:'走到孩子身边',shade:'找阴凉处乘凉',enter:'从入口进入桥下',pass:'与迎面来的人错身',lower:'从上层步道走到临水平台',stop:'孩子从坡上滑下来',view:'在栏边看河景',slide:'自己沿坡面滑下',play:'陪孩子玩',jog:'沿河跑步'}
+const activityTitle=id=>['10','11','12'].includes(revision)?visit.items[id][0]:((params.has('research')&&['5','6','7'].includes(params.get('version')))?activityWords[id]:word9[id])||activityWords[id]||lookup(id)[1]
+const routeIds=['walk','cycle']
+function goMap(){hide();stage='map';history.replaceState(null,'',bridgeURL());mapPage()}
+document.addEventListener('click',e=>{
+ eventTarget=e.target;const b=e.target.closest('[data-a]');if(!b)return;
+ const {a,v}=b.dataset,[k,t]=v?.split(':')||[];
+ if(!manager17&&['records','remove','delete','export'].includes(a))return
+ switch(a){
+ case 'hide':hide();break;
+ case 'bank':bankTap15(v);break;
+ case 'viewScene':viewScene15();break;
+ case 'goMap':goMap();break;
+ default:mapAction(a,v)
+ }
+});
+window.addEventListener('resize',()=>{if(stage==='map'&&view){if(cameraKind==="all")fit();else if(cameraKind==="center")centerOn(current);paint()}});
+function launch(){
+
+ 
+ 
+ const requested=params.get('bridge')
+ const bridgeIndex=Number((requested||'14').replace(/^b/i,''))
+ const valid=Number.isInteger(bridgeIndex)&&bridgeIndex>=1&&bridgeIndex<=29
+ current=valid?bridgeIndex:14
+ if(!valid){mapPage();toast('未找到该桥号，请从地图中重新选择。');return}
+ const bank=new URLSearchParams(location.search).get('bank');if(openBanks(current).includes(bank))start(bank);else {mapPage();if(bank)toast('该岸没有纳入评分的桥下空间。');if(new URLSearchParams(location.search).get('map')==='all'){fit();paint()}}
+}
+
+
+;
+const effect=['很妨碍','有些妨碍','没影响','有些帮助','很有帮助'];
+const parts={
+ K01:'进出这段路是否连通',K02:'可用的通路宽度',K03:'头顶的空间',K04:'桥下的遮阴范围',K05:'座位的高度和宽度',
+ K06:'平台上的活动空间',K07:'坡度和高差',K08:'临水栏杆和开口',K09:'可用的空地',K10:'视线是否通畅'
+};
+const specific={B1K01:'走到座位的路',B1K05:'可供落座的位置和大小',C1K09:'伸展手脚的空间',C2K09:'大家一起做动作时可用的场地',C2K02:'锻炼区和通道之间的距离',C2K10:'能否看到领练的人',A2K01:'通道两头和沿河路线的衔接',A2K02:'最窄处可通过的宽度',A2K03:'桥底最低处的高度',A2K07:'坡道和平路的连接',A2K08:'栏杆端头留出的通行空间',B3K02:'座位前供人经过的空间',B3K05:'坐面的高度和深度',A3K10:'能否提早看见来人',A1K10:'能否看清入口',D1K05:'座位的距离和朝向',D1K06:'靠近对方的空间',D1K09:'聊天时彼此的站位',D2K05:'能并排坐下的位置',D2K06:'能并肩站立的地方',D2K09:'容纳同伴的空地',D3K10:'看向孩子的视线',E1K07:'手脚能用力的地方',E2K10:'孩子所在高度的视野',E3K07:'坡脚与平地的过渡',B2K05:'阴凉处能坐的位置',T1K06:'到达平台后转身的空间',T1K01:'上层步道和下行路段的连接'};
+
+;
+const visit=window.visit
+const inventory=s=>Object.entries(visit.items).filter(([c])=>enabled(c,s)).map(([c,a])=>[c,a[0],c.startsWith('O')?'O':c])
+const vg=['通行','休憩','文体','交往','探索'],codes=['A','B','C','D','E']
+const tints=['#176857','#a75d17','#316a90','#ab5041','#805691']
+const glyphs=[
+'M3 23a6 6 0 1 0 12 0 6 6 0 1 0-12 0m18 0a6 6 0 1 0 12 0 6 6 0 1 0-12 0M9 23l6-11 4 11H9M14 12h10l-5 11M27 23 22 7h5M11 9h6',
+'M5 11h26v8H5zM4 22h28v3H4zM8 25v5m20-5v5M9 19v3m18-3v3M16 5v3m5-4-1 4',
+'M20 6a3 3 0 1 1 6 0 3 3 0 1 1-6 0M6 15l6-5 8 2 5 6 6-3M19 13l-5 8 8 3 4 7M14 21l-4 6H4',
+'M5 19Q-1 4 14 5q13 1 10 11-2 6-13 6l-6 5zM14 25q2 3 11 2l5 4-1-5q8-6-1-12M9 14h.6m4 0h.6m4 0h.6',
+'M17 16C8-3-3 8 8 20c-6 6 2 15 9 2M19 16C28-3 39 8 28 20c6 6-2 15-9 2M18 13v12m-4-17 4 5 4-5',
+'M14 26h8M15 30h6M5 15H2m32 0h-3M18 3V1M7 6l2 2m18 0 2-2M14 23q0-3-3-6a9 9 0 1 1 14 0q-3 3-3 6Z',
+'M6 25L13 5m10 0 7 20M18 5v4m0 5v5m0 5v6M2 31h32',
+'M5 29h26M18 28V12M18 24Q4 23 4 9q12-2 14 10 1-15 14-16 2 16-14 18',
+'M18 4 5 9v8q1 9 13 15 12-6 13-15V9zM11 17l5 5 9-10',
+'M5 13l13-8 13 8M8 12v14m20-14v14M4 27h28M14 27V17h8v10',
+'M17 4v28M5 8h23l5 5-5 5H5z',
+'M18 30C-8 12 10 1 18 11 26 1 44 12 18 30Z',
+'M6 18h24M18 6v24',
+'M4 26c10 0 16-14 28-14-4 11-11 18-22 11M16 21Q10 3 24 6q4 0 5 5l5 1M24 10h.2M15 27l-2 4m7-5-1 5']
+function ink(i){return '<svg viewBox="0 0 38 36" class="ink10" aria-hidden="true"><path fill="currentColor" opacity=".13" d="M3 22Q1 10 14 5T34 12Q40 30 18 31T3 22"/><path stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="currentColor" d="'+glyphs[i]+'"/></svg>'}
+let pg=0,reached13=0,openGroup=-1,selectedK='',sending=false,returning27=false
+const frame14=window.framework14,trialKey14='dasha:trial:v14'
+const active=c=>data.used.includes(c),isE=c=>c[0]==='E'
+const itemName=c=>({C1:'健身锻炼',E1:'孩子爬过坡面',B1:'找地方坐下',B2:'找阴凉处避晒'}[c]||visit.items[c][0])
+const water14=()=>shoreFor().conditions.includes('K08')||enabled('O13')
+const mainList=()=>Object.keys(frame14.actions).filter(active)
+const mainOf=()=>{
+ const a=mainList().filter(c=>Number.isInteger(data.scores[c])&&(c!=='D2'||frame14.supplements.joint.slice(0,2).includes(data.joint)))
+ return a.length?a[parseInt(data.id.slice(0,8),16)%a.length]:null
+}
+const qFor=c=>Object.entries(frame14.pairs[c]||{}).map(([k,t])=>['常规',k,t])
+const group14=i=>Object.keys(frame14.actions).filter(c=>c[0]===codes[i]&&enabled(c)).map(c=>({A1:'进入桥下',A2:'沿河通过',A3:'错身让行',B1:'找坐处',B2:'避晒',C1:'锻炼',C3:'文艺活动',D2:'结伴停留',D3:'照看孩子',D4:'走到孩子身边',E1:'孩子爬坡',E2:'孩子观察动植物'})[c]).join('、')
+const arrToggle=(a,x)=>a.includes(x)?a.filter(p=>p!==x):[...a,x]
+const hasGroup=(n,u=data.used)=>u.some(x=>x.startsWith(codes[n]))
+function start(s){
+ if(!shoreFor(s))return
+ history.replaceState(null,'',bridgeURL(s))
+ returning27=false;side=s;stage='visit';pg=0;reached13=0;openGroup=-1;selectedK=''
+ data={bridge:bridgeCode(),version:14,recall:{},dataset,id:crypto.randomUUID(),bank:sides[s],start:Date.now(),used:[],future:[],purposes:[],trips:[],scores:{},checks:{},triggers:[],ideas:[],issues:[],improvements:[]}
+ draw10()
+}
+function tag(act,key,label,on=false,cls='',alt='',tint=''){
+ return '<button type="button" data-u="'+act+'" data-key="'+esc(key)+'" '+(alt?'aria-label="'+esc(alt)+'" ':'')+(tint?'style="--t:'+esc(tint)+'" ':'')+'class="tap10 '+cls+(on?' chosen10':'')+'" aria-pressed="'+on+'">'+label+'</button>'
+}
+const opt10={age,gender:visit.gender,freq,purposes:visit.purpose10,future:visit.groups,trips:visit.trips,rest:['坐下了','找过，没坐下','没找也没坐'],safety:safeLevels,period6:exposure,context6:safeContexts,issues,improvements:visit.improvements,culture,ideas,outcome:visit.outcome10,fulfil:achieved,obstacle:visit.groups,reason:barriers}
+const tiles=(k,ls=opt10[k],css='')=>'<div class="tiles10 '+css+'">'+siteOptions14(k,ls).map(x=>tag('choose',k+'|'+x,esc(x),Array.isArray(data[k])?data[k].includes(x):data[k]===x)).join('')+'</div>'
+function write10(k,placeholder){return '<textarea data-field="'+k+'" placeholder="'+placeholder+'" aria-label="'+placeholder+'" rows="2" maxlength="450">'+esc(data[k])+'</textarea>'}
+function ask10(title,content,note=''){return '<div class="ask10"><h2>'+title+(note?'<small>'+note+'</small>':'')+'</h2>'+content+'</div>'}
+const steps10=['到访','经历','感受','心愿']
+function nav13(){
+ const steps=steps10.map((t,i)=>{
+  const cls=i===pg?'now':i<pg?'past':i<=reached13?'visited':'later'
+  const state=i===pg?'aria-current="step"':i>reached13?'disabled':''
+  return '<button type="button" class="'+cls+'" data-u="step" data-key="'+i+'" '+state+' aria-label="'+t+'"><span aria-hidden="true">'+(i<pg?'✓':i+1)+'</span>'+t+'</button>'
+ }).join('')
+ return '<nav class="path10" aria-label="问卷步骤">'+steps+'</nav>'
+}
+function bar13(){
+ const status=studyName+'　'+(pg+1)+' / 4'
+ const label=pg===3?(sending?'正在保存…':'提交问卷'):returning27?'返回提交页　→':['下一步，看图选活动','下一步，填写感受','下一步，填写心愿'][pg]+'　→'
+ const back=pg?'<button type="button" data-u="back" data-key="" class="prev13">'+icon('back',16)+'上一步</button>':'<small>'+status+'</small>'
+ return '<div class="bar10">'+back+'<button type="button" data-u="next" data-key="" class="go10">'+label+'</button></div>'
+}
+function draw10(keep=false){
+ const y=scrollY
+ const body=[about10,experience10,details10,wish10][pg]()
+ const left=tag('back','',icon('back'),false,'nav10',pg?'返回'+steps10[pg-1]:'返回地图')
+ const info=pg===1&&mainList().length?'已评 '+mainList().filter(c=>data.scores[c]).length+' / '+mainList().length+' 项':studyName
+ const title='<span>'+bridgeName()+' <em>/</em> '+sides[side]+'<small class="mode13">'+info+'</small></span>'
+ const top='<div class="top10">'+left+title+tag('map','',icon('home'),false,'nav10','返回地图')+'</div>'
+ app.innerHTML='<div class="v10 step10-'+pg+'">'+(dataset==='trial'?'<div class="trial14">展示版 · 答卷仅保存在本机</div>':'')+top+nav13()+body+bar13()+'</div>'
+ scrollTo(0,keep?y:0)
+}
+const intro10=(h,p)=>'<div class="intro10"><h1>'+h+'</h1><p>'+p+'</p></div>'
+const pictureNames={...Object.fromEntries(Object.values(window.shoreBook).map(v=>[v.id,v.detail])),east:'东岸步道与临栏平台',west:'西岸坐台与通道',slope:'西岸护坡旁步道'}
+function panel10(pic,mode,big=false){
+ let pins=[],paths=[]
+ if(mode==='act')pins=(current===14?fig8[pic]:markers14(pic)).filter(([n])=>n<6).map(([n,x,y,u,v])=>[n,x,y,u,v,vg[n-1],tints[n-1],hasGroup(n-1),'group'])
+ if(mode==='check')pins=currentQuestions().map(([t,k],i)=>{
+ if(shoreFor().outside?.includes(k)||!shoreFor().conditions.includes(k))return null
+ let [p,x,y]=location10(data.main,k)
+ if(current!==14){
+  const old=paths.filter(a=>Array.isArray(a))
+  const clear=(a,b)=>old.every(([u,v])=>Math.hypot(a-u,.75*(b-v))>12)
+  if(!clear(x,y)){
+   const found=[-16,16,-24,24].flatMap(d=>[[x+d,y],[x,y+d],[x+d,y+d]]).find(([a,b])=>a>=7&&a<=93&&b>=9&&b<=91&&clear(a,b))
+   if(found)[x,y]=found
+  }
+  paths.push([x,y])
+ }
+ return p===pic?[k,x,y,x,y,String(i+1),'#995524',!!data.checks[k],'locate']:null
+ }).filter(Boolean)
+ const tags=pins.map(([n,x,y,u,v,txt,c,on,a])=>{
+ if(a==='group')paths.push('<line x1="'+u+'" y1="'+v+'" x2="'+x+'" y2="'+y+'" stroke="'+c+'" stroke-width=".5" stroke-dasharray="1 1"/><circle cx="'+x+'" cy="'+y+'" r="1" fill="'+c+'" stroke="white" stroke-width=".45"/>')
+ const label=a==='group'?n+' '+visit.groups[n-1]:'查看'+kName(data.main,n)
+ const mark=(x,y,content,cls)=>'<button style="--t:'+c+';left:'+x+'%;top:'+y+'%" data-u="'+a+'" data-key="'+n+'" class="spot10 '+cls+(on?' set10':'')+(a==='locate'&&n===selectedK?' hot10':'')+'" aria-label="'+(cls==='target10'?'图中人物 · ':'')+label+'">'+content+'</button>'
+ return mark(u,v,'<span>'+(a==='group'?'<b>'+(on?'✓':n)+'</b>':'')+txt+'</span>',a==='group'?'':'num10')+(a==='group'?mark(x,y,'','target10'):'')
+ }).join('')
+ return '<div class="art10 '+(big?'big10':'')+'"><img src="' +image14(pic)+'" alt="'+pictureNames[pic]+'活动示意图'+'"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">'+paths.filter(v=>typeof v==='string').join('')+'</svg>'+tags+(big?'':tag('zoom',pic+'|'+mode,icon('full',15),false,'zoom10','放大'+pictureNames[pic]))+'</div>'
+}
+function river10(mode){
+ let pics=pictures(side)
+ if(mode==='check'){let ps=currentQuestions().map(q=>location10(data.main,q[1])[0]);if(ps.length)pics=pics.filter(p=>ps.includes(p))}
+ return '<div class="river10 '+(pics.length>1?'pair10':'')+'">'+pics.map(p=>panel10(p,mode)).join('')+'</div>'
+}
+function about10(){
+ return '<div class="welcome11">'+river10('view')+'</div>'+
+ '<p class="shore14"><b>'+fmt(current)+' · '+sides[side]+'</b> '+esc(shoreFor().detail)+([24,25].includes(current)?'。24、25 号为相邻桥组，画面为分段示意，请核对桥号。':current===21?'。请按实际走过的通道作答。':'')+'</p>'+
+ '<p class="hint10">请按实际经历填写。本次展示仅在当前设备保存，请勿填写姓名、电话等个人信息。</p>'+
+ intro10('今天为什么来大沙河？','可以多选。请按您在'+bridgeName()+''+sides[side]+'的实际经历填写。')+
+ tiles('purposes',undefined,'grid10')+(data.purposes.includes('其他')?write10('other','其他目的'):'')+
+ ask10('您多久来一次'+bridgeName()+''+sides[side]+'桥下？',tiles('freq',undefined,'grid10')+(data.freq==='其他'?write10('freqOther','请写下您的到访频率'):''))
+ +ask10('您的年龄段',tiles('age',undefined,'three10'))
+ +ask10('您的性别',tiles('gender',undefined,'three10'),'选填')+'<p class="hint10">自愿作答，可跳过。插画中的人物仅作示意，请勿填写个人信息。</p>'
+}
+function scale10(id,txt,kind='scores',title=''){
+ const kk=kind==='checks',val=data[kind][id]
+ return '<div class="scale10" id="rate-'+id+'" role="group" aria-label="'+esc(txt)+'">'+(title||'')+'<strong>'+txt+'</strong><div class="levels10">'+(kk?effect:labels).map((t,i)=>tag(kind,id+'|'+(i+1),'<b>'+(i+1)+'</b>'+t,val===i+1,'rate10')).join('')+'</div><div class="skip10">'+tag(kind,id+'|X','难以判断',val==='X')+(kk?tag(kind,id+'|Z','没有遇到',val==='Z'):'')+'</div></div>'
+}
+function extra14(k,title,choices=frame14.supplements[k]){
+ return '<div class="context14"><p>'+title+'</p>'+tiles(k,choices)+'</div>'
+}
+function rate10(c){
+ if(!active(c))return ''
+ const text={C1:'在这里做完您想做的锻炼动作，容易吗？',D2:'和同伴一起在这里停留，容易吗？',B2:'找到能避开阳光的地方，容易吗？'}[c]||visit.items[c][1]
+ const follow=c==='C1'?extra14('company','这次您是怎么锻炼的？'):c==='D2'?extra14('joint','停留时，您和同伴有一起坐下的需要吗？')+extra14('talk','停留期间，您和同伴聊过天吗？'):c==='B1'&&data.rest===opt10.rest[0]?extra14('yielding','坐下后，有没有为了让人通过而起身或挪动？'):''
+ return scale10(c,text)+follow
+}
+function use10(c){return '<div class="use10">'+tag('use',c,'<i>'+(active(c)?'✓':'+')+'</i>'+itemName(c),active(c),'act10')+rate10(c)+'</div>'}
+function inside10(i){
+ if(i===0)return '<p>您怎样从桥下通过？可多选。全程推车只选推车。</p>'+tiles('trips')+(data.trips.length>1?'<p>请选最近一次通过的方式，按这次经历评分。</p>'+tiles('mode',data.trips):'')+rate10('A2')+'<p>还经历了哪些情况？</p>'+['A1','A3'].map(use10).join('')
+ if(i===1)return '<p>今天在这里找过地方坐吗？'+(shoreFor().seat?'比如这里的'+shoreFor().seat+'。':'')+'</p>'+tiles('rest')+rate10('B1')+use10('B2')
+ if(i===4&&!data.proxy)return data.age===age[0]?'<p>这组题由亲眼看到孩子活动的陪同成人回答。自己的经历可以写在补充栏。</p>':'<p>请陪同成人按亲眼看到的情况代答。</p>'+tag('proxy','','我是陪同成人，亲眼看到了')
+ return '<p>'+(i===4?'只选亲眼看见的活动，无法判断时选“难以判断”。':'点选您今天做过的事，可多选。')+'</p>'+Object.keys(frame14.actions).filter(c=>c[0]===codes[i]&&enabled(c)).map(use10).join('')
+}
+function experience10(){
+ const more=inventory(side).filter(x=>x[2]==='O'||x[0]==='T1')
+ return intro10('今天，您在这里做了什么？','点图中人物或下方类别，选做过的事并打分。没做的直接略过。')+river10('act')+
+ '<div class="guide10">1 分很困难，5 分很容易。'+(shoreFor().unpictured?'交往经历可在下方补选。':'图中人物仅示意。')+'</div>'+
+ visit.groups.map((t,i)=>!offers(i)?'':'<div class="group10" id="cat-'+i+'" style="--t:'+tints[i]+';--p:'+categories8[i][4]+'">'+tag('group',i+1,ink(i)+'<span>'+t+'<small>'+group14(i)+'</small></span><em>'+(hasGroup(i)?'✓ ':'')+(openGroup===i?'−':'+')+'</em>',openGroup===i,'fold10')+(openGroup===i?'<div class="inner10">'+inside10(i)+'</div>':'')+'</div>').join('')+
+ ask10(more.length?'还做过这些事吗？':'还有其他活动吗？','<div class="tiles10">'+more.map(([id,name])=>tag('use',id,name,active(id))).join('')+'</div>'+(enabled('O13')?extra14('wade','今天在低岸有过涉水经历吗？'):'')+write10('note','平时在这边桥下，您还做过哪些上面没提到的事？可以写下具体位置。（选填）'),'选填')+
+ (!data.used.length?tag('none','','以上活动都没做过',data.noActivity,'none10'):'')+
+ '<details class="optional10" '+(data.obstacle?'open':'')+'><summary>有活动没做成？可以补充原因</summary>'+tiles('obstacle')+(data.obstacle?tiles('reason')+write10('why','当时在哪里，后来怎么办？（选填）'):'')+'</details>'
+}
+function kName(c,k){
+ if(c==='C1'&&data.company===frame14.supplements.company[1])return '大家一起锻炼时，空地大小对你们保持间距、完成动作有什么影响？'
+ if(c==='D2'&&!enabled('B1'))return '当时能不能找到大家一起坐的地方，对你们停留有什么影响？'
+ return frame14.pairs[c][k]
+}
+const currentQuestions=()=>qFor(data.main)
+function location10(c,k){
+ if(current!==14)return geo14(c,k)
+ const east=[[29,60],[49,59],[55,24],[31,39],[43,68],[67,74],[77,55],[20,69],[64,51],[36,52]]
+ const west=[[22,62],[36,80],[41,27],[27,38],[57,68],[72,83],[61,65],[12,68],[36,65],[24,51]]
+ const slope=[[26,55],[25,84],[39,21],[38,37],[84,41],[39,78],[62,64],[11,62],[78,46],[28,59]]
+ const n=+k.slice(1)-1
+ if(side==='east')return ['east',...({A2K08:[89,71],D4K08:[87,68],T1K01:[91,52],T1K06:[70,75],T1K07:[90,73],B3K02:[33,74],B3K05:[48,67],B1K01:[86,66],E3K06:[56,61],E3K02:[37,60],E3K09:[64,45],A1K10:[12,55],A3K10:[25,57],D4K10:[46,47]}[c+k]||east[n])]
+ const right=k==='K07'||k==='K08'||(k==='K06'&&['A3','D1','D2'].includes(c))||(['E','C'].includes(c[0])&&k!=='K03'&&!(c==='E2'&&k==='K05'))||(['D3','D4'].includes(c)&&k!=='K05')
+ return right?['slope',...({D4K01:[29,51],D4K06:[46,80],D3K10:[40,49],E2K10:[44,42],C2K09:[80,47],C2K10:[55,43],D1K06:[21,72],D2K06:[21,72]}[c+k]||slope[n])]:['west',...({A1K01:[26,60],A1K10:[10,40],A1K02:[45,82],A2K01:[19,55],A2K02:[36,83],A3K10:[14,52],A3K09:[13,84],A3K02:[40,78],B1K06:[78,86],B3K02:[42,78],B3K06:[70,85],B3K09:[17,73]}[c+k]||west[n])]
+}
+function pending12(){
+ if(!data.noActivity&&!data.used.length)return []
+ return Object.keys(visit.recall.labels).filter(g=>offers(codes.indexOf(g))&&!hasGroup(codes.indexOf(g))&&!(g==='E'&&(data.age===age[0]||active('O7'))))
+}
+function recall12(){
+ const pending=pending12(),spec=visit.recall
+ if(!pending.length)return ''
+ const cards=pending.map(g=>{
+  const j=codes.indexOf(g),r=data.recall[g]||{},child=g==='E'
+  const reasons=['past','known','blocked'].includes(r.state)
+  const why=r.state==='past'?'今天没做，主要是因为…':r.state==='known'?'一直没做，主要是因为…':'是什么让您觉得做不了？'
+  return '<article style="--t:'+tints[j]+'"><h3>'+ink(j)+(group14(j))+'</h3>'+
+   (child?'<p>仅陪同成人回答，请按您自己的判断选择。</p>':'')+
+   '<div class="answers12" role="group" aria-label="'+(group14(j))+'">'+Object.entries(child?spec.child:spec.states).map(([id,t])=>tag('recall',g+'|'+id,t,r.state===id)).join('')+'</div>'+
+   (reasons?'<label class="why12"><span>'+why+'</span><select aria-label="'+(group14(j))+'的原因" data-reason="'+g+'"><option value="">选填原因</option>'+Object.entries(spec.reasons).map(([id,t])=>'<option value="'+id+'" '+(r.reason===id?'selected':'')+'>'+t+'</option>').join('')+'</select></label>':'')+'</article>'
+ }).join('')
+ return '<section class="recap12">'+intro10('这些事，您以前在这里做过吗？','只问今天没勾选的活动。请回想填写问卷前的情况，每类选最符合的一项，也可以跳过。')+cards+
+ tag('correct','','今天做过但漏选了？返回补选',false,'correct12')+'</section>'
+}
+function safety13(){
+ return ask10('今天在这里，您感觉安全吗？',tiles('safety',safeLevels,'three10')+(safeLevels.slice(0,3).includes(data.safety)?'<p>什么时候最不放心？</p>'+tiles('context6'):''))
+ +ask10('您今天什么时候来过这里？',tiles('period6'))
+ +(water14()?ask10('靠近水边时，您觉得这里的防护怎么样？',tiles('water',frame14.supplements.water),'选填'):'')
+ +(enabled('E1')?ask10('孩子在坡脚玩耍时，您注意到什么情况？',tiles('foot',frame14.supplements.foot),'安全补充 · 选填'):'')
+}
+function details10(){
+ const c=data.main
+ const detail=c?intro10('回想一下'+(c==='A2'?data.mode+'通过':itemName(c))+'的时候','从已打分的活动中随机选了一项。请按当时的感受评价，没遇到或说不清也可以直接选。')+
+ river10('check')+'<div class="guide10">1 分很妨碍，3 分没影响，5 分很有帮助。图片只作位置提示。</div>'+
+ currentQuestions().map(([,k],i)=>scale10(k,kName(c,k)+(shoreFor().outside?.includes(k)?'（图外）':''),'checks','<i>'+(i+1)+'</i>')).join('')+
+ ask10('这件事最后做成了吗？',tiles('outcome'),'选填')+ask10('这里能满足'+(isE(c)?'孩子':'您')+'的需要吗？',tiles('fulfil'),'选填'):intro10('今天在桥下的感受如何？','请按这一岸的实际经历填写。')
+ return detail+recall12()+safety13()+ask10('想补充具体位置吗？',write10('place',shoreFor().conditions.includes('K06')?'例如步道边、平台边缘（选填）':'可以写下当时所在的位置（选填）'),'选填')
+}
+function wish10(){
+ const ill=[5,6,1,7,8,8,2,13,9,10,11,12]
+ const count=data.improvements.length
+ const list=count?data.improvements.map(esc).join('、'):'暂未选择'
+ return reviewLink27()+intro10('您希望桥下哪些地方能再优化？','最多选 3 项，再点一次可以取消。也可以选“保留现状”。')+
+ '<div class="picked13" role="status" aria-live="polite"><strong>已选 '+count+' / 3</strong><span>'+list+'</span></div>'+
+ '<div class="cards10">'+visit.improvements.map((t,i)=>!siteOptions14('improvements',visit.improvements).includes(t)?'':tag('choose','improvements|'+t,ink(ill[i])+'<span>'+t+'</span>',data.improvements.includes(t),'card10','',tints[i%5])).join('')+'</div>'+
+ (data.improvements.includes('其他')?write10('suggestion','其他改善建议（选填）'):'')+
+ ask10('希望增加大沙河历史或自然科普内容吗？',tiles('culture')+(data.culture===culture[0]?'<p>想看什么？最多选两项。</p>'+tiles('ideas'):''))
+ +'<details class="optional10" '+(data.issues.length?'open':'')+'><summary>补充不便之处和具体位置（选填）</summary><p>今天有哪些不方便？最多两项。</p>'+tiles('issues')+write10('location','当时在哪里、发生了什么？')+'</details>'+
+ '<details class="future11" '+(data.future.length||data.want?'open':'')+'><summary>以后，您还希望在这里做什么？<small>选填</small></summary><div class="stamps10">'+
+ visit.groups.map((t,i)=>!offers(i)?'':tag('choose','future|'+t,ink(i)+'<span>'+t+'</span>',data.future.includes(t),'seal10','',tints[i])).join('')+'</div>'+write10('want','写下您希望在桥下开展的具体活动')+'</details>'+
+ '<p class="hint10">经历、感受或心愿至少填写一项即可提交。评分选填，请勿填写个人信息。</p>'
+}
+function choose10(k,x){
+ if(k==='rest'){
+  data.rest=data.rest===x?null:x
+  delete data.yielding
+  delete data.scores.B1
+  if(data.main==='B1')data.main=null
+  setUse('B1',opt10.rest.slice(0,2).includes(data.rest))
+  return
+ }
+ if(Array.isArray(data[k])){
+  const exclusive={issues:[issues.at(-1)],improvements:['保留现状']}[k]||[]
+  const a=data[k].includes(x)?data[k].filter(y=>y!==x):exclusive.includes(x)?[x]:[...data[k].filter(y=>!exclusive.includes(y)),x]
+  let cap={improvements:3,issues:2,ideas:2}[k]
+  if(a.length>cap){toast('最多选 '+cap+' 项，点已选项可取消');return}
+  data[k]=a
+  if(k==='trips'){
+   if(!a.includes(data.mode)){data.mode=a[0];delete data.scores.A2;if(data.main==='A2')data.main=null}
+   setUse('A2',!!a.length)
+  }
+ }else{
+  if((k==='joint'&&data.main==='D2')||(k==='company'&&data.main==='C1'))data.main=null
+  if(k==='mode'&&x!==data.mode){delete data.scores.A2;if(data.main==='A2')data.main=null}
+  data[k]=x===data[k]&&k!=='mode'?null:x
+  if(k==='age'&&x===age[0]){data.proxy=false;for(let c of ['E1','E2','E3'])setUse(c,false)}
+  if(k==='obstacle'){data.reason=null;data.why=''}
+  if(k==='culture'&&data[k]!==culture[0])data.ideas=[]
+ }
+}
+function setUse(c,on){
+ if(on!==active(c))data.used=arrToggle(data.used,c)
+ if(on)delete data.recall[c==='O7'?'E':c[0]]
+ if(!on&&c==='D2'){delete data.joint;delete data.talk}
+ if(!on&&c==='C1')delete data.company
+ if(!on){delete data.scores[c];if(data.main===c)data.main=null}
+ else data.noActivity=false
+}
+function jump10(id){
+ const node=document.getElementById(id);if(!node)return
+ node.scrollIntoView({block:'start',behavior:'instant'})
+}
+function goStep13(target){
+ if(sending||!Number.isInteger(target)||target<0||target>3||pg===target)return
+ if(pg<=1&&target>=2){
+  const current=mainOf()
+  const changed=data.main!==current
+  if(changed||!current){
+   data.main=current;data.checks={};data.triggers=[];data.fulfil=null;data.outcome=null;selectedK=''
+  }
+  const todo=pending12()
+  for(const g of Object.keys(data.recall))if(!todo.includes(g))delete data.recall[g]
+  if(target===3&&changed&&current){
+   target=2
+   toast('活动已变更，请查看相应的感受题。心愿已保留。')
+  }
+ }
+ if(target===3||target===0)returning27=false
+ pg=target
+ reached13=Math.max(reached13,pg)
+ draw10()
+}
+function next10(){
+ if(pg===3)return save10()
+ goStep13(returning27?3:pg+1)
+}
+// A single answer about the space is sufficient. Ratings are always optional.
+const targets27={
+ activities:[1,'今天做过的活动','.group10'],
+ safety:[2,'桥下的安全感','[data-key^="safety|"]'],
+ wishes:[3,'希望优化的地方','.cards10'],
+ trips:[1,'通过桥下的方式','[data-key^="trips|"]',0],
+ rest:[1,'是否坐下休息','[data-key^="rest|"]',1],
+ child:[1,'孩子的活动','#cat-4',4],
+ issues:[3,'遇到的不便','[data-key^="issues|"]'],
+ conditions:[2,'活动时的空间感受','.scale10']
+}
+function required27(){
+ if(data.trips.length&&!data.trips.includes(data.mode))return 'trips'
+ if(!(data.used.length||data.noActivity||data.rest||data.water||data.foot||data.wade||data.place?.trim()||data.obstacle||data.safety||data.issues.length||
+   data.improvements.length||data.culture||data.future.length||[data.note,data.location,data.want].some(s=>s?.trim())))return 'empty'
+}
+function skipped27(){
+ const items=mainList().filter(c=>!data.scores[c]).map(c=>[1,itemName(c),'#rate-'+c,c==='T1'?0:codes.indexOf(c[0])])
+ if(data.main)for(const [,k] of currentQuestions())if(!data.checks[k])items.push([2,kName(data.main,k),'#rate-'+k])
+ return items
+}
+const mark27='<span class="mark27" aria-hidden="true">!</span>'
+function reviewLink27(){
+ const n=skipped27().length
+ return n?'<button type="button" data-u="review" data-key="" class="review27">'+mark27+n+' 项评分未填（选填）<span>去补填 ›</span></button>':''
+}
+let links27=[]
+function guide27(kind){
+ const optional=kind==='optional',empty=kind==='empty'
+ links27=optional?skipped27():(empty?['activities','safety','wishes']:[kind]).map(k=>targets27[k])
+ const title=optional?'可补填的评分':empty?'还差一项回答':'请核对这道题'
+ const hint=optional?'点题目回去补分。评分是选填项，也可以直接提交。':empty?'请补充一项桥下经历、感受或心愿。以下任选一项即可。':'请检查「'+links27[0][1]+'」的选择，再提交。'
+ const rows=links27.map(([page,name],i)=>'<button type="button" class="row27" data-u="fix" data-key="'+i+'"><small>'+steps10[page]+'</small><span>'+esc(name)+'</span>'+icon('back',18)+'</button>').join('')
+ show(title,'<div class="guide27"><p>'+mark27+'<span>'+hint+'</span></p>'+rows+(optional?'<button type="button" class="primary full" data-u="submitNow" data-key="">直接提交</button>':'')+'</div>')
+ popup.querySelector('.row27')?.focus({preventScroll:true})
+}
+function fix27(i){
+ const target=links27[i]
+ if(!target)return
+ const [page,,selector,group]=target
+ hide()
+ if(page===1)openGroup=group??-1
+ returning27=page!==3
+ goStep13(page)
+ const item=app.querySelector(selector)
+ if(!item)return
+ const details=item.closest('details')
+ if(details)details.open=true
+ const box=item.closest('.ask10,.inner10 .tiles10,details')||item
+ const focus=box.querySelector('button')||item
+ box.classList.add('target27')
+ focus.focus({preventScroll:true})
+ box.scrollIntoView({block:box.offsetHeight>innerHeight-160?'start':'center',behavior:'instant'})
+}
+// Both hosts post the same JSON text. text/plain is CORS-safelisted and
+// avoids a separate preflight on cross-origin embedded mobile browsers.
+
+;
+"use strict";
+var localSurvey = (() => {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+
+  // db/collect14.ts
+  var collect14_exports = {};
+  __export(collect14_exports, {
+    collect14: () => collect14
+  });
+
+  // db/framework14.json
+  var framework14_default = {
+    version: 14,
+    name: "V14 \xB7 12\u884C\u52A8 / 8\u6761\u4EF6 / 14\u5173\u7CFB",
+    minimum: 5,
+    groups: { A: "\u901A\u884C", B: "\u4F11\u61A9", C: "\u6587\u4F53\u6D3B\u52A8", D: "\u793E\u4F1A\u4EA4\u5F80", E: "\u6E38\u620F\u63A2\u7D22" },
+    actions: { A1: "\u8FDB\u5165\u6865\u4E0B", A2: "\u8FDE\u7EED\u901A\u884C", A3: "\u4EA4\u4F1A\u907F\u8BA9", B1: "\u9009\u62E9\u5750\u5904", B2: "\u907F\u5F00\u65E5\u6652", C1: "\u5065\u8EAB\u953B\u70BC", C3: "\u6587\u827A\u6D3B\u52A8", D2: "\u7ED3\u4F34\u505C\u7559", D3: "\u770B\u62A4\u513F\u7AE5", D4: "\u63A5\u8FD1\u513F\u7AE5", E1: "\u5761\u9762\u6500\u722C", E2: "\u81EA\u7136\u89C2\u5BDF" },
+    conditions: { K01: "\u8DEF\u5F84\u8854\u63A5", K02: "\u901A\u8DEF\u5BBD\u5EA6", K03: "\u6881\u5E95\u51C0\u9AD8", K04: "\u906E\u9634\u6761\u4EF6", K05: "\u53EF\u5750\u6761\u4EF6", K07: "\u5761\u9762\u5730\u5F62", K09: "\u53EF\u7528\u6D3B\u52A8\u9762\u79EF", K10: "\u89C6\u7EBF\u901A\u8FBE\u6027" },
+    pairs: {
+      A1: { K01: "\u4ECE\u60A8\u6765\u7684\u65B9\u5411\u5230\u6865\u4E0B\u5165\u53E3\uFF0C\u8FD9\u6BB5\u8DEF\u63A5\u5F97\u987A\u4E0D\u987A\uFF0C\u5BF9\u60A8\u8FDB\u53BB\u6709\u4EC0\u4E48\u5F71\u54CD\uFF1F" },
+      A2: { K01: "\u6865\u4E0B\u901A\u9053\u548C\u4E24\u5934\u7684\u6CBF\u6CB3\u6B65\u9053\u600E\u4E48\u8854\u63A5\uFF0C\u5BF9\u60A8\u4E00\u8DEF\u901A\u8FC7\u6709\u4EC0\u4E48\u5F71\u54CD\uFF1F", K02: "\u8DEF\u4E0A\u6700\u7A84\u7684\u5730\u65B9\uFF0C\u7559\u7ED9\u60A8\u901A\u884C\u7684\u5BBD\u5EA6\u6709\u4EC0\u4E48\u5F71\u54CD\uFF1F", K03: "\u7ECF\u8FC7\u6865\u5E95\u6700\u4F4E\u7684\u5730\u65B9\u65F6\uFF0C\u5934\u9876\u7684\u7A7A\u95F4\u5BF9\u60A8\u901A\u884C\u6709\u4EC0\u4E48\u5F71\u54CD\uFF1F" },
+      A3: { K02: "\u8FCE\u9762\u6709\u4EBA\u6216\u8F66\u7ECF\u8FC7\u65F6\uFF0C\u8EAB\u65C1\u5269\u4E0B\u7684\u5BBD\u5EA6\u5BF9\u60A8\u8BA9\u884C\u6709\u4EC0\u4E48\u5F71\u54CD\uFF1F" },
+      B1: { K05: "\u80FD\u5750\u7684\u5730\u65B9\u6709\u591A\u5927\u3001\u6709\u591A\u9AD8\uFF0C\u5BF9\u60A8\u627E\u5230\u5408\u9002\u7684\u5750\u5904\u6709\u4EC0\u4E48\u5F71\u54CD\uFF1F" },
+      B2: { K04: "\u6865\u4E0B\u9634\u5F71\u80FD\u906E\u4F4F\u7684\u8303\u56F4\uFF0C\u5BF9\u60A8\u907F\u5F00\u9633\u5149\u6709\u4EC0\u4E48\u5F71\u54CD\uFF1F" },
+      C1: { K09: "\u5F53\u65F6\u80FD\u7528\u6765\u953B\u70BC\u7684\u7A7A\u5730\u5927\u5C0F\uFF0C\u5BF9\u60A8\u5B8C\u6210\u52A8\u4F5C\u6709\u4EC0\u4E48\u5F71\u54CD\uFF1F" },
+      C3: { K09: "\u5F53\u65F6\u80FD\u7528\u7684\u573A\u5730\u5927\u5C0F\uFF0C\u5BF9\u60A8\u53C2\u52A0\u8FD9\u6B21\u6587\u827A\u6D3B\u52A8\u6709\u4EC0\u4E48\u5F71\u54CD\uFF1F" },
+      D2: { K05: "\u8FD9\u91CC\u80FD\u8BA9\u5927\u5BB6\u4E00\u8D77\u5750\u4E0B\u7684\u4F4D\u7F6E\u591F\u4E0D\u591F\uFF0C\u5BF9\u60A8\u548C\u540C\u4F34\u4E00\u8D77\u505C\u7559\u6709\u4EC0\u4E48\u5F71\u54CD\uFF1F" },
+      D3: { K10: "\u4ECE\u60A8\u505C\u7559\u7684\u4F4D\u7F6E\u770B\u8FC7\u53BB\uFF0C\u89C6\u7EBF\u6709\u6CA1\u6709\u88AB\u6321\u4F4F\uFF1F\u8FD9\u5BF9\u60A8\u7167\u770B\u5B69\u5B50\u6709\u4EC0\u4E48\u5F71\u54CD\uFF1F" },
+      D4: { K01: "\u4ECE\u60A8\u6240\u5728\u7684\u5730\u65B9\u5230\u5B69\u5B50\u8EAB\u8FB9\uFF0C\u8FD9\u6BB5\u8DEF\u662F\u5426\u8FDE\u901A\uFF0C\u5BF9\u60A8\u8FC7\u53BB\u6709\u4EC0\u4E48\u5F71\u54CD\uFF1F" },
+      E1: { K07: "\u5761\u9762\u7684\u9661\u7F13\u548C\u8D77\u4F0F\uFF0C\u5BF9\u5B69\u5B50\u722C\u4E0A\u53BB\u6709\u4EC0\u4E48\u5F71\u54CD\uFF1F" },
+      E2: { K10: "\u4ECE\u5B69\u5B50\u6240\u5728\u7684\u9AD8\u5EA6\u770B\u8FC7\u53BB\uFF0C\u89C6\u7EBF\u662F\u5426\u5F00\u9614\uFF0C\u5BF9\u5B69\u5B50\u89C2\u5BDF\u52A8\u690D\u7269\u6709\u4EC0\u4E48\u5F71\u54CD\uFF1F" }
+    },
+    supplements: {
+      company: ["\u81EA\u5DF1\u953B\u70BC", "\u548C\u522B\u4EBA\u4E00\u8D77\u7EC3", "\u4E24\u79CD\u90FD\u6709"],
+      joint: ["\u4E00\u8D77\u5750\u4E0B\u4E86", "\u60F3\u4E00\u8D77\u5750\uFF0C\u6CA1\u5750\u6210", "\u53EA\u60F3\u7AD9\u7740\u505C\u7559"],
+      talk: ["\u804A\u8FC7\u5929", "\u6CA1\u6709\u804A\u5929"],
+      yielding: ["\u8D77\u8EAB\u8BA9\u8FC7\u8DEF", "\u632A\u52A8\u8FC7\u4F4D\u7F6E", "\u6CA1\u6709\u53D7\u5F71\u54CD"],
+      foot: ["\u80FD\u505C\u7A33", "\u5F88\u96BE\u505C\u7A33", "\u548C\u884C\u4EBA\u6709\u51B2\u7A81", "\u6CA1\u9047\u5230", "\u96BE\u4EE5\u5224\u65AD"],
+      water: ["\u611F\u89C9\u5B89\u5168", "\u62C5\u5FC3\u6ED1\u843D\u6216\u843D\u6C34", "\u9632\u62A4\u6709\u7F3A\u53E3\u6216\u4E0D\u8DB3", "\u6CA1\u9760\u8FD1\u6C34\u8FB9", "\u96BE\u4EE5\u5224\u65AD"],
+      wade: ["\u6709\u6D89\u6C34\u7ECF\u5386", "\u6CA1\u6709\u6D89\u6C34\u7ECF\u5386"]
+    }
+  };
+
+  // db/shores.json
+  var shores_default = {
+    "B03-east": {
+      id: "03e",
+      ref: "P495",
+      detail: "\u6728\u9053\u6CBF\u783E\u5761\u8F6C\u5F2F\uFF0C\u5916\u4FA7\u662F\u6D45\u6C34\u6CB3\u5E8A",
+      seat: "",
+      allowed: [
+        "A1",
+        "A2",
+        "A3"
+      ],
+      conditions: [
+        "K01",
+        "K02",
+        "K03",
+        "K04",
+        "K10",
+        "K07"
+      ]
+    },
+    "B06-east": {
+      id: "06e",
+      ref: "P481",
+      detail: "\u53F0\u9636\u4E0B\u63A5\u6728\u6808\u9053\uFF0C\u4E34\u6CB3\u4E00\u4FA7\u662F\u7EA2\u8272\u680F\u6746",
+      seat: "",
+      allowed: [
+        "A1",
+        "A2",
+        "A3",
+        "D1",
+        "D2",
+        "O5",
+        "O14",
+        "O15"
+      ],
+      conditions: [
+        "K01",
+        "K02",
+        "K03",
+        "K04",
+        "K10",
+        "K06",
+        "K07",
+        "K08"
+      ]
+    },
+    "B07-east": {
+      id: "07e",
+      ref: "P475",
+      detail: "\u8349\u5761\u4E0E\u82A6\u82C7\u4E4B\u95F4\u7684\u77F3\u94FA\u5C0F\u8DEF",
+      seat: "",
+      allowed: [
+        "A1",
+        "A2",
+        "A3"
+      ],
+      conditions: [
+        "K01",
+        "K02",
+        "K03",
+        "K04",
+        "K10",
+        "K07"
+      ]
+    },
+    "B10-west": {
+      id: "10w",
+      ref: "P454",
+      detail: "\u659C\u6491\u548C\u6321\u5899\u4E4B\u95F4\u7684\u6728\u9053\uFF0C\u5165\u53E3\u6709\u4FA7\u95E8",
+      seat: "",
+      allowed: [
+        "A1",
+        "A2",
+        "A3"
+      ],
+      conditions: [
+        "K01",
+        "K02",
+        "K03",
+        "K04",
+        "K10",
+        "K06"
+      ]
+    },
+    "B11-east": {
+      id: "11e",
+      ref: "P444",
+      detail: "\u84DD\u8FB9\u8DEF\u4E0E\u4E34\u680F\u6B65\u9053\uFF0C\u6865\u9762\u79CD\u6709\u82B1\u5E26",
+      seat: "",
+      allowed: [
+        "A1",
+        "A2",
+        "A3",
+        "C1",
+        "C2",
+        "C3",
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "E2",
+        "O1",
+        "O2",
+        "O5",
+        "O6",
+        "O7",
+        "O14"
+      ],
+      conditions: [
+        "K01",
+        "K02",
+        "K03",
+        "K04",
+        "K10",
+        "K06",
+        "K08",
+        "K09"
+      ]
+    },
+    "B11-west": {
+      id: "11w",
+      ref: "P431",
+      detail: "\u77F3\u574E\u9760\u5761\uFF0C\u67F1\u5217\u4E0E\u7EFF\u5E26\u5728\u6B65\u9053\u53E6\u4E00\u4FA7",
+      seat: "\u77F3\u574E",
+      allowed: [
+        "A1",
+        "A2",
+        "A3",
+        "B1",
+        "B2",
+        "B3",
+        "D1",
+        "D2",
+        "O6"
+      ],
+      conditions: [
+        "K01",
+        "K02",
+        "K03",
+        "K04",
+        "K10",
+        "K05",
+        "K07",
+        "K08"
+      ],
+      outside: [
+        "K08"
+      ]
+    },
+    "B12-east": {
+      id: "12e",
+      ref: "P425",
+      detail: "\u5706\u67F1\u5206\u9694\u9A91\u884C\u9053\u548C\u4E34\u6CB3\u6728\u5E73\u53F0",
+      seat: "\u77F3\u574E",
+      allowed: [
+        "A1",
+        "A2",
+        "A3",
+        "B1",
+        "B2",
+        "B3",
+        "C1",
+        "C2",
+        "C3",
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "E2",
+        "O1",
+        "O2",
+        "O4",
+        "O5",
+        "O6",
+        "O7",
+        "O14",
+        "O16"
+      ],
+      conditions: [
+        "K01",
+        "K02",
+        "K03",
+        "K04",
+        "K10",
+        "K05",
+        "K06",
+        "K07",
+        "K08",
+        "K09"
+      ]
+    },
+    "B12-west": {
+      id: "12w",
+      ref: "P412",
+      detail: "\u4F4E\u77EE\u77F3\u5899\u4E0E\u6865\u58A9\u4E4B\u95F4\u7684\u6CBF\u6CB3\u8DEF",
+      seat: "\u77F3\u574E",
+      allowed: [
+        "A1",
+        "A2",
+        "A3",
+        "B1",
+        "B2",
+        "B3",
+        "D1",
+        "D2",
+        "O5",
+        "O14"
+      ],
+      conditions: [
+        "K01",
+        "K02",
+        "K03",
+        "K04",
+        "K10",
+        "K05",
+        "K06",
+        "K07",
+        "K08"
+      ]
+    },
+    "B13-east": {
+      id: "13e",
+      ref: "P404",
+      detail: "\u6CBF\u6CB3\u901A\u9053\u4E00\u4FA7\u662F\u62A4\u5761\uFF0C\u53E6\u4E00\u4FA7\u662F\u7EA2\u8272\u680F\u6746",
+      seat: "",
+      allowed: [
+        "A1",
+        "A2",
+        "A3",
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "O5",
+        "O6",
+        "O7",
+        "O14"
+      ],
+      conditions: [
+        "K01",
+        "K02",
+        "K03",
+        "K04",
+        "K10",
+        "K06",
+        "K08"
+      ],
+      unpictured: [
+        "D"
+      ]
+    },
+    "B13-west": {
+      id: "13w",
+      ref: "P379",
+      detail: "\u767D\u8272\u6321\u5899\u4E0E\u6728\u680F\u6746\u5939\u51FA\u7684\u6CBF\u5CB8\u7A84\u9053",
+      seat: "",
+      allowed: [
+        "A1",
+        "A2",
+        "A3",
+        "O5",
+        "O6",
+        "O14"
+      ],
+      conditions: [
+        "K01",
+        "K02",
+        "K03",
+        "K04",
+        "K10",
+        "K08"
+      ]
+    },
+    "B15-east": {
+      id: "15e",
+      ref: "P361",
+      detail: "\u8349\u5761\u4E0B\u6709\u957F\u6905\uFF0C\u6728\u9053\u6CBF\u6C34\u8FB9\u5EF6\u4F38",
+      seat: "\u957F\u6905",
+      allowed: [
+        "A1",
+        "A2",
+        "A3",
+        "B1",
+        "B2",
+        "B3",
+        "D1",
+        "D2",
+        "O7"
+      ],
+      conditions: [
+        "K01",
+        "K02",
+        "K03",
+        "K04",
+        "K10",
+        "K05",
+        "K06"
+      ]
+    },
+    "B15-west": {
+      id: "15w",
+      ref: "P366",
+      detail: "\u7EA2\u62F1\u6865\u4E0B\u7684\u5761\u8FB9\u957F\u6905\uFF0C\u6B65\u9053\u5728\u6905\u5B50\u524D\u65B9",
+      seat: "\u957F\u6905",
+      allowed: [
+        "A1",
+        "A2",
+        "A3",
+        "B1",
+        "B2",
+        "B3",
+        "D1",
+        "D2",
+        "O7"
+      ],
+      conditions: [
+        "K01",
+        "K02",
+        "K03",
+        "K04",
+        "K10",
+        "K05",
+        "K06"
+      ]
+    },
+    "B16-east": {
+      id: "16e",
+      ref: "P350",
+      detail: "\u84DD\u7EBF\u65C1\u662F\u62A4\u5761\uFF0C\u884C\u4EBA\u8D70\u4E34\u6CB3\u4E00\u4FA7\u7684\u6B65\u9053",
+      seat: "",
+      allowed: [
+        "A1",
+        "A2",
+        "A3",
+        "D3",
+        "D4",
+        "O5",
+        "O7",
+        "O14"
+      ],
+      conditions: [
+        "K01",
+        "K02",
+        "K03",
+        "K04",
+        "K10",
+        "K08",
+        "K09"
+      ]
+    },
+    "B16-west": {
+      id: "16w",
+      ref: "P332",
+      detail: "\u67F1\u95F4\u6728\u5750\u9636\uFF0C\u4E34\u680F\u901A\u9053\u5728\u5750\u9636\u524D",
+      seat: "\u6728\u5750\u9636",
+      allowed: [
+        "A1",
+        "A2",
+        "A3",
+        "B1",
+        "B2",
+        "B3",
+        "D1",
+        "D2",
+        "O5",
+        "O14"
+      ],
+      conditions: [
+        "K01",
+        "K02",
+        "K03",
+        "K04",
+        "K10",
+        "K05",
+        "K06",
+        "K07",
+        "K08"
+      ]
+    },
+    "B17-east": {
+      id: "17e",
+      ref: "P325",
+      detail: "\u5ECA\u6865\u4E0B\u65B9\u7684\u5BBD\u68AF\u548C\u6728\u5750\u9636\uFF0C\u6B65\u9053\u5728\u5EA7\u524D",
+      seat: "\u6728\u5750\u9636",
+      allowed: [
+        "A1",
+        "A2",
+        "A3",
+        "B1",
+        "B2",
+        "B3",
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "O5",
+        "O6",
+        "O7",
+        "O14"
+      ],
+      conditions: [
+        "K01",
+        "K02",
+        "K03",
+        "K04",
+        "K10",
+        "K05",
+        "K06",
+        "K08",
+        "K09"
+      ],
+      outside: [
+        "K08"
+      ]
+    },
+    "B17-west": {
+      id: "17w",
+      ref: "P323",
+      detail: "\u94A2\u6841\u67B6\u4E0B\u65B9\u7684\u6CBF\u6CB3\u6B65\u9053\u4E0E\u4E34\u6C34\u62A4\u680F",
+      seat: "",
+      allowed: [
+        "A1",
+        "A2",
+        "A3",
+        "D1",
+        "D2",
+        "O5",
+        "O6",
+        "O14"
+      ],
+      conditions: [
+        "K01",
+        "K02",
+        "K03",
+        "K04",
+        "K10",
+        "K06",
+        "K08"
+      ]
+    },
+    "B18-east": {
+      id: "18e",
+      ref: "P297",
+      detail: "\u84DD\u7EBF\u6CBF\u8F66\u9053\u8F6C\u5F2F\uFF0C\u7D27\u8D34\u6DF7\u51DD\u571F\u62A4\u5761",
+      seat: "",
+      allowed: [
+        "A1",
+        "A2",
+        "A3",
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "O5",
+        "O7",
+        "O14"
+      ],
+      conditions: [
+        "K01",
+        "K02",
+        "K03",
+        "K04",
+        "K10",
+        "K08",
+        "K09"
+      ],
+      outside: [
+        "K08"
+      ],
+      unpictured: [
+        "D"
+      ]
+    },
+    "B18-west": {
+      id: "18w",
+      ref: "P290",
+      detail: "\u6CBF\u6CB3\u6B65\u9053\u5916\u4FA7\u662F\u680F\u6746\uFF0C\u5185\u4FA7\u4E3A\u8FDE\u7EED\u5750\u9636",
+      seat: "\u5750\u9636",
+      allowed: [
+        "A1",
+        "A2",
+        "A3",
+        "B1",
+        "B2",
+        "B3",
+        "D1",
+        "D2",
+        "O5",
+        "O14"
+      ],
+      conditions: [
+        "K01",
+        "K02",
+        "K03",
+        "K04",
+        "K10",
+        "K05",
+        "K06",
+        "K07",
+        "K08"
+      ]
+    },
+    "B19-east": {
+      id: "19e",
+      ref: "P267",
+      detail: "\u4E0A\u5C42\u8DEF\u65C1\u662F\u6865\u67F1\u548C\u780C\u77F3\u5761\uFF0C\u4E0B\u65B9\u662F\u6D45\u6C34\u5CB8\u7EBF",
+      seat: "",
+      allowed: [
+        "A1",
+        "A2",
+        "A3",
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "E2",
+        "O1",
+        "O2",
+        "O3",
+        "O4",
+        "O7",
+        "O9",
+        "O13"
+      ],
+      conditions: [
+        "K01",
+        "K02",
+        "K03",
+        "K04",
+        "K10",
+        "K06",
+        "K07",
+        "K09"
+      ]
+    },
+    "B19-west": {
+      id: "19w",
+      ref: "P250",
+      detail: "\u6865\u67F1\u7A7F\u8FC7\u77F3\u5761\uFF0C\u5761\u4E0B\u662F\u8FD1\u6C34\u6D45\u6EE9",
+      seat: "",
+      allowed: [
+        "A1",
+        "A2",
+        "A3",
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "E2",
+        "O1",
+        "O3",
+        "O7",
+        "O9",
+        "O13"
+      ],
+      conditions: [
+        "K01",
+        "K02",
+        "K03",
+        "K04",
+        "K10",
+        "K06",
+        "K07"
+      ]
+    },
+    "B20-east": {
+      id: "20e",
+      ref: "P237",
+      detail: "\u6728\u5E73\u53F0\u4E0E\u8FDE\u7EED\u5750\u9636\u76F8\u8FDE\uFF0C\u6865\u4E0B\u6709\u5F00\u655E\u533A\u57DF",
+      seat: "\u6728\u5750\u9636",
+      allowed: [
+        "A1",
+        "A2",
+        "A3",
+        "B1",
+        "B2",
+        "B3",
+        "C1",
+        "C2",
+        "C3",
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "E2",
+        "O1",
+        "O2",
+        "O3",
+        "O5",
+        "O6",
+        "O7",
+        "O14",
+        "O16"
+      ],
+      conditions: [
+        "K01",
+        "K02",
+        "K03",
+        "K04",
+        "K10",
+        "K05",
+        "K06",
+        "K07",
+        "K08",
+        "K09"
+      ]
+    },
+    "B20-west": {
+      id: "20w",
+      ref: "P216",
+      detail: "\u9760\u82B1\u6C60\u7684\u957F\u5EA7\uFF0C\u901A\u884C\u5E26\u4E0E\u4E34\u6C34\u680F\u6746\u5E76\u884C",
+      seat: "\u82B1\u6C60\u5EA7\u7F18",
+      allowed: [
+        "A1",
+        "A2",
+        "A3",
+        "B1",
+        "B2",
+        "B3",
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "E2",
+        "O1",
+        "O2",
+        "O4",
+        "O5",
+        "O6",
+        "O7",
+        "O14"
+      ],
+      conditions: [
+        "K01",
+        "K02",
+        "K03",
+        "K04",
+        "K10",
+        "K05",
+        "K06",
+        "K07",
+        "K08",
+        "K09"
+      ]
+    },
+    "B21-east": {
+      id: "21e",
+      ref: "P183",
+      detail: "\u7EFF\u5316\u7D27\u8D34\u659C\u6491\uFF0C\u6865\u4E0B\u901A\u9053\u8F83\u7A84",
+      seat: "",
+      allowed: [
+        "A1",
+        "A2",
+        "A3"
+      ],
+      conditions: [
+        "K01",
+        "K02",
+        "K03",
+        "K04",
+        "K10",
+        "K07"
+      ]
+    },
+    "B21-west": {
+      id: "21w",
+      ref: "P199",
+      detail: "\u659C\u6491\u4E0E\u6321\u5899\u4E4B\u95F4\u7684\u6CBF\u5CB8\u7A84\u9053",
+      seat: "",
+      allowed: [
+        "A1",
+        "A2",
+        "A3"
+      ],
+      conditions: [
+        "K01",
+        "K02",
+        "K03",
+        "K04",
+        "K10",
+        "K07"
+      ]
+    },
+    "B22-east": {
+      id: "22e",
+      ref: "P148",
+      detail: "\u6881\u4E0B\u7A84\u8DEF\u4E0E\u6728\u5750\u9636\u76F8\u90BB\uFF0C\u9760\u8FD1\u7EFF\u5E26",
+      seat: "\u6728\u5750\u9636",
+      allowed: [
+        "A1",
+        "A2",
+        "A3",
+        "B1",
+        "B2",
+        "B3",
+        "C3",
+        "D1",
+        "D2",
+        "O6",
+        "O16"
+      ],
+      conditions: [
+        "K01",
+        "K02",
+        "K03",
+        "K04",
+        "K10",
+        "K05",
+        "K06",
+        "K09"
+      ]
+    },
+    "B22-west": {
+      id: "22w",
+      ref: "P154",
+      detail: "\u5BBD\u6728\u5E73\u53F0\u4E00\u4FA7\u662F\u8FDE\u7EED\u7684\u6D45\u8272\u659C\u5899",
+      seat: "",
+      allowed: [
+        "A1",
+        "A2",
+        "A3",
+        "C1",
+        "C2",
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "E1",
+        "O6",
+        "O7",
+        "O10"
+      ],
+      conditions: [
+        "K01",
+        "K02",
+        "K03",
+        "K04",
+        "K10",
+        "K06",
+        "K07",
+        "K09"
+      ]
+    },
+    "B23-east": {
+      id: "23e",
+      ref: "P110",
+      detail: "\u84DD\u8FB9\u9053\u65C1\u7684\u786C\u5761\u548C\u5750\u53F0\uFF0C\u9760\u6CB3\u4FA7\u4E3A\u6728\u5E73\u53F0",
+      seat: "\u5750\u53F0",
+      allowed: [
+        "A1",
+        "A2",
+        "A3",
+        "B1",
+        "B2",
+        "B3",
+        "C1",
+        "C2",
+        "C3",
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "E1",
+        "O5",
+        "O6",
+        "O7",
+        "O14",
+        "O16"
+      ],
+      conditions: [
+        "K01",
+        "K02",
+        "K03",
+        "K04",
+        "K10",
+        "K05",
+        "K06",
+        "K07",
+        "K08",
+        "K09"
+      ]
+    },
+    "B23-west": {
+      id: "23w",
+      ref: "P119",
+      detail: "\u6865\u58A9\u65C1\u7684\u5206\u9053\u901A\u8DEF\uFF0C\u6CBF\u6CB3\u4E00\u4FA7\u6709\u680F\u6746",
+      seat: "",
+      allowed: [
+        "A1",
+        "A2",
+        "A3",
+        "D1",
+        "D2",
+        "O5",
+        "O6",
+        "O14"
+      ],
+      conditions: [
+        "K01",
+        "K02",
+        "K03",
+        "K04",
+        "K10",
+        "K06",
+        "K08"
+      ]
+    },
+    "B24-east": {
+      id: "24e",
+      ref: "P092",
+      detail: "\u808B\u6881\u4E0B\u7684\u84DD\u8FB9\u9053\u4E0E\u6811\u6C60\u65C1\u6B65\u9053",
+      seat: "",
+      allowed: [
+        "A1",
+        "A2",
+        "A3",
+        "D1",
+        "D2",
+        "O5"
+      ],
+      conditions: [
+        "K01",
+        "K02",
+        "K03",
+        "K04",
+        "K10",
+        "K06",
+        "K09",
+        "K08"
+      ],
+      outside: [
+        "K08"
+      ]
+    },
+    "B24-west": {
+      id: "24w",
+      ref: "P071",
+      detail: "\u6865\u67F1\u548C\u7EFF\u5E26\u4E4B\u95F4\u7684\u7A84\u6B65\u9053",
+      seat: "",
+      allowed: [
+        "A1",
+        "A2",
+        "A3"
+      ],
+      conditions: [
+        "K01",
+        "K02",
+        "K03",
+        "K04",
+        "K10",
+        "K08"
+      ],
+      outside: [
+        "K08"
+      ]
+    },
+    "B25-east": {
+      id: "25e",
+      ref: "P097",
+      detail: "\u5E73\u6881\u6BB5\u7684\u84DD\u8FB9\u901A\u9053\u3001\u82B1\u76C6\u548C\u5206\u9694\u7EFF\u5E26",
+      seat: "",
+      allowed: [
+        "A1",
+        "A2",
+        "A3",
+        "D1",
+        "D2",
+        "O5"
+      ],
+      conditions: [
+        "K01",
+        "K02",
+        "K03",
+        "K04",
+        "K10",
+        "K06",
+        "K08",
+        "K09"
+      ],
+      outside: [
+        "K08"
+      ]
+    },
+    "B25-west": {
+      id: "25w",
+      ref: "P064",
+      detail: "\u7ACB\u4EA4\u6865\u4E0B\u6709\u680F\u6746\u7684\u7A84\u6728\u9053",
+      seat: "",
+      allowed: [
+        "A1",
+        "A2",
+        "A3",
+        "O5",
+        "O14"
+      ],
+      conditions: [
+        "K01",
+        "K02",
+        "K03",
+        "K04",
+        "K10",
+        "K08"
+      ]
+    },
+    "B26-east": {
+      id: "26e",
+      ref: "P051",
+      detail: "\u67F1\u5217\u4E0E\u680F\u6746\u4E4B\u95F4\u7684\u6CBF\u6CB3\u8DEF",
+      seat: "",
+      allowed: [
+        "A1",
+        "A2",
+        "A3",
+        "D1",
+        "D2",
+        "O5",
+        "O14"
+      ],
+      conditions: [
+        "K01",
+        "K02",
+        "K03",
+        "K04",
+        "K10",
+        "K06",
+        "K08"
+      ]
+    },
+    "B26-west": {
+      id: "26w",
+      ref: "P050",
+      detail: "\u7EFF\u5E26\u65C1\u7684\u957F\u6728\u5EA7\uFF0C\u6905\u524D\u6709\u9A91\u884C\u901A\u9053",
+      seat: "\u957F\u6728\u5EA7",
+      allowed: [
+        "A1",
+        "A2",
+        "A3",
+        "B1",
+        "B2",
+        "B3",
+        "D1",
+        "D2",
+        "O5",
+        "O14"
+      ],
+      conditions: [
+        "K01",
+        "K02",
+        "K03",
+        "K04",
+        "K10",
+        "K05",
+        "K06",
+        "K08"
+      ]
+    },
+    "B27-east": {
+      id: "27e",
+      ref: "P030",
+      detail: "\u4F4E\u6881\u4E0B\u7684\u8F6C\u5F2F\u53E3\uFF0C\u901A\u9053\u5728\u524D\u65B9\u6C47\u5408",
+      seat: "",
+      allowed: [
+        "A1",
+        "A2",
+        "A3",
+        "O5",
+        "O14"
+      ],
+      conditions: [
+        "K01",
+        "K02",
+        "K03",
+        "K04",
+        "K10",
+        "K07",
+        "K08"
+      ]
+    },
+    "B27-west": {
+      id: "27w",
+      ref: "P029",
+      detail: "\u4E34\u6CB3\u6B65\u9053\u4E0E\u8349\u5730\u8FB9\u7684\u957F\u6905",
+      seat: "\u957F\u6905",
+      allowed: [
+        "A1",
+        "A2",
+        "A3",
+        "B1",
+        "B2",
+        "B3",
+        "D1",
+        "D2",
+        "O5",
+        "O14"
+      ],
+      conditions: [
+        "K01",
+        "K02",
+        "K03",
+        "K04",
+        "K10",
+        "K05",
+        "K06",
+        "K08"
+      ]
+    },
+    "B28-east": {
+      id: "28e",
+      ref: "P021",
+      detail: "\u82B1\u6865\u4E0B\u7684\u9519\u4F4D\u56F4\u680F\u548C\u6CBF\u6CB3\u6B65\u9053",
+      seat: "",
+      allowed: [
+        "A1",
+        "A2",
+        "A3",
+        "O5",
+        "O11",
+        "O14"
+      ],
+      conditions: [
+        "K01",
+        "K02",
+        "K03",
+        "K04",
+        "K10",
+        "K08"
+      ]
+    },
+    "B28-west": {
+      id: "28w",
+      ref: "P023",
+      detail: "\u67F1\u95F4\u6709\u6728\u8D28\u9636\u5EA7\uFF0C\u6B65\u9053\u65C1\u662F\u6761\u5F62\u7EFF\u5E26",
+      seat: "\u6728\u5750\u9636",
+      allowed: [
+        "A1",
+        "A2",
+        "A3",
+        "B1",
+        "B2",
+        "B3",
+        "D1",
+        "D2",
+        "O5",
+        "O14"
+      ],
+      conditions: [
+        "K01",
+        "K02",
+        "K03",
+        "K04",
+        "K10",
+        "K05",
+        "K06",
+        "K08"
+      ],
+      outside: [
+        "K08"
+      ]
+    },
+    "B29-east": {
+      id: "29e",
+      ref: "P004",
+      detail: "\u5706\u67F1\u65C1\u7684\u4E34\u6C34\u6728\u5E73\u53F0\u4E0E\u77F3\u94FA\u8DEF",
+      seat: "",
+      allowed: [
+        "A1",
+        "A2",
+        "A3",
+        "C1",
+        "C2",
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "E2",
+        "O1",
+        "O4",
+        "O5",
+        "O6",
+        "O7",
+        "O12",
+        "O14"
+      ],
+      conditions: [
+        "K01",
+        "K02",
+        "K03",
+        "K04",
+        "K10",
+        "K06",
+        "K08",
+        "K09"
+      ]
+    },
+    "B29-west": {
+      id: "29w",
+      ref: "P010",
+      detail: "\u901A\u9053\u9760\u8FD1\u6728\u5E73\u53F0\u4E0E\u7EFF\u5730\uFF0C\u957F\u6905\u5728\u8DEF\u8FB9",
+      seat: "\u957F\u6905",
+      allowed: [
+        "A1",
+        "A2",
+        "A3",
+        "B1",
+        "B2",
+        "B3",
+        "C1",
+        "C2",
+        "C3",
+        "D1",
+        "D2",
+        "O5",
+        "O6",
+        "O12",
+        "O14",
+        "O16"
+      ],
+      conditions: [
+        "K01",
+        "K02",
+        "K03",
+        "K04",
+        "K10",
+        "K05",
+        "K06",
+        "K08",
+        "K09"
+      ]
+    },
+    "B14-east": {
+      id: "east",
+      ref: "P580\u3001P562",
+      detail: "\u4E0A\u5C42\u6B65\u9053\u3001\u9762\u6C34\u5750\u9636\u4E0E\u4E0B\u5C42\u4E34\u680F\u5E73\u53F0",
+      seat: "\u5750\u9636",
+      allowed: [
+        "A1",
+        "A2",
+        "A3",
+        "B1",
+        "B2",
+        "B3",
+        "C1",
+        "C2",
+        "C3",
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "E1",
+        "E2",
+        "E3",
+        "T1",
+        "O1",
+        "O2",
+        "O3",
+        "O4",
+        "O5",
+        "O6",
+        "O7",
+        "O8"
+      ],
+      conditions: [
+        "K01",
+        "K02",
+        "K03",
+        "K04",
+        "K05",
+        "K06",
+        "K07",
+        "K08",
+        "K09",
+        "K10"
+      ]
+    },
+    "B14-west": {
+      id: "west",
+      ref: "P574\u3001P604",
+      detail: "\u6728\u5750\u53F0\u3001\u6CBF\u6CB3\u901A\u9053\u4E0E\u62A4\u5761",
+      seat: "\u6728\u5750\u53F0",
+      allowed: [
+        "A1",
+        "A2",
+        "A3",
+        "B1",
+        "B2",
+        "B3",
+        "C1",
+        "C2",
+        "C3",
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "E1",
+        "E2",
+        "E3",
+        "O1",
+        "O2",
+        "O3",
+        "O4",
+        "O5",
+        "O6",
+        "O7",
+        "O8"
+      ],
+      conditions: [
+        "K01",
+        "K02",
+        "K03",
+        "K04",
+        "K05",
+        "K06",
+        "K07",
+        "K08",
+        "K09",
+        "K10"
+      ]
+    }
+  };
+
+  // db/forms.json
+  var forms_default = {
+    age: [
+      "18 \u5C81\u4EE5\u4E0B",
+      "18\u201325 \u5C81",
+      "26\u201335 \u5C81",
+      "36\u201345 \u5C81",
+      "46\u201359 \u5C81",
+      "60 \u5C81\u53CA\u4EE5\u4E0A",
+      "\u4E0D\u900F\u9732"
+    ],
+    freq: [
+      "\u7B2C\u4E00\u6B21\u6765",
+      "\u6BCF\u6708\u4E0D\u5230 1 \u6B21",
+      "\u6BCF\u6708 1\u20133 \u6B21",
+      "\u6BCF\u5468 1 \u6B21",
+      "\u6BCF\u5468 2\u20133 \u6B21",
+      "\u6BCF\u5468 4\u20136 \u6B21",
+      "\u6BCF\u5929\u81F3\u5C11 1 \u6B21",
+      "\u5176\u4ED6"
+    ],
+    purposes: [
+      "\u6563\u6B65\u653E\u677E",
+      "\u5E26\u5B69\u5B50\u73A9",
+      "\u8DD1\u6B65\u5065\u8EAB",
+      "\u9A91\u884C",
+      "\u770B\u98CE\u666F\u3001\u62CD\u7167",
+      "\u89C2\u9E1F\u3001\u770B\u9C7C",
+      "\u4F11\u606F\u804A\u5929",
+      "\u987A\u8DEF\u7ECF\u8FC7",
+      "\u5176\u4ED6"
+    ],
+    issues: [
+      "\u4EBA\u8F66\u5BB9\u6613\u76F8\u649E",
+      "\u591C\u95F4\u592A\u6697",
+      "\u5730\u9762\u79EF\u6C34\u6216\u6253\u6ED1",
+      "\u4E34\u6C34\u9632\u62A4\u4E0D\u8DB3",
+      "\u5761\u811A\u4E0E\u884C\u4EBA\u51B2\u7A81",
+      "\u901A\u9053\u592A\u7A84",
+      "\u5165\u53E3\u96BE\u627E\u6216\u7ED5\u8DEF",
+      "\u5750\u7740\u4E0D\u8212\u670D",
+      "\u592A\u5435\uFF0C\u804A\u5929\u8D39\u52B2",
+      "\u7F3A\u5C11\u6D3B\u52A8\u7A7A\u95F4",
+      "\u73AF\u5883\u5355\u8C03",
+      "\u5176\u4ED6",
+      "\u6CA1\u9047\u5230\u95EE\u9898"
+    ],
+    culture: [
+      "\u5E0C\u671B\u589E\u52A0",
+      "\u7EF4\u6301\u539F\u6837",
+      "\u8BF4\u4E0D\u51C6"
+    ],
+    ideas: [
+      "\u672C\u5730\u9E1F\u7C7B\u548C\u690D\u7269",
+      "\u5927\u6C99\u6CB3\u7684\u5386\u53F2\u6545\u4E8B",
+      "\u6CBF\u6CB3\u5730\u6807\u548C\u8DEF\u7EBF",
+      "\u4EB2\u5B50\u89C2\u5BDF\u5C0F\u6E38\u620F",
+      "\u793E\u533A\u4F5C\u54C1\u5C55",
+      "\u5176\u4ED6"
+    ],
+    wish: [
+      "\u901A\u884C\u548C\u5B89\u5168",
+      "\u4F11\u606F\u548C\u4EA4\u6D41",
+      "\u8FD0\u52A8\u548C\u73A9\u800D",
+      "\u81EA\u7136\u4E0E\u6587\u5316\u4F53\u9A8C",
+      "\u6E05\u6D01\u4E0E\u7EF4\u62A4",
+      "\u4FDD\u7559\u73B0\u72B6",
+      "\u6682\u65E0\u504F\u597D"
+    ],
+    east: [
+      [
+        "cycle",
+        "\u9A91\u884C\u901A\u8FC7",
+        "A2"
+      ],
+      [
+        "sit",
+        "\u5750\u4E0B\u540E\u6301\u7EED\u4F11\u606F",
+        "B3"
+      ],
+      [
+        "stay",
+        "\u627E\u5230\u5927\u5BB6\u80FD\u4E00\u8D77\u5750\u6216\u7AD9\u7684\u4F4D\u7F6E",
+        "D2"
+      ],
+      [
+        "lower",
+        "\u4E0B\u5230\u4E34\u6C34\u5E73\u53F0",
+        "T1"
+      ],
+      [
+        "walk",
+        "\u6CBF\u6CB3\u6B65\u884C",
+        "A2"
+      ],
+      [
+        "fishwatch",
+        "\u89C2\u9C7C",
+        "O"
+      ],
+      [
+        "feed",
+        "\u5582\u9C7C",
+        "O"
+      ],
+      [
+        "fish",
+        "\u9493\u9C7C",
+        "O"
+      ],
+      [
+        "view",
+        "\u9760\u7740\u680F\u6746\u770B\u98CE\u666F",
+        "O"
+      ],
+      [
+        "birds",
+        "\u89C2\u9E1F",
+        "O"
+      ],
+      [
+        "camera",
+        "\u62CD\u7167",
+        "O"
+      ],
+      [
+        "enter",
+        "\u8FDB\u5165\u6865\u4E0B",
+        "A1"
+      ],
+      [
+        "jog",
+        "\u6162\u8DD1\u901A\u8FC7",
+        "A2"
+      ],
+      [
+        "pass",
+        "\u4E0E\u6765\u4EBA\u9519\u8EAB",
+        "A3"
+      ],
+      [
+        "pram",
+        "\u63A8\u5A74\u513F\u8F66\u901A\u8FC7",
+        "A2"
+      ],
+      [
+        "seat",
+        "\u5BFB\u627E\u5408\u9002\u7684\u5EA7\u4F4D",
+        "B1"
+      ],
+      [
+        "shade",
+        "\u4E58\u51C9\u907F\u6652",
+        "B2"
+      ],
+      [
+        "chat",
+        "\u804A\u5929\u65F6\u542C\u6E05\u5BF9\u65B9\u8BF4\u8BDD",
+        "D1"
+      ],
+      [
+        "stretch",
+        "\u72EC\u81EA\u953B\u70BC\u65F6\u4F38\u5C55\u624B\u811A",
+        "C1"
+      ],
+      [
+        "group",
+        "\u4E00\u8D77\u953B\u70BC\u65F6\u4FDD\u6301\u95F4\u8DDD",
+        "C2"
+      ],
+      [
+        "sing",
+        "\u5531\u6B4C",
+        "C3"
+      ],
+      [
+        "dance",
+        "\u8DF3\u821E",
+        "C3"
+      ],
+      [
+        "play",
+        "\u548C\u5B69\u5B50\u4E00\u8D77\u73A9",
+        "O"
+      ],
+      [
+        "care",
+        "\u770B\u6E05\u5B69\u5B50\u7684\u6D3B\u52A8",
+        "D3"
+      ],
+      [
+        "reach",
+        "\u8D70\u5230\u5B69\u5B50\u8EAB\u8FB9",
+        "D4"
+      ],
+      [
+        "climb",
+        "\u5B69\u5B50\u5728\u5761\u9762\u6500\u722C",
+        "E1"
+      ],
+      [
+        "slide",
+        "\u672C\u4EBA\u6CBF\u5761\u9762\u6ED1\u4E0B",
+        "O"
+      ],
+      [
+        "stop",
+        "\u4E0B\u6ED1\u540E\u5728\u5761\u811A\u505C\u7A33",
+        "E3"
+      ],
+      [
+        "observe",
+        "\u5B69\u5B50\u89C2\u5BDF\u52A8\u690D\u7269",
+        "E2"
+      ]
+    ],
+    west: [
+      [
+        "walk",
+        "\u6CBF\u6CB3\u6B65\u884C",
+        "A2"
+      ],
+      [
+        "sit",
+        "\u5750\u4E0B\u540E\u6301\u7EED\u4F11\u606F",
+        "B3"
+      ],
+      [
+        "chat",
+        "\u804A\u5929\u65F6\u542C\u6E05\u5BF9\u65B9\u8BF4\u8BDD",
+        "D1"
+      ],
+      [
+        "pass",
+        "\u4E0E\u6765\u4EBA\u9519\u8EAB",
+        "A3"
+      ],
+      [
+        "care",
+        "\u770B\u6E05\u5B69\u5B50\u7684\u6D3B\u52A8",
+        "D3"
+      ],
+      [
+        "climb",
+        "\u5B69\u5B50\u5728\u5761\u9762\u6500\u722C",
+        "E1"
+      ],
+      [
+        "fishwatch",
+        "\u89C2\u9C7C",
+        "O"
+      ],
+      [
+        "feed",
+        "\u5582\u9C7C",
+        "O"
+      ],
+      [
+        "fish",
+        "\u9493\u9C7C",
+        "O"
+      ],
+      [
+        "view",
+        "\u9760\u7740\u680F\u6746\u770B\u98CE\u666F",
+        "O"
+      ],
+      [
+        "birds",
+        "\u89C2\u9E1F",
+        "O"
+      ],
+      [
+        "camera",
+        "\u62CD\u7167",
+        "O"
+      ],
+      [
+        "enter",
+        "\u8FDB\u5165\u6865\u4E0B",
+        "A1"
+      ],
+      [
+        "cycle",
+        "\u9A91\u884C\u901A\u8FC7",
+        "A2"
+      ],
+      [
+        "jog",
+        "\u6162\u8DD1\u901A\u8FC7",
+        "A2"
+      ],
+      [
+        "pram",
+        "\u63A8\u5A74\u513F\u8F66\u901A\u8FC7",
+        "A2"
+      ],
+      [
+        "seat",
+        "\u5BFB\u627E\u5408\u9002\u7684\u5EA7\u4F4D",
+        "B1"
+      ],
+      [
+        "shade",
+        "\u4E58\u51C9\u907F\u6652",
+        "B2"
+      ],
+      [
+        "stay",
+        "\u627E\u5230\u5927\u5BB6\u80FD\u4E00\u8D77\u5750\u6216\u7AD9\u7684\u4F4D\u7F6E",
+        "D2"
+      ],
+      [
+        "stretch",
+        "\u72EC\u81EA\u953B\u70BC\u65F6\u4F38\u5C55\u624B\u811A",
+        "C1"
+      ],
+      [
+        "group",
+        "\u4E00\u8D77\u953B\u70BC\u65F6\u4FDD\u6301\u95F4\u8DDD",
+        "C2"
+      ],
+      [
+        "sing",
+        "\u5531\u6B4C",
+        "C3"
+      ],
+      [
+        "dance",
+        "\u8DF3\u821E",
+        "C3"
+      ],
+      [
+        "play",
+        "\u548C\u5B69\u5B50\u4E00\u8D77\u73A9",
+        "O"
+      ],
+      [
+        "reach",
+        "\u8D70\u5230\u5B69\u5B50\u8EAB\u8FB9",
+        "D4"
+      ],
+      [
+        "slide",
+        "\u672C\u4EBA\u6CBF\u5761\u9762\u6ED1\u4E0B",
+        "O"
+      ],
+      [
+        "stop",
+        "\u4E0B\u6ED1\u540E\u5728\u5761\u811A\u505C\u7A33",
+        "E3"
+      ],
+      [
+        "observe",
+        "\u5B69\u5B50\u89C2\u5BDF\u52A8\u690D\u7269",
+        "E2"
+      ]
+    ],
+    order: [
+      "A1",
+      "A2",
+      "A3",
+      "B1",
+      "B2",
+      "B3",
+      "C1",
+      "C2",
+      "C3",
+      "D1",
+      "D2",
+      "D3",
+      "D4",
+      "E1",
+      "E2",
+      "E3",
+      "T1"
+    ],
+    pairs: [
+      [
+        "A1",
+        "K01",
+        "\u5E38\u89C4"
+      ],
+      [
+        "A1",
+        "K10",
+        "\u5E38\u89C4"
+      ],
+      [
+        "A1",
+        "K02",
+        "\u60C5\u5883"
+      ],
+      [
+        "A1",
+        "K07",
+        "\u60C5\u5883"
+      ],
+      [
+        "A2",
+        "K01",
+        "\u5E38\u89C4"
+      ],
+      [
+        "A2",
+        "K02",
+        "\u5E38\u89C4"
+      ],
+      [
+        "A2",
+        "K03",
+        "\u5E38\u89C4"
+      ],
+      [
+        "A2",
+        "K07",
+        "\u60C5\u5883"
+      ],
+      [
+        "A2",
+        "K08",
+        "\u60C5\u5883"
+      ],
+      [
+        "A3",
+        "K02",
+        "\u5E38\u89C4"
+      ],
+      [
+        "A3",
+        "K10",
+        "\u5E38\u89C4"
+      ],
+      [
+        "A3",
+        "K06",
+        "\u60C5\u5883"
+      ],
+      [
+        "A3",
+        "K09",
+        "\u60C5\u5883"
+      ],
+      [
+        "B1",
+        "K01",
+        "\u5E38\u89C4"
+      ],
+      [
+        "B1",
+        "K05",
+        "\u5E38\u89C4"
+      ],
+      [
+        "B1",
+        "K06",
+        "\u60C5\u5883"
+      ],
+      [
+        "B1",
+        "K07",
+        "\u60C5\u5883"
+      ],
+      [
+        "B2",
+        "K04",
+        "\u5E38\u89C4"
+      ],
+      [
+        "B2",
+        "K05",
+        "\u5E38\u89C4"
+      ],
+      [
+        "B2",
+        "K07",
+        "\u60C5\u5883"
+      ],
+      [
+        "B3",
+        "K02",
+        "\u5E38\u89C4"
+      ],
+      [
+        "B3",
+        "K05",
+        "\u5E38\u89C4"
+      ],
+      [
+        "B3",
+        "K06",
+        "\u60C5\u5883"
+      ],
+      [
+        "B3",
+        "K09",
+        "\u60C5\u5883"
+      ],
+      [
+        "C1",
+        "K09",
+        "\u5E38\u89C4"
+      ],
+      [
+        "C1",
+        "K03",
+        "\u60C5\u5883"
+      ],
+      [
+        "C1",
+        "K06",
+        "\u60C5\u5883"
+      ],
+      [
+        "C2",
+        "K09",
+        "\u5E38\u89C4"
+      ],
+      [
+        "C2",
+        "K02",
+        "\u60C5\u5883"
+      ],
+      [
+        "C2",
+        "K10",
+        "\u60C5\u5883"
+      ],
+      [
+        "C3",
+        "K09",
+        "\u5E38\u89C4"
+      ],
+      [
+        "C3",
+        "K02",
+        "\u60C5\u5883"
+      ],
+      [
+        "C3",
+        "K03",
+        "\u60C5\u5883"
+      ],
+      [
+        "C3",
+        "K04",
+        "\u60C5\u5883"
+      ],
+      [
+        "D1",
+        "K05",
+        "\u60C5\u5883"
+      ],
+      [
+        "D1",
+        "K06",
+        "\u60C5\u5883"
+      ],
+      [
+        "D1",
+        "K09",
+        "\u60C5\u5883"
+      ],
+      [
+        "D2",
+        "K05",
+        "\u60C5\u5883"
+      ],
+      [
+        "D2",
+        "K06",
+        "\u60C5\u5883"
+      ],
+      [
+        "D2",
+        "K09",
+        "\u60C5\u5883"
+      ],
+      [
+        "D3",
+        "K10",
+        "\u5E38\u89C4"
+      ],
+      [
+        "D3",
+        "K05",
+        "\u60C5\u5883"
+      ],
+      [
+        "D3",
+        "K07",
+        "\u60C5\u5883"
+      ],
+      [
+        "D3",
+        "K08",
+        "\u60C5\u5883"
+      ],
+      [
+        "D4",
+        "K01",
+        "\u5E38\u89C4"
+      ],
+      [
+        "D4",
+        "K02",
+        "\u5E38\u89C4"
+      ],
+      [
+        "D4",
+        "K06",
+        "\u60C5\u5883"
+      ],
+      [
+        "D4",
+        "K07",
+        "\u60C5\u5883"
+      ],
+      [
+        "D4",
+        "K08",
+        "\u60C5\u5883"
+      ],
+      [
+        "E1",
+        "K07",
+        "\u5E38\u89C4"
+      ],
+      [
+        "E1",
+        "K06",
+        "\u60C5\u5883"
+      ],
+      [
+        "E2",
+        "K10",
+        "\u5E38\u89C4"
+      ],
+      [
+        "E2",
+        "K06",
+        "\u60C5\u5883"
+      ],
+      [
+        "E2",
+        "K08",
+        "\u60C5\u5883"
+      ],
+      [
+        "E2",
+        "K05",
+        "\u60C5\u5883"
+      ],
+      [
+        "E3",
+        "K07",
+        "\u5E38\u89C4"
+      ],
+      [
+        "E3",
+        "K02",
+        "\u60C5\u5883"
+      ],
+      [
+        "E3",
+        "K06",
+        "\u60C5\u5883"
+      ],
+      [
+        "E3",
+        "K09",
+        "\u60C5\u5883"
+      ],
+      [
+        "T1",
+        "K01",
+        "\u5E38\u89C4"
+      ],
+      [
+        "T1",
+        "K06",
+        "\u5E38\u89C4"
+      ],
+      [
+        "T1",
+        "K07",
+        "\u60C5\u5883"
+      ]
+    ],
+    noticeChoices: [
+      "\u80FD",
+      "\u4E0D\u80FD",
+      "\u6CA1\u7559\u610F",
+      "\u8BF4\u4E0D\u51C6"
+    ],
+    barriers: [
+      "\u8FD9\u6B21\u6CA1\u9700\u8981",
+      "\u6CA1\u5E26\u8F66\u6216\u7528\u54C1",
+      "\u6CA1\u627E\u5230\u5408\u9002\u4F4D\u7F6E",
+      "\u62C5\u5FC3\u4E0D\u5B89\u5168",
+      "\u592A\u6324\u6216\u88AB\u5360\u7528",
+      "\u73B0\u573A\u89C4\u5B9A\u9650\u5236",
+      "\u4E0D\u6E05\u695A\u662F\u5426\u5141\u8BB8",
+      "\u5176\u4ED6"
+    ],
+    achieved: [
+      "\u5B8C\u5168\u6EE1\u8DB3",
+      "\u90E8\u5206\u6EE1\u8DB3",
+      "\u6CA1\u6709\u6EE1\u8DB3",
+      "\u8BF4\u4E0D\u51C6"
+    ],
+    safeLevels: [
+      "\u5F88\u4E0D\u5B89\u5168",
+      "\u8F83\u4E0D\u5B89\u5168",
+      "\u4E00\u822C",
+      "\u8F83\u5B89\u5168",
+      "\u5F88\u5B89\u5168",
+      "\u96BE\u5224\u65AD"
+    ],
+    safeContexts: [
+      "\u6B65\u884C\u65F6",
+      "\u9A91\u8F66\u65F6",
+      "\u4E0E\u4EBA\u6216\u8F66\u4EA4\u4F1A\u65F6",
+      "\u5750\u7740\u4F11\u606F\u65F6",
+      "\u9760\u8FD1\u6C34\u8FB9\u65F6",
+      "\u5B69\u5B50\u73A9\u800D\u65F6",
+      "\u8FDB\u51FA\u6865\u4E0B\u65F6",
+      "\u5176\u4ED6"
+    ],
+    exposure: [
+      "\u767D\u5929",
+      "\u5929\u9ED1\u540E",
+      "\u4E24\u4E2A\u65F6\u6BB5\u90FD\u6709"
+    ]
+  };
+
+  // db/visit.json
+  var visit_default = {
+    gender: ["\u7537", "\u5973", "\u4E0D\u613F\u900F\u9732"],
+    groups: [
+      "\u901A\u884C",
+      "\u4F11\u606F\u4E58\u51C9",
+      "\u8FD0\u52A8\u5A31\u4E50",
+      "\u4EA4\u6D41\u966A\u4F34",
+      "\u73A9\u800D\u63A2\u7D22"
+    ],
+    recognized: [
+      "\u901A\u884C",
+      "\u4F11\u606F\u4E58\u51C9",
+      "\u8FD0\u52A8\u5A31\u4E50",
+      "\u4EA4\u6D41\u966A\u4F34",
+      "\u73A9\u800D\u63A2\u7D22",
+      "\u5176\u4ED6",
+      "\u6CA1\u7279\u522B\u7559\u610F",
+      "\u90FD\u4E0D\u9002\u5408"
+    ],
+    trips: [
+      "\u6B65\u884C",
+      "\u9A91\u81EA\u884C\u8F66",
+      "\u8DD1\u6B65",
+      "\u63A8\u5A74\u513F\u8F66",
+      "\u63A8\u81EA\u884C\u8F66",
+      "\u5176\u4ED6\u65B9\u5F0F"
+    ],
+    purpose10: [
+      "\u6563\u6B65\u653E\u677E",
+      "\u8DD1\u6B65\u5065\u8EAB",
+      "\u9A91\u884C",
+      "\u5E26\u5B69\u5B50\u73A9",
+      "\u4F11\u606F\u4E58\u51C9",
+      "\u670B\u53CB\u805A\u4F1A",
+      "\u89C2\u8D4F\u81EA\u7136",
+      "\u65E5\u5E38\u901A\u884C",
+      "\u6444\u5F71",
+      "\u5176\u4ED6"
+    ],
+    improvements: [
+      "\u6539\u5584\u7167\u660E",
+      "\u51CF\u5C11\u4EBA\u8F66\u5E72\u6270",
+      "\u589E\u52A0\u8212\u9002\u5750\u5904",
+      "\u6539\u5584\u7EFF\u5316\u536B\u751F",
+      "\u52A0\u5F3A\u4E34\u6C34\u9632\u62A4",
+      "\u4FDD\u969C\u513F\u7AE5\u5B89\u5168",
+      "\u589E\u52A0\u8FD0\u52A8\u7A7A\u95F4",
+      "\u81EA\u7136\u79D1\u666E\u4E92\u52A8",
+      "\u5927\u6C99\u6CB3\u6587\u5316\u5C55\u793A",
+      "\u6539\u5584\u5165\u53E3\u6307\u5F15",
+      "\u4FDD\u7559\u73B0\u72B6",
+      "\u5176\u4ED6"
+    ],
+    outcome10: [
+      "\u76F4\u63A5\u5B8C\u6210",
+      "\u8C03\u6574\u540E\u5B8C\u6210",
+      "\u4E2D\u9014\u505C\u6B62",
+      "\u8BF4\u4E0D\u6E05"
+    ],
+    items: {
+      A1: [
+        "\u627E\u5230\u5165\u53E3\u5E76\u8FDB\u5165\u6865\u4E0B",
+        "\u4ECE\u60A8\u6765\u7684\u65B9\u5411\u627E\u5230\u5165\u53E3\u3001\u8FDB\u5165\u6865\u4E0B\uFF0C\u5BB9\u6613\u5417\uFF1F"
+      ],
+      A2: [
+        "\u6CBF\u6CB3\u901A\u8FC7",
+        "\u6309\u8FD9\u6B21\u7684\u901A\u884C\u65B9\u5F0F\uFF0C\u8FDE\u7EED\u7A7F\u8FC7\u6865\u4E0B\u5BB9\u6613\u5417\uFF1F"
+      ],
+      A3: [
+        "\u4E0E\u4EBA\u9519\u8EAB\u8BA9\u884C",
+        "\u9047\u5230\u8FCE\u9762\u6765\u7684\u4EBA\u6216\u8F66\uFF0C\u9519\u8EAB\u901A\u8FC7\u5BB9\u6613\u5417\uFF1F"
+      ],
+      B1: [
+        "\u627E\u5EA7\u4F4D",
+        "\u5F53\u65F6\u627E\u5230\u5408\u9002\u7684\u5730\u65B9\u5750\u4E0B\uFF0C\u5BB9\u6613\u5417\uFF1F"
+      ],
+      B2: [
+        "\u505C\u4E0B\u4E58\u51C9",
+        "\u60F3\u6B47\u811A\u65F6\uFF0C\u627E\u5230\u80FD\u906E\u4F4F\u9633\u5149\u7684\u5730\u65B9\u5BB9\u6613\u5417\uFF1F"
+      ],
+      B3: [
+        "\u5750\u4E0B\u4F11\u606F",
+        "\u5750\u4E0B\u540E\uFF0C\u4E0D\u53D7\u6253\u6270\u5730\u7EE7\u7EED\u4F11\u606F\u5BB9\u6613\u5417\uFF1F"
+      ],
+      C1: [
+        "\u4E2A\u4EBA\u5065\u8EAB",
+        "\u5728\u539F\u5730\u4F38\u5C55\u624B\u811A\u3001\u5B8C\u6210\u52A8\u4F5C\u5BB9\u6613\u5417\uFF1F"
+      ],
+      C2: [
+        "\u96C6\u4F53\u953B\u70BC",
+        "\u548C\u5927\u5BB6\u4FDD\u6301\u95F4\u8DDD\u3001\u4E00\u8D77\u5B8C\u6210\u52A8\u4F5C\u5BB9\u6613\u5417\uFF1F"
+      ],
+      C3: [
+        "\u5531\u6B4C\u3001\u8DF3\u821E\u7B49\u6587\u827A\u6D3B\u52A8",
+        "\u6309\u8BA1\u5212\u5531\u6B4C\u3001\u8DF3\u821E\u6216\u53C2\u52A0\u5176\u4ED6\u6587\u827A\u6D3B\u52A8\uFF0C\u5BB9\u6613\u5417\uFF1F"
+      ],
+      D1: [
+        "\u548C\u522B\u4EBA\u804A\u5929",
+        "\u804A\u5929\u65F6\u542C\u6E05\u5BF9\u65B9\u8BF4\u8BDD\uFF0C\u5BB9\u6613\u5417\uFF1F"
+      ],
+      D2: [
+        "\u4E0E\u540C\u4F34\u4E00\u8D77\u505C\u7559",
+        "\u548C\u540C\u4F34\u4E00\u8D77\u5750\u7740\u6216\u7AD9\u7740\u505C\u7559\uFF0C\u5BB9\u6613\u5417\uFF1F"
+      ],
+      D3: [
+        "\u770B\u62A4\u5B69\u5B50",
+        "\u7559\u5728\u539F\u5904\uFF0C\u6301\u7EED\u770B\u6E05\u5B69\u5B50\u7684\u6D3B\u52A8\u5BB9\u6613\u5417\uFF1F"
+      ],
+      D4: [
+        "\u8D70\u5230\u5B69\u5B50\u8EAB\u8FB9",
+        "\u9700\u8981\u8FC7\u53BB\u65F6\uFF0C\u8D70\u5230\u5B69\u5B50\u8EAB\u8FB9\u5BB9\u6613\u5417\uFF1F"
+      ],
+      E1: [
+        "\u5B69\u5B50\u6500\u722C\u62A4\u5761",
+        "\u5B69\u5B50\u7528\u624B\u811A\u501F\u529B\u722C\u4E0A\u5761\u9762\uFF0C\u5BB9\u6613\u5417\uFF1F"
+      ],
+      E2: [
+        "\u5B69\u5B50\u89C2\u5BDF\u52A8\u690D\u7269",
+        "\u4ECE\u5B69\u5B50\u7684\u9AD8\u5EA6\u770B\u6E05\u52A8\u690D\u7269\uFF0C\u5BB9\u6613\u5417\uFF1F"
+      ],
+      E3: [
+        "\u5B69\u5B50\u6CBF\u5761\u6ED1\u4E0B",
+        "\u5B69\u5B50\u6ED1\u5230\u5761\u811A\u65F6\uFF0C\u505C\u7A33\u811A\u6B65\u5BB9\u6613\u5417\uFF1F"
+      ],
+      T1: [
+        "\u4ECE\u4E0A\u5C42\u6B65\u9053\u4E0B\u5230\u4E34\u680F\u5E73\u53F0",
+        "\u8D70\u5230\u9760\u6C34\u7684\u6728\u5E73\u53F0\uFF0C\u5BB9\u6613\u5417\uFF1F"
+      ],
+      O1: [
+        "\u89C2\u9C7C"
+      ],
+      O2: [
+        "\u5582\u9C7C"
+      ],
+      O3: [
+        "\u9493\u9C7C"
+      ],
+      O4: [
+        "\u770B\u9E1F"
+      ],
+      O5: [
+        "\u501A\u680F\u770B\u666F"
+      ],
+      O6: [
+        "\u62CD\u7167"
+      ],
+      O7: [
+        "\u966A\u5B69\u5B50\u73A9"
+      ],
+      O8: [
+        "\u81EA\u5DF1\u6CBF\u5761\u9762\u6ED1\u4E0B"
+      ],
+      O9: [
+        "\u5728\u5CB8\u8FB9\u89C2\u5BDF\u6C34\u751F\u52A8\u690D\u7269"
+      ],
+      O10: [
+        "\u5728\u5375\u77F3\u9762\u4E0A\u8D70\u52A8"
+      ],
+      O11: [
+        "\u8F6E\u6ED1"
+      ],
+      O12: [
+        "\u770B\u8D5B\u8247\u6216\u9F99\u821F"
+      ],
+      O13: [
+        "\u5728\u4F4E\u5CB8\u505C\u7559"
+      ],
+      O14: [
+        "\u4E34\u680F\u7AD9\u7ACB"
+      ],
+      O15: [
+        "\u81EA\u5E26\u5750\u5177\u6B47\u811A"
+      ],
+      O16: [
+        "\u89C2\u770B\u8868\u6F14"
+      ]
+    },
+    recall: {
+      labels: {
+        C: "\u953B\u70BC\u3001\u5531\u6B4C\u6216\u8DF3\u821E",
+        D: "\u548C\u4EBA\u804A\u5929\u3001\u4E00\u8D77\u505C\u7559\u6216\u7167\u770B\u5B69\u5B50",
+        E: "\u5B69\u5B50\u5728\u8FD9\u91CC\u73A9\u800D\u3001\u89C2\u5BDF\u52A8\u690D\u7269"
+      },
+      states: {
+        past: "\u4EE5\u524D\u5728\u8FD9\u91CC\u505A\u8FC7",
+        known: "\u77E5\u9053\u80FD\u505A\uFF0C\u6CA1\u505A\u8FC7",
+        unnoticed: "\u4E4B\u524D\u6CA1\u60F3\u5230\u80FD\u8FD9\u6837\u505A",
+        blocked: "\u60F3\u8FC7\uFF0C\u4F46\u89C9\u5F97\u505A\u4E0D\u4E86",
+        na: "\u4E0E\u6211\u65E0\u5173",
+        unsure: "\u8BF4\u4E0D\u6E05"
+      },
+      child: {
+        past: "\u5B69\u5B50\u4EE5\u524D\u5728\u8FD9\u513F\u73A9\u8FC7",
+        known: "\u77E5\u9053\u80FD\u73A9\uFF0C\u5B69\u5B50\u6CA1\u73A9\u8FC7",
+        unnoticed: "\u4E4B\u524D\u6CA1\u60F3\u5230\u80FD\u8FD9\u6837\u73A9",
+        blocked: "\u60F3\u8FC7\uFF0C\u4F46\u89C9\u5F97\u73A9\u4E0D\u4E86",
+        na: "\u6CA1\u5E26\u5B69\u5B50\u6765\u8FC7",
+        unsure: "\u8BF4\u4E0D\u6E05"
+      },
+      reasons: {
+        need: "\u6CA1\u6709\u9700\u8981",
+        time: "\u6CA1\u65F6\u95F4",
+        company: "\u7F3A\u5C11\u540C\u4F34",
+        gear: "\u6CA1\u5E26\u7528\u5177",
+        space: "\u5730\u65B9\u4E0D\u591F\u6216\u88AB\u5360\u7528",
+        noise: "\u592A\u5435\u6216\u4E0D\u8212\u670D",
+        risk: "\u62C5\u5FC3\u4E0D\u5B89\u5168",
+        rule: "\u4E0D\u786E\u5B9A\u662F\u5426\u5141\u8BB8",
+        ban: "\u6709\u660E\u786E\u89C4\u5B9A\u9650\u5236",
+        other: "\u5176\u4ED6"
+      }
+    }
+  };
+
+  // db/collect.ts
+  var AnswerProblem = class extends Error {
+    constructor(field) {
+      super(field);
+      this.field = field;
+    }
+  };
+
+  // db/collect14.ts
+  var fail = (field = "activities") => {
+    throw new AnswerProblem(field);
+  };
+  var dict = (x) => x == null ? {} : typeof x === "object" && !Array.isArray(x) ? x : fail();
+  var text = (x) => typeof x === "string" ? x.trim().slice(0, 450) : "";
+  var choose = (options, x) => x == null || x === "" ? null : typeof x === "string" && options.includes(x) ? x : fail();
+  var many = (options, x = [], cap = options.length) => {
+    if (!Array.isArray(x) || x.length > cap || new Set(x).size !== x.length || x.some((c) => !options.includes(c))) throw new AnswerProblem("activities");
+    return options.filter((c) => x.includes(c));
+  };
+  var valid = (x) => Number.isInteger(x) && Number(x) >= 1 && Number(x) <= 5;
+  var rating = (x, condition = false) => x == null ? "M" : valid(x) || x === "X" || condition && x === "Z" ? x : fail("conditions");
+  function collect14(v) {
+    const { bridge, bank, dataset, id } = v;
+    if (v.version !== 14 || !["field", "trial"].includes(String(dataset)) || typeof dataset !== "string" || typeof id !== "string" || typeof bridge !== "string" || !/^B\d{2}$/.test(bridge) || typeof bank !== "string" || !["\u4E1C\u5CB8", "\u897F\u5CB8"].includes(bank)) throw Error();
+    const site = shores_default[bridge + "-" + (bank === "\u4E1C\u5CB8" ? "east" : "west")];
+    if (!site) throw Error();
+    const order = Object.keys(framework14_default.actions);
+    const available = order.filter((c) => site.allowed.includes(c));
+    const extras = site.allowed.filter((c) => /^O\d+$/.test(c) || c === "T1");
+    const used = many([...available, ...extras], v.used);
+    const has = (g) => available.some((c) => c.startsWith(g));
+    const selected = available.filter((c) => used.includes(c));
+    const noActivity = v.noActivity === true;
+    if (noActivity && used.length || v.follow || v.triggers != null && (!Array.isArray(v.triggers) || v.triggers.length)) fail();
+    const age = choose(forms_default.age, v.age), proxy = selected.some((c) => c.startsWith("E"));
+    if (proxy && (v.proxy !== true || age === forms_default.age[0])) fail("child");
+    const trips = many(visit_default.trips, v.trips), mode = choose(trips, v.mode);
+    if (!!trips.length !== used.includes("A2") || !!mode !== !!trips.length) fail("trips");
+    const rest = choose(["sat", "looked", "none"], v.rest);
+    if (!!rest && !has("B") || used.includes("B1") !== (rest === "sat" || rest === "looked")) fail("rest");
+    const sup = dict(v.supplements), supplements = {};
+    const water = site.conditions.includes("K08") || extras.includes("O13");
+    const gates = { company: used.includes("C1"), joint: used.includes("D2"), talk: used.includes("D2"), yielding: rest === "sat", foot: available.includes("E1"), water, wade: extras.includes("O13") };
+    for (const k of Object.keys(sup)) {
+      const name = k;
+      if (!Object.hasOwn(gates, name) || !gates[name]) fail();
+      const x = choose(framework14_default.supplements[name], sup[k]);
+      if (x) supplements[k] = x;
+    }
+    const scores = dict(v.scores), checks = dict(v.checks);
+    if (Object.keys(scores).some((c) => !selected.includes(c))) fail();
+    const eligible = selected.filter((c) => valid(scores[c]) && (c !== "D2" || framework14_default.supplements.joint.slice(0, 2).includes(supplements.joint)));
+    const main = eligible.length ? eligible[parseInt(id.slice(0, 8), 16) % eligible.length] : null;
+    if (main !== (v.main ?? null)) fail();
+    const questions = main ? Object.keys(framework14_default.pairs[main]) : [];
+    if (Object.keys(checks).some((k) => !questions.includes(k))) fail("conditions");
+    const answers = Object.fromEntries(selected.map((c) => [c, {
+      code: c,
+      activity: framework14_default.actions[c],
+      value: rating(scores[c]),
+      checks: c === main ? Object.fromEntries(questions.map((k) => [k, rating(checks[k], true)])) : {}
+    }]));
+    const groups = visit_default.groups.filter((_, i) => has("ABCDE"[i]));
+    const obstacle = choose(groups, v.obstacle), future = many(groups, v.future);
+    const recall = {};
+    for (const [g, item] of Object.entries(dict(v.recall))) {
+      if (!Object.hasOwn(visit_default.recall.labels, g) || !has(g) || !(noActivity || used.length) || selected.some((c) => c.startsWith(g)) || g === "E" && (age === forms_default.age[0] || used.includes("O7"))) fail();
+      const r = dict(item), state = choose(Object.keys(visit_default.recall.states), r.state);
+      if (!state) throw Error();
+      recall[g] = { state, reason: ["past", "known", "blocked"].includes(state) ? choose(Object.keys(visit_default.recall.reasons), r.reason) : null };
+    }
+    const children = has("E") || available.includes("D3"), social = available.includes("D2");
+    const options = (a, flags) => a.filter((_, i) => flags[i] !== false);
+    const improvements = many(options(visit_default.improvements, { 2: has("B"), 4: water, 5: children, 6: has("C") }), v.improvements, 3);
+    const issues = many(options(forms_default.issues, { 3: water, 4: available.includes("E1"), 7: has("B"), 8: social, 9: has("C") || children }), v.issues, 2);
+    if (improvements.length > 1 && improvements.includes("\u4FDD\u7559\u73B0\u72B6")) fail("wishes");
+    if (issues.length > 1 && issues.includes("\u6CA1\u9047\u5230\u95EE\u9898")) fail("issues");
+    const purposes = many(options(visit_default.purpose10, { 3: children, 4: has("B"), 5: social }), v.purposes);
+    const freq = choose(forms_default.freq, v.freq), safety = choose(forms_default.safeLevels, v.safety), culture = choose(forms_default.culture, v.culture);
+    const note = text(v.note), want = text(v.want), location = text(v.location), place = text(v.place);
+    if (!(used.length || noActivity || rest || obstacle || safety || culture || improvements.length || issues.length || future.length || note || want || location || place || Object.keys(supplements).length)) fail("empty");
+    return {
+      id,
+      bridge,
+      bank,
+      version: 14,
+      frameworkVersion: framework14_default.name,
+      dataset,
+      used,
+      noActivity,
+      main,
+      eligible,
+      answers,
+      supplements,
+      extra: extras.filter((c) => used.includes(c)),
+      proxy,
+      rest,
+      trips,
+      mode,
+      age,
+      gender: choose(visit_default.gender, v.gender),
+      freq,
+      freqOther: freq === "\u5176\u4ED6" ? text(v.freqOther) : "",
+      purposes,
+      other: purposes.includes("\u5176\u4ED6") ? text(v.other) : "",
+      recall,
+      future,
+      obstacle,
+      reason: obstacle ? choose(forms_default.barriers, v.reason) : null,
+      why: obstacle ? text(v.why) : "",
+      note,
+      want,
+      location,
+      place,
+      outcome: main ? choose(visit_default.outcome10, v.outcome) : null,
+      fulfil: main ? choose(forms_default.achieved, v.fulfil) : null,
+      safety,
+      period6: choose(forms_default.exposure, v.period6),
+      context6: safety && forms_default.safeLevels.slice(0, 3).includes(safety) ? choose(options(forms_default.safeContexts, { 3: has("B"), 4: water, 5: children }), v.context6) : null,
+      improvements,
+      issues,
+      suggestion: improvements.includes("\u5176\u4ED6") ? text(v.suggestion) : "",
+      culture,
+      ideas: culture === forms_default.culture[0] ? many(forms_default.ideas, v.ideas, 2) : [],
+      seconds: Math.max(0, Math.min(86400, Math.floor(Number(v.seconds) || 0)))
+    };
+  }
+  return __toCommonJS(collect14_exports);
+})();
+
+function payload28(){
+ const supplements=Object.fromEntries(Object.keys(frame14.supplements).filter(k=>data[k]).map(k=>[k,data[k]]))
+ return {...data,supplements,rest:['sat','looked','none'][opt10.rest.indexOf(data.rest)]||null,seconds:(Date.now()-data.start)/1000}
+}
+let memory15
+function save10(){
+ if(sending||stage!=='visit'||pg!==3)return
+ const missing=required27()
+ if(missing)return guide27(missing)
+ sending=true
+ try{
+  const answer=localSurvey.collect14(payload28())
+  const row={...answer,received:Date.now(),frameworkVersion:'V14 · 展示版',local:true}
+  const key='dashariver.display.14.'+answer.id
+  let message='答卷已保存在本机，本次填写不会进入正式调查库。'
+  try{
+   const text=JSON.stringify(row)
+   localStorage.setItem(key,text)
+   if(localStorage.getItem(key)!==text)throw Error()
+  }catch{
+   memory15=row
+   message='浏览器限制了本机存储。答卷仅暂存在当前页面，关闭后不会保留。'
+  }
+  stage='done'
+  const receipt=bridgeName()+' · '+data.bank
+  app.innerHTML='<div class="v10 end10">'+river10('view')+'<div class="sealend10">'+icon('check',32)+'</div><h1>谢谢您分享桥下的一天</h1><p>'+receipt+'</p><p>'+message+'</p>'+btn('goMap','返回大沙河地图','','primary full')+'</div>'
+  scrollTo(0,0)
+  show('提交成功','<div class="thanks15"><div class="ok15">'+icon('check',40)+'</div><h3>谢谢您分享桥下的一天</h3><p>'+receipt+'</p><p>'+message+'</p>'+btn('hide','完成','','primary full')+'</div>')
+  popup.classList.add('done15')
+  popup.addEventListener('close',()=>popup.classList.remove('done15'),{once:true})
+ }catch(err){
+  if(err.field&&Object.hasOwn(targets27,err.field))guide27(err.field)
+  else show('请核对填写内容','<p>请检查您选择的活动及评分后再次提交。</p>'+btn('hide','返回问卷','','primary full'))
+ }finally{sending=false}
+}
+
+document.addEventListener('change',e=>{
+ const g=e.target.dataset.reason
+ if(g&&data?.recall?.[g])data.recall[g].reason=e.target.value||null
+})
+document.addEventListener('input',e=>{const k=e.target.dataset.field;if(k&&data)data[k]=e.target.value})
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-u]');if(!b||sending)return
+ const {u,key}=b.dataset,[k,x]=key.split('|')
+ let anchor=''
+ switch(u){
+ 
+ case 'fix':return fix27(+key)
+ case 'retry':case 'submitNow':hide();return save10()
+ case 'review':return guide27('optional')
+ case 'step':if(+key<=reached13)goStep13(+key);return
+ case 'map':case 'back':
+ if(stage==='done')return
+ if(u==='back'&&pg>0)return goStep13(pg-1)
+ if(pg===0&&reached13===0&&!data.future.length&&!data.used.length&&!data.age&&!data.gender&&!data.purposes.length&&!data.freq&&!data.note&&!data.improvements.length&&!data.safety&&!data.culture&&!data.issues.length&&!data.want&&!data.noActivity)return goMap()
+ show('回到地图？','<p>尚未提交的内容不会保存。</p>'+btn('goMap','回到地图','','primary full'));return
+ case 'correct':openGroup=-1;goStep13(1);return
+ case 'recall':
+ if(data.recall[k]?.state===x)delete data.recall[k]
+ else data.recall[k]={state:x,reason:null}
+ break
+ case 'next':next10();return
+ case 'zoom':show(pictureNames[k],panel10(k,x,true));return
+ case 'group':{
+ const n=+k-1
+ const toggle=b.classList.contains('fold10')
+ if(popup.open)hide()
+ openGroup=toggle&&n===openGroup?-1:n
+ anchor='cat-'+n;break}
+ case 'choose':
+ choose10(k,x)
+ if(k==='rest'&&active('B1'))anchor='rate-B1'
+ if(k==='trips'&&active('A2')&&data.trips.length===1)anchor='rate-A2'
+ break
+ case 'proxy':data.proxy=true;anchor='cat-4';break
+ case 'use':setUse(k,!active(k));if(active(k)&&!k.startsWith('O'))anchor='rate-'+k;break
+ case 'none':data.noActivity=!data.noActivity;break
+ case 'scores':case 'checks':{
+ const val=+x||x
+ if(data[u][k]===val)delete data[u][k];else data[u][k]=val
+ if(u==='checks')selectedK=k
+ break}
+ case 'trigger':data.triggers=arrToggle(data.triggers,k);delete data.checks[k];if(data.triggers.includes(k))anchor='rate-'+k;break
+ case 'locate':if(popup.open)hide();selectedK=k;anchor='rate-'+k;break
+ default:return
+ }
+ const savedOpen=Array.from(document.querySelectorAll('.v10 details[open]'),n=>n.className)
+ const yy=scrollY;draw10(true)
+ for(const name of savedOpen){const n=document.querySelector('details.'+name);if(n)n.open=true}
+ if(savedOpen.length)scrollTo(0,yy)
+ if(anchor){
+ const a=document.getElementById(anchor)
+ if(a&&(anchor.startsWith('cat-')||u==='locate'||a.getBoundingClientRect().bottom>innerHeight-90))jump10(anchor)
+ if(a&&u==='locate')a.classList.add('glow10')
+ }
+})
+
+
+launch()</script></body></html>
